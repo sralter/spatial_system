@@ -6,7 +6,7 @@ alwaysApply: false
 # Reasoning debrief
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-02T18:30:09Z
 
 ## Purpose and applicability
 
@@ -48,6 +48,9 @@ Distinguish decisions actually made from later interpretations or suggestions.
 
 Use the authoritative location defined by
 [documentation_core.mdc](documentation_core.mdc), and link it from the checkpoint.
+For new sprint tasks, the retrospective in
+[task_documents.mdc](task_documents.mdc) is the task-level home for this reasoning
+and verification evidence; do not create a parallel debrief by default.
 
 Use [documentation_decisions.mdc](documentation_decisions.mdc) when the reasoning
 warrants an ADR. Otherwise, an existing task record or relevant code documentation

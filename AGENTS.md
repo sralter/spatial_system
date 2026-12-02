@@ -1,7 +1,7 @@
 # Spatial System agent instructions
 
 Created: 2026-11-10T15:41:23Z
-Last updated: 2026-11-10T17:00:44Z
+Last updated: 2026-12-02T18:30:09Z
 
 ## Start here
 
@@ -21,6 +21,10 @@ point does not replace them.
 
 Before scoping new work, check [project follow-ups](sprints/backlog.md) for relevant
 revisit triggers. A backlog entry records deferred work; it does not authorize it.
+
+Before project edits, read the [Git workflow](.rules/documentation_commits.mdc)
+and use a feature branch from `main`. For new sprint/task records, follow
+[task documents](.rules/task_documents.mdc).
 
 ## Coursework
 

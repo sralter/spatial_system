@@ -6,7 +6,7 @@ alwaysApply: true
 # Project rules index
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-02T18:30:09Z
 
 Use this index to select guidance for the current task.
 Read the baseline rules, then the relevant topic-specific rules before acting.
@@ -47,10 +47,11 @@ The root [AGENTS.md](../AGENTS.md) provides entry and discovery instructions.
 
 | Rule | Read when working on |
 |---|---|
+| [task_documents.mdc](task_documents.mdc) | New sprint bundles, task/lesson format, phase records, review gates, and retrospectives. |
 | [documentation_decisions.mdc](documentation_decisions.mdc) | ADRs, assumptions, invariants, commit references, and supersession. |
 | [documentation_debrief.mdc](documentation_debrief.mdc) | Preserving reasoning at substantive checkpoints. |
 | [documentation_review.mdc](documentation_review.mdc) | Active human review, understanding, and acceptance. |
-| [documentation_commits.mdc](documentation_commits.mdc) | Commit messages, boundaries, and Git authorization. |
+| [documentation_commits.mdc](documentation_commits.mdc) | Feature branches from main, commit messages, boundaries, and Git authorization. |
 | [changelog.mdc](changelog.mdc) | Meaningful project change-history entries. |
 
 ## Applicability and evolution

@@ -6,7 +6,7 @@ alwaysApply: false
 # Commit documentation
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-02T18:30:09Z
 
 ## Purpose and applicability
 
@@ -14,6 +14,20 @@ Make future commits understandable to someone reviewing repository history.
 These conventions do not require revising existing commits.
 
 Coursework follows its applicable course instructions.
+
+## Working branches
+
+For project development, including documentation and fixes, use
+`feature/<task>` branches from `main`; do not edit directly on `main`.
+Check status and the current branch before editing. Continue a suitable existing
+feature branch, or create one from `main`, preserving uncommitted user work.
+An explicit implementation request authorizes the necessary feature branch.
+Record the actual branch and intended merge target in the task when applicable.
+
+Keep existing tracking choices for `AGENTS.md` and `.rules/`; these project rules
+remain versioned. Do not introduce an `sra` integration branch or ignore the rules.
+Branch creation does not authorize commits, pushes, or merges. This policy does
+not prescribe a new merge strategy or authorize rewriting existing history.
 
 ## Subject
 

@@ -6,7 +6,7 @@ alwaysApply: false
 # Human review and acceptance
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-02T18:30:09Z
 
 ## Purpose and applicability
 
@@ -40,6 +40,9 @@ they do not require a written questionnaire.
 
 Record human acceptance or unresolved concerns in the existing task record,
 following [documentation_core.mdc](documentation_core.mdc).
+New sprint tasks use the retrospective and bundle status under
+[task_documents.mdc](task_documents.mdc). Record explicit task acceptance before
+dependent implementation; bundle planning approval does not replace that review.
 
 Make gaps visible and agree on the next action. If reasoning is missing, use
 [documentation_debrief.mdc](documentation_debrief.mdc) to preserve it in the

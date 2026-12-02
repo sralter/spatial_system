@@ -6,7 +6,7 @@ alwaysApply: true
 # Security
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-09T22:40:51Z
+Last updated: 2026-12-02T18:30:09Z
 
 ## Purpose and applicability
 
@@ -34,6 +34,24 @@ component. Avoid duplicating settings and defaults across unrelated locations.
 
 Do not impose one language's configuration framework on the entire monorepo
 or introduce a secret-management service before an agreed need exists.
+
+## Sensitive inputs and derived information
+
+Establish permission to use potentially sensitive assets before opening or
+processing them. A filename, extension, ignored path, Git tracking, or successful
+parse does not establish that an asset is safe to disclose. If its status is
+unclear, ask about the identified asset rather than inspecting its contents to
+establish classification.
+
+Metadata and derived outputs can disclose information too: schemas, labels,
+paths, source statistics, and generator parameters may remain sensitive after
+source rows are removed. Hashing names or calling an output synthetic does not
+automatically make it safe to share.
+
+Keep sensitive inputs and credentials out of prompts, tool output, screenshots,
+external services, and verification reports. Use synthetic examples with clear
+provenance and reviewed, non-sensitive parameters. Dataset storage and Git
+policy remain governed by [pipeline_io.mdc](pipeline_io.mdc).
 
 ## Trust boundaries
 

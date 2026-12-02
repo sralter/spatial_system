@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "2ed6a4079054d766630589da9a1f374311627d60b1c1dbb624c4d2a6584cc12d",
+  "fingerprint": "1edaa42e254c9ef51edc983c92f2d09e1d2282fdc91ee48ae7b40808be4d25fd",
   "directories": {
     ".": [
       ".gitignore",
@@ -33,6 +33,7 @@
       "secure_python_sinks.mdc",
       "secure_sql.mdc",
       "security.mdc",
+      "task_documents.mdc",
       "testing.mdc"
     ],
     "docs/decisions": [
