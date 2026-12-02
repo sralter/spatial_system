@@ -1,7 +1,7 @@
 # Spatial System agent instructions
 
 Created: 2026-11-10T15:41:23Z
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-02T19:54:54Z
 
 ## Start here
 
@@ -19,7 +19,7 @@ even when they are not automatically attached by the agent tool. Recheck the ind
 when the task changes scope. The linked documents are authoritative; this entry
 point does not replace them.
 
-Before scoping new work, check [project follow-ups](sprints/backlog.md) for relevant
+Before scoping new work, check [project follow-ups](docs/sprints/backlog.md) for relevant
 revisit triggers. A backlog entry records deferred work; it does not authorize it.
 
 Before project edits, read the [Git workflow](.rules/documentation_commits.mdc)

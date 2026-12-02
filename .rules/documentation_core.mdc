@@ -6,7 +6,7 @@ alwaysApply: true
 # Documentation
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-02T19:54:54Z
 
 ## Purpose and applicability
 
@@ -27,10 +27,10 @@ Put information where its reader would expect to find it:
 - `docs/decisions/`: durable architectural decisions and their rationale.
 - `docs/research/`: investigations, evidence, conclusions, and limitations.
 - Existing task or sprint records: agreed scope, progress, and next actions.
-  New numbered bundles live under `sprints/` and follow
+  New numbered bundles live under `docs/sprints/` and follow
   [task_documents.mdc](task_documents.mdc); preserve existing records.
   Deferred work and revisit triggers are recorded in
-  [sprints/backlog.md](../sprints/backlog.md).
+  [docs/sprints/backlog.md](../docs/sprints/backlog.md).
 - Code documentation: local contracts and implementation reasoning, governed by
   [coding_conventions.mdc](coding_conventions.mdc).
 

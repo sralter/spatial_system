@@ -1,7 +1,7 @@
 # Project follow-ups
 
 Created: 2026-11-10T15:55:25Z
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-02T19:54:54Z
 
 Deferred items from the project-rules review. Check the revisit triggers when
 scoping new work; entries are not implementation authorization or scheduled jobs.
@@ -32,11 +32,12 @@ Create the section or archive when needed, retaining resolutions and links.
 | Tool-specific rule loading | Deferred | Before using another agent/editor integration | Verify it reads root AGENTS.md and relevant topic rules. Add an entry point only if required, referencing the authoritative rules. |
 | Verification tooling and CI | Deferred | When a component has meaningful code to verify | Select its formatter, linter, tests, and minimal CI checks using existing ecosystem tools. Do not standardize an unused language's stack in advance. |
 | Additional navigation or token tools | Deferred | After a specific gap or repeated cost is observed | Evaluate one capability at a time; avoid overlapping memory systems and speculative agent orchestration. A repository MCP server is deferred; reconsider a query interface over the existing map if map size or repeated retrieval costs justify it. |
-| Existing tracked datasets | Deferred | Before maintaining or extending the legacy benchmark work | Inventory tracked fixtures/results and propose migration outside Git while retaining provenance. Obtain agreement before moving, deleting, untracking, or rewriting history. |
-| Root changelog | Initial document established; human review pending | Current planning-document checkpoint | See [CHANGELOG.md](../CHANGELOG.md). No historical backfill or release process was introduced. |
-| Durable task records | Format and location agreed; rule integration complete, human review pending | When a new sprint/task is scoped | Use numbered bundles under sprints/ and the [task-document rule](../.rules/task_documents.mdc). Preserve the existing [Sprint 1 plan](spatial_edge_platform_sprint_1_v0.0.1.md); add only a narrow ignore exception for a scoped new bundle. No future bundles or tracking system were created. |
-| Sprint 1 closeout and engine sequence | Plan rewritten; human review pending | Review the rules-aligned Sprint 1 plan | Agree on checkpoint 1A, then complete the evidence/contract discussion. Later SQL, reader, pruning and operating-mode milestones remain proposals, not implementation authorization. See [Sprint 1](spatial_edge_platform_sprint_1_v0.0.1.md). |
-| Legacy benchmark runtime footprint | Deferred; keep local artifacts | Separately agreed Sprint 1 inventory checkpoint | Inventory environments, caches, downloaded/generated data and raw runs read-only. Retain the retrospective and evidence; no cleanup, untracking, package adoption or benchmark rerun is authorized. Tracked-data migration remains the separate unresolved item above. |
+| Existing tracked datasets | Deferred; retained at accepted Sprint 1 closeout | Before reusing, modifying, deleting, or adopting legacy benchmark data | Inventory affected tracked fixtures/results and review retention or migration under the current data rule. No fixture approval, migration, deletion, untracking, or history rewrite is authorized by closeout. |
+| Root changelog | Initial document established; human review pending | Current planning-document checkpoint | See [CHANGELOG.md](../../CHANGELOG.md). No historical backfill or release process was introduced. |
+| Durable task records | Format/location applied; Sprint 002 draft review pending | Review the first new bundle | [Sprint 002](002_first_datafusion_query/README.md) uses the agreed task format and a narrow ignore exception for four planning documents. Existing Sprint 1 identity is preserved; no additional tracker was created. |
+| Sprint 1 closeout and engine sequence | Complete; explicit human acceptance on 2026-12-02 | Scope the next bounded sprint | Checkpoints 1A–1D accepted in the [Sprint 1 log](spatial_edge_platform_sprint_1_v0.0.1.md#5-checkpoint-log); engine-first sequence affirmed. The [Sprint 002 contract](002_first_datafusion_query/README.md) is agreed, detailed bundle review pending. No engine implementation is authorized yet. |
+| Legacy benchmark runtime footprint | Deferred by accepted checkpoint 1B; retain artifacts | Before reuse, modification, deletion, adoption, or when disk pressure requires a decision | Perform a focused read-only inventory of affected environments, caches, data, and evidence; agree on subsequent changes. No current footprint measurement, cleanup, package adoption, or benchmark rerun was performed. Tracked-data review remains separate. |
+| Sprint 002 package and setup | Open; planning draft | Begin Lesson 002a after assignment review | Resolve package location, exact query/schema/error contract, compatible dependencies/features, and build/cache costs in [002a](002_first_datafusion_query/002a_contract_and_setup.md). Keep source/package setup unchanged until authorized execution. |
 | Future language directories | Deferred | Before adding project Python or Swift source | Review the existing python/ and swift/ ignore rules and agree on the component layout before exposing intended source files to Git. |
 | Logging framework and scrubber | Deferred | When diagnostic needs justify implementation | Scope the logging framework and automatic scrubber, including synthetic privacy checks. Define a separate access boundary if protected values must be inaccessible to the application. |
 
@@ -91,7 +92,7 @@ locations across Python, Rust, Swift, and SQL, plus automatic commit-time refres
 The human approved an isolated parser environment and automatic staging of only
 the map generated from staged files.
 
-[tools/README.md](../tools/README.md) is the authoritative setup and usage guide.
+[tools/README.md](../../tools/README.md) is the authoritative setup and usage guide.
 The parser set is declared in tools/pyproject.toml and tools/uv.lock; the ignored
 local environment occupies approximately 18 MB. No external indexer, LLM-assisted
 summaries, reference graph, watcher, or CI setup was introduced.
@@ -108,7 +109,7 @@ evaluate them during normal tasks before adding more retrieval infrastructure.
 
 ## Governing guidance
 
-- [Root agent instructions](../AGENTS.md) and the [rule index](../.rules/rules.mdc).
-- [Dependencies](../.rules/dependencies.mdc) for tool evaluation and installation.
-- [Data and artifacts](../.rules/pipeline_io.mdc) for data preservation and migration.
-- [Changelog](../.rules/changelog.mdc) and [logging and errors](../.rules/logging_and_errors.mdc).
+- [Root agent instructions](../../AGENTS.md) and the [rule index](../../.rules/rules.mdc).
+- [Dependencies](../../.rules/dependencies.mdc) for tool evaluation and installation.
+- [Data and artifacts](../../.rules/pipeline_io.mdc) for data preservation and migration.
+- [Changelog](../../.rules/changelog.mdc) and [logging and errors](../../.rules/logging_and_errors.mdc).

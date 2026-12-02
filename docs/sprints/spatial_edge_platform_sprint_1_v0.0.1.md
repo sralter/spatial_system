@@ -2,11 +2,11 @@
 
 Created: Unknown (original local creation time was not recorded; first tracked on 2026-10-30T22:02:19Z)
 
-Last updated: 2026-11-10T21:57:35Z
+Last updated: 2026-12-02T19:54:54Z
 
-**Status:** Plan rewritten; human review and Sprint 1 acceptance pending.
+**Status:** Closed with explicit human acceptance on 2026-12-02; historical-tooling inventory deferred.
 
-**Current assignment:** Review this plan, then agree on checkpoint 1A.
+**Current assignment:** Closeout complete. Draft and review the [Sprint 002 bundle](002_first_datafusion_query/README.md); engine implementation is not yet authorized.
 
 **First project objective:** A Rust point-cloud SQL query engine using Apache DataFusion.
 
@@ -22,20 +22,20 @@ portfolio quality, correctness, and downstream usefulness justify this work. Exi
 OSS implementations are references and potential dependencies; proving a market gap
 or beating them is not an entry requirement.
 
-The [architecture rule](../.rules/architecture.mdc) is authoritative for project
-boundaries. [ADR 0001](../docs/decisions/0001-prioritize-selective-copc-sql.md) records
+The [architecture rule](../../.rules/architecture.mdc) is authoritative for project
+boundaries. [ADR 0001](../decisions/0001-prioritize-selective-copc-sql.md) records
 the earlier research direction; its historical baseline and gap-oriented revisit
 language do not make legacy tooling or a novelty claim prerequisites for this sequence.
 Any consequential change to an accepted architectural decision needs its own scoped
-ADR under the [decision rule](../.rules/documentation_decisions.mdc).
+ADR under the [decision rule](../../.rules/documentation_decisions.mdc).
 
 What exists and what does not:
 
 - The reusable Rust package still contains Cargo's `add` scaffold; no project query
   engine, point-summary API, file provider, or spatial pruning has been implemented.
-- The [ecosystem review](../docs/research/1-point-cloud-rust-ecosystem-review.md),
-  [query landscape](../docs/research/point-cloud-query-landscape.md), and
-  [retrospective](../docs/research/sprint-1-retrospective.md) preserve earlier work.
+- The [ecosystem review](../research/1-point-cloud-rust-ecosystem-review.md),
+  [query landscape](../research/point-cloud-query-landscape.md), and
+  [retrospective](../research/sprint-1-retrospective.md) preserve earlier work.
 - Earlier PDAL/DuckDB results are recorded experiments. They do not establish
   DataFusion integration, independent reproduction, or human acceptance. They were
   not rerun for this planning rewrite.
@@ -128,7 +128,7 @@ Use Cargo for Rust; do not revive the old conda environment as an engine prerequ
 Autzen was an externally downloaded airborne survey of Autzen Stadium and the
 surrounding University of Oregon campus in Eugene, Oregon. `boundaries` was a
 14-point synthetic fixture authored locally, not a downloaded survey. The
-[historical manifest](../benchmarks/pointcloud/datasets.json) records their origins.
+[historical manifest](../../benchmarks/pointcloud/datasets.json) records their origins.
 Acknowledging that history does not authorize another download or ongoing dataset use.
 
 Keep all current local artifacts for now, as previously requested. The inventory
@@ -143,19 +143,26 @@ checkpoint may identify these categories without removing anything:
 
 Protect the retrospective and original evidence. Do not copy tracked legacy data
 into new canonical locations as a workaround. New datasets and generated fixture
-files belong outside Git under the [data rule](../.rules/pipeline_io.mdc), with
+files belong outside Git under the [data rule](../../.rules/pipeline_io.mdc), with
 agreed provenance, locations, retention and costs. Code-based fixture generation
 can be versioned. A specific dataset choice and acquisition authorization must
 precede future downloads.
 
 ### Sprint 1 acceptance
 
-- [ ] Human can distinguish the project goal, existing Rust scaffold, and legacy experiments.
-- [ ] One recorded query/result and its limitations have been discussed; no novelty requirement remains.
-- [ ] Data origins and future acquisition boundaries are understood.
-- [ ] Historical-tooling inventory/disposition is reviewed, or explicitly deferred with a revisit trigger.
-- [ ] A bounded first-query assignment is agreed without authorizing later sprints.
-- [ ] Human review and acceptance are explicitly recorded; no remaining concern is silently closed.
+- [x] Human can distinguish the project goal, existing Rust scaffold, and legacy experiments.
+- [x] One recorded query/result and its limitations have been discussed; no novelty requirement remains.
+- [x] Data origins and future acquisition boundaries are understood.
+- [x] Historical-tooling inventory/disposition is reviewed, or explicitly deferred with a revisit trigger.
+- [x] A bounded first-query assignment is agreed without authorizing later sprints.
+- [x] Human review and acceptance are explicitly recorded; no remaining concern is silently closed.
+
+Accepted in the 2026-12-02 closeout discussion. Preserve the historical evidence
+and local environments/caches; do not maintain them as engine prerequisites.
+Revisit inventory before reusing, modifying, deleting, or adopting legacy tooling
+or data, or when disk pressure requires a decision. Tracked benchmark data remains
+a separately scoped review; this acceptance does not approve its migration or
+retroactively approve fixtures under the later synthetic-fixture exception.
 
 No engine dependency installation, dataset acquisition, benchmark execution, cleanup,
 repository extraction, release, staging or commit is part of Sprint 1 closeout.
@@ -197,16 +204,21 @@ these initial engine assignments.
 | 2026-10-30 | Historical agent-led research/baseline | See linked research and retrospective. Evidence exists; human understanding/acceptance was not certified. |
 | 2026-11-02 | Scope clarification | Engine learning/portfolio value affirmed without an OSS-gap prerequisite. Research closeout selected; local artifacts retained pending an inventory-only task. |
 | 2026-11-10 | Rules-aligned plan rewrite | Sprint 1 bounded to closeout; later capabilities separated into provisional sprints. Screenshot interpreted as operating modes, not tool selection. Document review and 1A agreement pending. |
+| 2026-12-02 | 1A accepted | Human explicitly accepted the walkthrough: synthetic narrow bounds select six points with Z sum 10 and mean 10/6; the recorded Autzen comparison establishes selected PDAL behavior, not future Rust performance or general scaling. |
+| 2026-12-02 | 1B accepted | Human agreed to retain artifacts and defer a fresh inventory until reuse, modification, cleanup, adoption, or disk pressure. No inventory, deletion, or benchmark rerun was performed. |
+| 2026-12-02 | 1C accepted | Human accepted the bounded in-memory COUNT/AVG assignment, human implementation ownership, and setup/cost decisions in 002a. Detailed planning is delegated; installation and engine implementation are not. See [Sprint 002](002_first_datafusion_query/README.md). |
+| 2026-12-02 | 1D accepted; sprint closed | Human explicitly stated, “I accept sprint 1 as closed. Let's proceed.” The next action is drafting and reviewing Sprint 002; deferred legacy work remains open. |
 
 **Rewrite verification:** current rules, backlog, ADR/research context, screenshot,
 repository map freshness and current Rust scaffold inspected. Document links, scope
 and diff checked at handoff. No engine, benchmark, network or package-installation
 checks were run; the local Beacon recall only queried reviewed memory with uploads off.
-No human checkpoint or future implementation is marked complete by this rewrite.
+No human checkpoint or future implementation was marked complete by that rewrite.
+The later human acceptance is recorded separately above.
 
 ## 27. AI coding-agent contract for Sprint 1
 
-Use the [co-authoring protocol](../.rules/coauthoring_protocol.mdc) for the actual
+Use the [co-authoring protocol](../../.rules/coauthoring_protocol.mdc) for the actual
 rules; this section records the assignment boundary rather than a parallel policy.
 
 - This request delegates **the planning-document rewrite**, not engine implementation.

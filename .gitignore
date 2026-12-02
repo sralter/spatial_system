@@ -2,9 +2,16 @@ sra/
 # Project datasets and generated data remain local.
 /data/
 docs/research/open_source_repositories
-sprints/*
-!sprints/spatial_edge_platform_sprint_1_v0.0.1.md
-!sprints/backlog.md
+/docs/sprints/*
+!/docs/sprints/spatial_edge_platform_sprint_1_v0.0.1.md
+!/docs/sprints/backlog.md
+# Sprint 002 planning documents only; other bundle artifacts remain local.
+!/docs/sprints/002_first_datafusion_query/
+/docs/sprints/002_first_datafusion_query/*
+!/docs/sprints/002_first_datafusion_query/README.md
+!/docs/sprints/002_first_datafusion_query/002a_contract_and_setup.md
+!/docs/sprints/002_first_datafusion_query/002b_first_query.md
+!/docs/sprints/002_first_datafusion_query/002c_verification_and_handoff.md
 # Reproducible configurations are tracked; environments and measurements are local.
 benchmarks/pointcloud/.tools/
 benchmarks/pointcloud/.env/

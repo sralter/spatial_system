@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "1edaa42e254c9ef51edc983c92f2d09e1d2282fdc91ee48ae7b40808be4d25fd",
+  "fingerprint": "b900381a40e7ad13cf8a479a91488905b283c72638364d78b0a71c52b2470202",
   "directories": {
     ".": [
       ".gitignore",
@@ -44,6 +44,16 @@
       "point-cloud-query-landscape.md",
       "sprint-1-retrospective.md"
     ],
+    "docs/sprints": [
+      "backlog.md",
+      "spatial_edge_platform_sprint_1_v0.0.1.md"
+    ],
+    "docs/sprints/002_first_datafusion_query": [
+      "002a_contract_and_setup.md",
+      "002b_first_query.md",
+      "002c_verification_and_handoff.md",
+      "README.md"
+    ],
     "rust": [
       "COURSE_PROGRESS.md"
     ],
@@ -58,10 +68,6 @@
       "unit1_consolidation.rs",
       "unit1_notes.rs",
       "unit2_notes.rs"
-    ],
-    "sprints": [
-      "backlog.md",
-      "spatial_edge_platform_sprint_1_v0.0.1.md"
     ],
     "tools": [
       "README.md",

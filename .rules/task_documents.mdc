@@ -6,7 +6,7 @@ alwaysApply: false
 # Task documents and sprint bundles
 
 Created: 2026-12-02T18:30:09Z
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-02T19:54:54Z
 
 ## Ownership and applicability
 
@@ -27,16 +27,16 @@ this rule. This rule does not authorize creating the proposed future bundles.
 
 ## Location and identity
 
-Use `sprints/<three-digit sequence>_<snake_case_name>/`, a `README.md` overview,
+Use `docs/sprints/<three-digit sequence>_<snake_case_name>/`, a `README.md` overview,
 and `<bundle-number><lowercase-letter>_<snake_case_name>.md` task files. Use the
 next unused sprint sequence; preserve assigned numbers and letters in revisions.
 Keep full zero-padded IDs in headings, filenames, dependencies, and handoff labels.
 For example, title `002a_contract_review.md` as `Lesson 002a — Contract review`.
 
-Use the existing sprint plan and [backlog](../sprints/backlog.md) for parent scope
+Use the existing sprint plan and [backlog](../docs/sprints/backlog.md) for parent scope
 and revisit triggers. Do not introduce another tracker. When a bundle is scoped,
 include a narrow ignore exception for its intended documents if necessary;
-`sprints/*` is currently ignored except for named existing records. Do not broadly
+`docs/sprints/*` is currently ignored except for named existing records. Do not broadly
 expose local artifacts or force-add ignored files as a shortcut.
 
 Draft the full ordered bundle before its implementation. Drafting does not
@@ -75,7 +75,7 @@ Replace placeholders with actual context; omit metadata that has no relevance.
 # Lesson 002a — Concrete outcome
 
 Created: <UTC timestamp>
-Last updated: <UTC timestamp>
+Last updated: 2026-12-02T19:54:54Z
 
 > **Sprint:** 002 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — assignment · **Handoff:** “Lesson 002a ready”
