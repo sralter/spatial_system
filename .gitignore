@@ -14,6 +14,7 @@ docs/research/open_source_repositories
 !/docs/sprints/002_first_datafusion_query/002c_verification_and_handoff.md
 !/docs/sprints/002_first_datafusion_query/002a_walkthrough.md
 !/docs/sprints/002_first_datafusion_query/002b_walkthrough.md
+!/docs/sprints/002_first_datafusion_query/002c_walkthrough.md
 # Reproducible configurations are tracked; environments and measurements are local.
 benchmarks/pointcloud/.tools/
 benchmarks/pointcloud/.env/

@@ -1,12 +1,13 @@
 # Lesson 002b walkthrough — From four points to a SQL answer
 
 Created: 2026-12-03T19:05:20Z
-Last updated: 2026-12-03T19:05:20Z
+Last updated: 2026-12-03T21:00:56Z
 
 **Companion to:** [002b assignment and retrospective](002b_first_query.md).
 **Audience:** A programmer learning Rust and building their first query integration.
-**Status:** Teaching material prepared after the waived human attempt; human review
-and acceptance of 002b remain pending. This is project documentation, not coursework.
+**Status:** Teaching material for the 002b implementation snapshot. The human later
+directed progression to 002c; final sprint acceptance remains pending. This is
+project documentation, not coursework.
 **Branch:** `feature/002-first-query` → `main`; implementation is uncommitted above
 context revision `5927302`. Source fingerprint and original execution evidence are
 in the task retrospective. Code was inspected again on 2026-12-03; this walkthrough
@@ -404,8 +405,9 @@ not encoded by choosing a special numerical value such as zero.
 
 ## 14. The tests encode the contract, not just compilation success
 
-Four query tests run through actual engine behavior, plus the original scaffold
-test remains. Their purpose is easiest to see as possible wrong implementations:
+At the 002b checkpoint, four query tests ran through actual engine behavior, plus
+the original scaffold test. 002c later adds a fifth query test for one typed empty
+batch; its [walkthrough](002c_walkthrough.md) explains that addition. Their purpose is easiest to see as possible wrong implementations:
 
 | Test | A plausible mistake it would catch |
 |---|---|
@@ -584,7 +586,8 @@ without imagining that an empty table has lost its schema. Finally, locate where
 a mismatched batch leaves the function as an error rather than becoming a result.
 These are learning prompts, not a closed-book examination or a new acceptance gate.
 
-Our next checkpoint is still human review of 002b. Sprint 002c and final integration
-have not been executed by producing this walkthrough. Understanding these few
-boundaries gives us a sound base for later filtering and file access without
-pretending those capabilities already exist.
+The original walkthrough was prepared for human review of 002b. The human
+subsequently directed progression to 002c, whose companion records final verification
+and the remaining human acceptance decision. Understanding these few boundaries
+gives us a sound base for later filtering and file access without treating those
+future capabilities as implemented.

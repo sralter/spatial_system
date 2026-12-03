@@ -110,6 +110,12 @@ mod tests {
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn empty_batch_has_zero_count_and_null_mean() {
+        let result = query_points(schema(), vec![batch(&[])]).await.unwrap();
+        assert_result(&result, 0, None);
+    }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn aggregate_is_independent_of_batch_boundaries() {
         let result = query_points(schema(), vec![batch(&ROWS[..1]), batch(&ROWS[1..])])
             .await

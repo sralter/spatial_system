@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "17a997ccc2306a5324b1353d2a820e80cfe1d2301640a232e77a1d71e6eadae9",
+  "fingerprint": "0afcc9622790f286972209d2674d60fc2253e86706a6a92b200ff4fc73559b86",
   "directories": {
     ".": [
       ".gitignore",
@@ -54,6 +54,7 @@
       "002b_first_query.md",
       "002b_walkthrough.md",
       "002c_verification_and_handoff.md",
+      "002c_walkthrough.md",
       "README.md"
     ],
     "rust": [
@@ -163,12 +164,16 @@
         107
       ],
       [
-        "tests.aggregate_is_independent_of_batch_boundaries",
+        "tests.empty_batch_has_zero_count_and_null_mean",
         113
       ],
       [
+        "tests.aggregate_is_independent_of_batch_boundaries",
+        119
+      ],
+      [
         "tests.mismatched_batch_schema_is_an_error",
-        121
+        127
       ]
     ],
     "tools/repo_map.py": [

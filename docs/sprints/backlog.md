@@ -1,7 +1,7 @@
 # Project follow-ups
 
 Created: 2026-11-10T15:55:25Z
-Last updated: 2026-12-03T16:53:16Z
+Last updated: 2026-12-03T21:00:56Z
 
 Deferred items from the project-rules review. Check the revisit triggers when
 scoping new work; entries are not implementation authorization or scheduled jobs.
@@ -37,7 +37,7 @@ Create the section or archive when needed, retaining resolutions and links.
 | Durable task records | Format/location applied; Sprint 002 draft review pending | Review the first new bundle | [Sprint 002](002_first_datafusion_query/README.md) uses the agreed task format and a narrow ignore exception for four planning documents. Existing Sprint 1 identity is preserved; no additional tracker was created. |
 | Sprint 1 closeout and engine sequence | Complete; explicit human acceptance on 2026-12-02 | Scope the next bounded sprint | Checkpoints 1A–1D accepted in the [Sprint 1 log](spatial_edge_platform_sprint_1_v0.0.1.md#5-checkpoint-log); engine-first sequence affirmed. The [Sprint 002 contract](002_first_datafusion_query/README.md) is agreed, detailed bundle review pending. No engine implementation is authorized yet. |
 | Legacy benchmark runtime footprint | Deferred by accepted checkpoint 1B; retain artifacts | Before reuse, modification, deletion, adoption, or when disk pressure requires a decision | Perform a focused read-only inventory of affected environments, caches, data, and evidence; agree on subsequent changes. No current footprint measurement, cleanup, package adoption, or benchmark rerun was performed. Tracked-data review remains separate. |
-| Sprint 002 package and setup | 002a accepted; 002b implementation/checks finished, human review pending | Human reviews 002b before 002c execution or final integration | [002a](002_first_datafusion_query/002a_contract_and_setup.md) accepted on 2026-12-03; independent human cleanup resolved disk preflight (about 60 GiB observed). [002b](002_first_datafusion_query/002b_first_query.md) records 5 passing tests, successful example/Clippy, about 207 MiB Cargo registry and 2.19 GiB target storage, and a nonfatal Apple linker warning. Retain the 12 GiB starting disk allowance and existing limits. |
+| Sprint 002 package and setup | 002a accepted; progression from 002b authorized; 002c verification/handoff finished, final human acceptance pending | Human reviews Sprint 002 outcome before integration or Sprint 003 implementation | [002c](002_first_datafusion_query/002c_verification_and_handoff.md) records six passing tests, successful example/Clippy, about 207 MiB registry / 2.20 GiB target storage, and the retained macOS linker warning. [Teaching walkthrough](002_first_datafusion_query/002c_walkthrough.md) accompanies final review. Keep the sprint branch and 12 GiB starting disk allowance; no production query expansion occurred. |
 | Future language directories | Deferred | Before adding project Python or Swift source | Review the existing python/ and swift/ ignore rules and agree on the component layout before exposing intended source files to Git. |
 | Logging framework and scrubber | Deferred | When diagnostic needs justify implementation | Scope the logging framework and automatic scrubber, including synthetic privacy checks. Define a separate access boundary if protected values must be inaccessible to the application. |
 

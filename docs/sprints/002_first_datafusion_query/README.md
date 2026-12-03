@@ -1,10 +1,10 @@
 # Sprint 002 — First working DataFusion integration
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-03T19:05:20Z
+Last updated: 2026-12-03T21:00:56Z
 
 > **Sprint:** 002 · **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — 002b review · **Status:** 002a accepted; 002b implemented/checked, human review pending
+> **Phase:** 3 — final sprint review · **Status:** Agent work/checks finished; human Sprint 002 acceptance pending
 > **Working branch:** `feature/002-first-query` · **Merge target:** `main`
 
 Parent: [Sprint 1 closeout and engine sequence](../spatial_edge_platform_sprint_1_v0.0.1.md).
@@ -35,7 +35,8 @@ found only the `add` scaffold and one test in
 in that package do not establish engine capability. No runtime checks were run
 while initially preparing this bundle. The later 002a assessment inspected context
 revision `26e06db4b82ed5713ed2089b81e067e8ad457fb7`; its document updates are
-uncommitted relative to that revision. Engine execution remains unverified.
+uncommitted relative to that revision at the assessment handoff. Subsequent
+002b/002c execution evidence is linked below; those earlier claims are historical.
 
 The first observable outcome is a locally runnable SQL result with independently
 known answers. Human implementation is the default; the agent drafts this bundle
@@ -54,8 +55,9 @@ or sprint duration has been agreed.
 
 The human accepted 002a and the 002b assignment on 2026-12-03, delegated agent
 execution of 002b through verification/retrospective, and waived its human attempt.
-002b implementation/checks are finished and its retrospective records actual
-results; human acceptance remains pending. 002c remains unstarted.
+The human subsequently directed agent implementation and a teaching walkthrough
+for 002c, satisfying the 002b progression gate. Agent-side 002c verification/handoff
+is now finished; human final review of Sprint 002 remains pending.
 
 The approved planning branch `feature/sprint-002-planning` was fast-forward merged
 into local `main` at `5927302`; `feature/002-first-query` was then created for the
@@ -71,8 +73,8 @@ when applicable checks pass and the human approves the resulting work.
 | ID | Topic | File | Tier | Status |
 |---|---|---|---|---|
 | 002a | Contract and setup decision | [002a](002a_contract_and_setup.md) | A | Accepted by human on 2026-12-03 |
-| 002b | First SQL result and essential checks | [002b](002b_first_query.md) | B | Implementation/checks finished; human acceptance pending |
-| 002c | Verification and handoff | [002c](002c_verification_and_handoff.md) | B | Draft; blocked on accepted 002b |
+| 002b | First SQL result and essential checks | [002b](002b_first_query.md) | B | Progression to 002c approved by human direction, 2026-12-03 |
+| 002c | Verification and handoff | [002c](002c_verification_and_handoff.md) | B | Verification/handoff finished; human sprint acceptance pending |
 
 Tier A reflects the Arrow/DataFusion boundary and dependency decision, not
 permission to expand the sprint. The expected fixture is tiny and created in Rust
@@ -84,9 +86,10 @@ The human requested in-depth retrospective teaching material after the waived
 implementation attempts. Read the [002a decision walkthrough](002a_walkthrough.md)
 for the assessment/design choices and the [002b code walkthrough](002b_walkthrough.md)
 for the implemented Rust/Arrow/DataFusion path, tests, and measured build-artifact
-sizes. These share their task identities and this sprint branch; they are not new
-assignments or proof of human acceptance. No 002c execution or final integration
-has occurred while preparing them.
+sizes. The [002c verification walkthrough](002c_walkthrough.md) explains the added
+empty-batch case and final evidence review. These share their task identities and
+this sprint branch; they are not new assignments or proof of human acceptance.
+Final integration remains unapproved.
 
 ## Exclusions and ownership
 
@@ -139,3 +142,15 @@ formatting checks passed. Registry storage was about 207 MiB and package target
 about 2.19 GiB, within the accepted budgets. Test/example links succeeded with an
 Apple unwind-table warning; see the [002b retrospective](002b_first_query.md#lesson-002b-retrospective-phase-3--review)
 for commands, source context, costs, known limits, and next review action.
+
+002c verification on 2026-12-03: six scoped library tests passed (five query cases
+plus scaffold), the exact README example printed `point_count=4 mean_z=2`, and
+Clippy/formatting passed. One typed-zero-row-batch test was added; no production
+query/example algorithm, dependency, or profile changed. See the
+[002c retrospective](002c_verification_and_handoff.md#lesson-002c-retrospective-phase-3--review)
+for source fingerprint, commands, resource observations, and the known linker warning.
+
+**Final review:** Human reviews 002c and its companion and accepts Sprint 002 or
+records bounded concerns. Keep `feature/002-first-query` until the resulting work
+is approved for integration. No final merge, push, branch deletion, or Sprint 003
+implementation is authorized by these successful checks.

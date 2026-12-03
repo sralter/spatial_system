@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-03T16:46:50Z
+Last updated: 2026-12-03T21:00:56Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -44,10 +44,32 @@ The example constructs four hand-authored XYZ rows in code:
 point_count=4 mean_z=2
 ```
 
-Tests also cover a schema-preserving empty table, uneven batch splitting, and a
-batch whose Z type disagrees with the declared table schema. Selected values and
+Tests also cover a schema-preserving empty table both with no batches and with one
+typed zero-row batch, uneven batch splitting, and a batch whose Z type disagrees
+with the declared table schema. Selected values and
 their mean are exactly representable; these tests do not claim general exact
 floating-point arithmetic.
+
+### Verification coverage and reading path
+
+| Query test | Independently expected behavior |
+|---|---|
+| `preserves_duplicates_in_aggregate` | Four rows, including a duplicate: count 4, mean 2. |
+| `empty_table_has_zero_count_and_null_mean` | Declared schema, no batches: one result row, count 0, null mean. |
+| `empty_batch_has_zero_count_and_null_mean` | Same schema, one batch with zero rows: the same empty aggregate. |
+| `aggregate_is_independent_of_batch_boundaries` | The four rows split 1+3 still yield count 4, mean 2. |
+| `mismatched_batch_schema_is_an_error` | Int64 Z batch against declared Float64 Z schema returns an error. |
+
+The shared assertions inspect result field names/types/nullability and exactly one
+aggregate row. The original `add` scaffold test also remains, giving six library
+tests in the 002c handoff. This is not a coverage percentage or exhaustive SQL test.
+
+Start with the [002b code walkthrough](../../docs/sprints/002_first_datafusion_query/002b_walkthrough.md),
+then read the [002c verification walkthrough](../../docs/sprints/002_first_datafusion_query/002c_walkthrough.md).
+The task retrospectives record executed commands, environment, revision context,
+and results. The documented commands may compile missing/stale artifacts; after
+setup is cached, adding Cargo's `--offline` flag prevents network access and makes
+missing cached dependencies an explicit failure.
 
 Use explicit targets: historical learning binaries under `src/bin/` remain intact
 and are outside this workflow. Do not substitute unqualified `cargo test` or
@@ -70,3 +92,9 @@ budgets and stop conditions in [002a](../../docs/sprints/002_first_datafusion_qu
 No datasets, file readers, spatial/classification filters, generic SQL submission,
 services, bindings, or performance/scaling claims are part of this integration.
 All synthetic data is constructed in memory; no fixture/data files are generated.
+
+The verified development test/example links on this Mac emit a nonfatal
+`__eh_frame` compact-unwind size warning. Linking and execution succeed; unwind
+performance, optimized deployment size, other platforms, and large-data behavior
+remain unverified. Final Sprint 002 human acceptance is recorded in the bundle,
+separately from successful commands.

@@ -1,11 +1,11 @@
 # Lesson 002b — Execute the first SQL aggregate
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-03T19:05:20Z
+Last updated: 2026-12-03T21:00:56Z
 
 > **Sprint:** 002 · **Workstream:** [First DataFusion integration](README.md) · **Tier:** B
-> **Phase:** 3 — review · **Status:** Implementation/checks finished; human acceptance pending
-> **Handoff:** “Lesson 002b ready” — not yet granted
+> **Phase:** 3 — review · **Status:** Progression to 002c approved by human direction on 2026-12-03
+> **Handoff:** “Lesson 002b ready” — progression authorized by the human
 
 **Requires:** Explicitly accepted [002a](002a_contract_and_setup.md), including
 concrete files, compatible dependencies, resource limits, and setup authorization.
@@ -117,9 +117,10 @@ only; no bounded-memory, large-data, or cross-platform performance claim follows
 
 **Label:** **Lesson 002b ready** — working query, essential checks, explanation,
 and explicit human acceptance exist; final sprint verification remains in 002c.
-**Status / next action:** Agent implementation, checks, and retrospective finished;
-human reviews the actual result and records acceptance or concerns. 002c and final
-branch integration remain pending. No automatic commit/push/merge is authorized.
+**Status / next action:** Human explicitly directed agent implementation of 002c
+after receiving the 002b work/walkthrough. The dependency gate is satisfied by that
+direction; final Sprint 002 review and integration remain pending. The execution
+evidence below retains the original 002b snapshot; see 002c for later checks.
 Record actual commands, failures/resolutions, environment, and revision context
 under the testing rule before presenting execution for review.
 
@@ -239,3 +240,12 @@ use or when performance/packaging becomes a scoped task. 002c remains unstarted;
 reuse this evidence there rather than rebuilding the same harness. Keep the sprint
 branch through remaining work and merge only after the resulting work is explicitly
 approved; no automatic commits or pushes were performed.
+
+### Subsequent disposition — 2026-12-03
+
+After receiving the implementation and teaching walkthrough, the human requested,
+“Please proceed with implementing 002c” and its retrospective walkthrough. This
+direction is recorded as authorization to progress from 002b; it does not imply a
+separate certification of understanding or final Sprint 002 acceptance. The
+[002c handoff](002c_verification_and_handoff.md) records one additional test and
+updated verification without rewriting the historical 002b results above.
