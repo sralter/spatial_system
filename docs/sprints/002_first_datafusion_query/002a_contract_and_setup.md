@@ -1,10 +1,11 @@
 # Lesson 002a — Agree on the query contract and setup
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-02T19:54:54Z
+Last updated: 2026-12-03T15:56:55Z
 
 > **Sprint:** 002 · **Workstream:** [First DataFusion integration](README.md) · **Tier:** A
-> **Phase:** 1 — assignment · **Handoff:** “Lesson 002a ready” — not granted
+> **Phase:** 3 — review · **Status:** Agent assessment complete; human acceptance pending
+> **Handoff:** “Lesson 002a ready” — completion label not yet granted
 
 **Requires:** Accepted [Sprint 1 closeout](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Blocks:** [002b](002b_first_query.md); this is a hard acceptance dependency.
@@ -13,9 +14,11 @@ Last updated: 2026-12-02T19:54:54Z
 [dependencies](../../../.rules/dependencies.mdc), and
 [Cargo manifest](../../../rust/spatial-core/Cargo.toml).
 **Working branch / merge target:** `feature/sprint-002-planning` → `main`;
-record the actual execution branch before changing package setup.
-**Ownership:** Human decides and accepts the contract/setup; agent assists with
-bounded source/documentation investigation and explanations. No code is delegated.
+assessment executed on this existing feature branch; no package setup changed.
+**Ownership:** On 2026-12-03 the human reviewed the assignment, delegated 002a to
+the agent, and waived the human attempt for this lesson. The agent performed the
+assessment and document updates. The human retains final acceptance and ownership
+of subsequent lessons; no engine code or installation was delegated by this request.
 
 ## Objective
 
@@ -52,37 +55,198 @@ do not repair unrelated learning targets during this lesson.
 
 ## Approach and alternatives
 
-Prefer using the existing Rust package if inspection confirms a clean, bounded
-addition is possible. Confirm rather than assume its location. A new crate is an
-alternative only if it avoids a demonstrated ownership/build conflict; do not
-create a workspace or move learning files as incidental setup.
+Use the existing `rust/spatial-core/` package, subject to human acceptance below.
+Offline Cargo metadata confirms one library and four automatically discovered
+historical binary targets. Explicit `--lib` and `--example first_query` checks keep
+this assignment separate from those binaries. Source inspection found note files
+with commented-out entry points, so an unqualified package build/test would be an
+unhelpful default. None of those targets was compiled or changed in this assessment.
+A new crate/workspace and source moves have no demonstrated need at this stage.
 
 Use DataFusion's existing in-memory table path. Verify the selected version's
 official documentation/examples for Arrow compatibility, async runtime needs,
-minimum Rust version, and feature flags. Include direct dependencies only where
-our code uses their APIs; avoid duplicate incompatible Arrow versions. No public
-API shape or version is settled by this planning sketch.
+minimum Rust version, and feature flags. The assessment below proposes concrete
+versions and a native Arrow/result boundary; runtime compatibility remains to be
+tested in 002b after acceptance and setup authorization.
 
 ## Sketches
 
-Proposed contract for review, not an implemented schema:
+Assessment proposal for human acceptance, not an implemented schema:
 
 | Boundary | Proposed shape |
 |---|---|
 | Input | Non-null, finite Float64 `x`, `y`, `z`; synthetic Cartesian frame, metres on all axes; no geographic CRS. |
 | Table | Registered as `points`; preserve duplicates and the schema even with zero rows. |
 | Query | Fixed `SELECT COUNT(*) AS point_count, AVG(z) AS mean_z FROM points;` |
-| Output | Exactly one aggregate row; integer count and nullable floating-point mean. Confirm exact Arrow output types against the selected release. |
+| Output | Exactly one aggregate row across collected batches, columns in SQL order: `point_count` Int64 non-null, `mean_z` Float64 nullable. Count is exact; empty mean is null, never zero or NaN. |
 | Errors | Propagate construction, registration, planning, and execution failures; never turn failure into a valid zero/null answer. |
 
 Do not add a generic input-validation API. Null/non-finite coordinates, arbitrary
 schemas, and arbitrary user-submitted SQL are outside the proposed initial scope;
 document this limit instead of claiming general support.
 
-Suggested independent cases: Z values `[0, 0, 2, 6]` yield count 4 and mean 2;
-zero rows yield count 0 and null mean. Make the first two complete XYZ rows equal
-so duplicate preservation is actually checked. Agree on numerical tolerances
-and whether a small multi-batch case adds useful coverage.
+Use hand-authored rows `(0,0,0)`, `(0,0,0)`, `(1,1,2)`, `(2,2,6)` in metres.
+Z sum is 8, count is 4, and mean is 2. These integer-valued f64 examples are exactly
+representable; assert the mean exactly for these selected cases, not as a general
+floating-point guarantee. Zero rows yield count 0 and null mean. Include a second
+representation of the same rows split into batches of one and three: the mean
+remains 2, whereas averaging the two batch means would incorrectly give 4/3.
+
+## Assessment: concrete implementation and setup proposal
+
+### Interface, files, and failures
+
+Keep one native async boundary, without a custom point or summary type:
+
+```rust
+// Signature sketch only; not compiled or implemented.
+pub async fn query_points(
+    schema: datafusion::arrow::datatypes::SchemaRef,
+    batches: Vec<datafusion::arrow::record_batch::RecordBatch>,
+) -> datafusion::error::Result<Vec<datafusion::arrow::record_batch::RecordBatch>>;
+```
+
+The caller supplies the declared, trusted XYZ schema and batches; arbitrary schemas
+are not supported by contract. The helper creates a fresh session, registers one
+in-memory table, and executes only the fixed SQL above. It returns native results
+and propagates construction/registration/planning/execution errors without panic
+or fallback values. No SQL string is accepted from a caller. The caller runs the
+async helper inside Tokio; the library does not create or hide its own runtime.
+
+The empty representation is the declared schema and an empty batch vector inside
+one partition (`vec![vec![]]`), not zero partitions. For a rejection check, supply
+the correct declared XYZ schema with a batch whose `z` is Int64 rather than Float64;
+table construction should return an error. This checks an existing boundary,
+without creating a generic schema-validation framework.
+
+| Proposed file | Responsibility / lesson |
+|---|---|
+| `rust/spatial-core/Cargo.toml` and `Cargo.lock` | Approved dependencies and low-disk development profiles; 002b. |
+| `rust/spatial-core/src/lib.rs` | Export `query`; retain existing scaffold/test; 002b. |
+| `rust/spatial-core/src/query.rs` | One async helper and focused inline unit tests; 002b, completed in 002c. |
+| `rust/spatial-core/examples/first_query.rs` | Small runnable example using the helper; first path in 002b, final demonstration in 002c. |
+| `rust/spatial-core/README.md` | Component purpose, input contract/units, commands, and limitations; 002b/002c. |
+
+These future paths are a plan, not files created by 002a. Inline unit tests permit
+`cargo test --lib` without building the historical binary targets. Example output
+prints count/nullable mean and propagates errors; it need not add a table renderer.
+
+### Dependency selection
+
+Candidate declarations for 002b; **not applied**:
+
+```toml
+[dependencies]
+datafusion = { version = "56.0.0", default-features = false, features = ["sql"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt-multi-thread"] }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false
+```
+
+Cargo's normal compatible-version requirements apply; retain the actual resolution
+in `Cargo.lock`, inspect its features, and use `--locked` after initial resolution.
+The sampled DataFusion release requires Rust 1.95.0 and Arrow 60.1.0-compatible
+crates. Installed Rust/Cargo 1.98.1 satisfy that declared Rust floor; this is not a
+compiled compatibility result. Use `datafusion::arrow` re-exports so a separate
+Arrow dependency cannot accidentally introduce another major version. No toolchain
+upgrade, root workspace, Python environment, or change to `mise.toml` is proposed.
+
+SQL is needed; Parquet, compression, and optional expression families are not needed
+for this query. Disabling defaults reduces optional dependencies; it does not strip
+all file/network-related transitive crates from DataFusion. Tokio is used directly
+only by example/test macros, so it is a dev dependency. Its selected version meets
+DataFusion's `^1.52` requirement. Runtime worker count and query target partitions
+should both be small (propose 2 workers and 1 target partition) for this fixture.
+Actual feature unification is still unverified until Cargo resolution.
+
+The zero-debug, non-incremental profiles trade debugging information and faster
+repeat compilation for less disk usage. Use development/test builds only; no
+release build, documentation build, LTO, or new linker is proposed. Compiler/linker
+availability for the resolved graph remains a first-build check; do not install
+system tools automatically if it fails.
+
+### Resource envelope and authorization
+
+Observed on 2026-12-03: macOS/Darwin arm64; package `target/` approximately 16 MB;
+`df -h` reports approximately **7.0 GiB available** on the project volume. No selected
+DataFusion/Arrow/Tokio source directories were present in the existing Cargo source
+cache. `CARGO_HOME` resolves to `/Users/sra/.cargo`; `CARGO_TARGET_DIR` is unset and
+offline metadata identifies `rust/spatial-core/target/` as the build directory.
+No Cargo config was present at the home, repository, or package paths inspected;
+`RUSTFLAGS` was unset. Disk availability is a point-in-time measurement.
+
+There is no resolved graph or cold-build measurement yet. Planning expectation,
+with low confidence: hundreds of MiB of package/index downloads, several GiB of
+expanded source/build artifacts, and a cold build measured in minutes to tens of
+minutes. These are engineering estimates, not upstream guarantees or local results;
+published rustdoc sizes/build durations are not our setup costs.
+
+Proposed envelope for a separately authorized first setup:
+
+| Resource | Proposed limit / stop condition |
+|---|---|
+| Downloads | Planning allowance of roughly 0.1–1 GiB of registry/index/crate traffic, unmeasured. Reassess if resolution reveals materially larger requirements. Expanded cache size is not network-byte accounting; no exact transfer quota is claimed. |
+| Cache expansion | At most 2 GiB additional Cargo cache/source storage under `/Users/sra/.cargo`. |
+| Build artifacts | At most 6 GiB additional package `target/` storage; limit compilation to 2 jobs. |
+| Free space | Start only with at least 12 GiB free on the shared volume; interrupt if observed free space drops below 3 GiB. |
+| Build time | Reassess after 30 minutes of active first-build time rather than silently continuing. |
+
+These are an estimated download allowance and proposed local budgets, not a
+guarantee that the build fits.
+Check resources during execution; a threshold check is not a filesystem quota.
+Current free space does **not** meet the proposed starting condition. Before setup,
+the human must decide whether to free space independently or agree on a different
+build/cache location and revised costs. No cleanup or relocation is authorized here.
+
+The 002a delegation covers this assessment and document updates only. No Cargo
+fetch, dependency resolution with downloads, build, installation, manifest/lockfile
+edit, or engine implementation has been performed or authorized for 002b. Human
+review must accept or revise this contract/resource proposal and explicitly cover
+setup execution; existing authorization should not be requested twice.
+
+### Planned commands after acceptance and authorized setup
+
+Run from the repository root. Initial dependency/lockfile resolution happens only
+after the accepted manifest edits; the commands below are future checks, **not run**:
+
+```sh
+cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --locked --jobs 2
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example first_query --locked --jobs 2
+cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example first_query --locked --jobs 2 -- -D warnings
+rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs
+```
+
+Check the small `lib.rs` export edit as well. Do not run unqualified `cargo test`,
+`--all-targets`, or a package-wide formatting rewrite over historical notes. If a
+selected tool is unavailable, report it rather than installing it automatically.
+
+### Primary-source evidence
+
+Read on 2026-12-03; metadata/source inspection, not execution:
+
+- [DataFusion 56.0.0 release manifest](https://raw.githubusercontent.com/apache/datafusion/56.0.0/Cargo.toml): Rust floor and Arrow family.
+- [Published manifest](https://docs.rs/crate/datafusion/56.0.0/source/Cargo.toml)
+  and [feature definitions](https://docs.rs/crate/datafusion/56.0.0/features): SQL feature and Tokio requirement. The browser served these through `latest` with a 56.0.0 header.
+- [Tagged library source](https://raw.githubusercontent.com/apache/datafusion/56.0.0/datafusion/core/src/lib.rs): Arrow re-export.
+- [Tagged MemTable source](https://raw.githubusercontent.com/apache/datafusion/56.0.0/datafusion/catalog/src/memory/table.rs): schema/batch checks and nonempty partition requirement.
+- [Tagged COUNT](https://raw.githubusercontent.com/apache/datafusion/56.0.0/datafusion/functions-aggregate/src/count.rs)
+  and [AVG](https://raw.githubusercontent.com/apache/datafusion/56.0.0/datafusion/functions-aggregate/src/average.rs): Int64 non-null count and Float64 return type for this AVG input.
+- [SessionContext](https://docs.rs/datafusion/56.0.0/datafusion/execution/context/struct.SessionContext.html): registration and async SQL/collection path; browser `latest` response identified 56.0.0.
+- [Tokio 1.54.1 features](https://docs.rs/crate/tokio/1.54.1/features): macros and multithread runtime features; no need for `full`.
+
+Some browser requests to exact-version API/source URLs failed, and some `latest`
+pages identified older 55.x releases. Those older pages were not treated as 56.0.0
+proof. Four bounded tagged source files were subsequently retrieved directly from
+the official repository to confirm the relevant contracts; no crate archive or
+dependency was downloaded. Exact resolved APIs still need the 002b compile/test.
 
 ## Subtasks (Phase 2 checklist)
 
@@ -114,16 +278,78 @@ interfaces, files, filtering, benchmarks, CI, legacy repair, and coursework chan
 
 ## Assumptions
 
-Accepted: human implementation, generated in-memory points, COUNT/AVG, duplicate
-and empty semantics. Proposed: details in the sketch, package reuse, exact versions,
-features, paths, and costs. No external dataset or committed fixture approval is
-needed for synthetic points constructed directly in Rust code.
+Accepted: the original sprint outcome and the explicit agent delegation for this
+assessment. The concrete package/interface/schema/dependency/resource choices above
+are now assessed proposals awaiting human acceptance, not approved installation
+instructions. Later lessons retain human implementation ownership. No external
+dataset or committed fixture approval is needed for points constructed in Rust code.
 
 **Label:** **Lesson 002a ready** — human accepted the documented contract, setup
 decision, and resource plan. It does not itself establish installation authority.
-**Status / next action:** Draft; human reviews the assignment, then undertakes the
-bounded assessment with agent assistance. 002b remains blocked on acceptance.
+**Status / next action:** Agent assessment complete; human reviews the concrete
+proposal, resource limits, and disk constraint. 002b remains blocked on explicit
+002a acceptance, covered setup authorization, and the agreed resource preconditions.
 
 ## Lesson 002a retrospective (Phase 3 — review)
 
-**Not started.**
+### Summary and ownership
+
+Assessment executed by the agent on 2026-12-03 after the human reviewed/delegated
+002a and waived the human attempt. No human implementation attempt occurred.
+Package reuse, a single native query boundary, exact synthetic expectations,
+minimal features, scoped commands, and a proposed resource envelope are documented.
+Downstream planning records were synchronized; their implementation did not begin.
+
+### Acceptance rubric
+
+| Criterion | Actual result / evidence |
+|---|---|
+| Contract and independent answers | Specified above: duplicate and split-batch count 4 / mean 2, empty count 0 / null mean, schema mismatch rejected. Human acceptance pending. |
+| Package/interface fit | Offline metadata confirms the existing library and four binary targets; scoped checks avoid historical notes. Future paths/signature recorded, not created. |
+| Compatibility and cost proposal | 56.0.0 manifest/tagged source and Tokio feature metadata inspected; installed compiler exceeds declared minimum. No resolution/build performed; costs remain estimates and budgets. |
+| Setup authority | Assessment/document edits authorized. Setup remains unapproved; measured free disk is below the proposed precondition. |
+
+### Verification evidence
+
+Context revision: `26e06db4b82ed5713ed2089b81e067e8ad457fb7`; working tree was clean
+when assessment began. Assessment document changes are uncommitted and are not
+described by that hash. Environment: Darwin arm64, rustc 1.98.1
+(`48a229cea`, 2026-09-01), cargo 1.98.1 (`797e8a9bc`, 2026-08-05).
+
+Executed read-only checks on 2026-12-03:
+
+- `rustc --version`, `cargo --version`, `command -v rustc cargo mise`, `uname -sm`:
+  established versions, mise shims, and platform.
+- `cargo metadata --offline --no-deps --format-version 1 --manifest-path rust/spatial-core/Cargo.toml`:
+  success; zero dependencies, one library, four binary targets, target directory identified.
+- Source/manifest/lockfile and relevant target declarations inspected; no compiler
+  result inferred from source inspection.
+- `du -sh /Users/sra/files/projects/spatial_system/rust/spatial-core/target`:
+  approximately 16 MB. `df -h /Users/sra/files/projects/spatial_system`:
+  approximately 7.0 GiB available. Selected Cargo source-cache directory checks:
+  no DataFusion, Arrow, or Tokio sources found. No cache/environment was created.
+- Beacon local recall returned no approved DataFusion memories after the supported
+  SQLite-access retry; no uploads occurred.
+- Official source/metadata retrieval: browser failures/stale versions noted above;
+  sandbox DNS failure on the first direct-source request, followed by a successful
+  approved read of four tagged source files. This was source research, not setup.
+
+Handoff checks: `git diff --check` passed; a read-only Python check verified 50
+local links/anchors across five planning records, whitespace, lesson sections,
+and the unstarted 002b/002c status. `tools/.venv/bin/python tools/repo_map.py`
+refreshed the map and its `--check` passed. `git diff --exit-code -- rust mise.toml
+.gitignore .rules` confirmed those inputs unchanged. Cargo builds/tests, lockfile
+resolution, installation, resource accounting
+during a build, and all non-Mac execution were **not run**; they require 002b setup.
+
+### Teaching notes, gaps, and next
+
+The schema describes an empty table even when no batches exist; a missing partition
+is a construction error rather than a valid empty table. Weighted aggregation across
+batches is another reason to let DataFusion compute AVG rather than averaging batch
+means ourselves. Arrow re-exports keep our batch types aligned with the engine.
+
+Human review/acceptance pending. The setup proposal is concrete, but neither the
+resolved graph nor actual cold-build costs are verified. Next owner: human reviews
+002a and chooses the disk/resource approach; then separately authorizes the agreed
+002b execution. No automatic cleanup, installation, or dependent implementation.

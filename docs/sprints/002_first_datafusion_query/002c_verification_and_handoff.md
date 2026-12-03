@@ -1,7 +1,7 @@
 # Lesson 002c — Verify and explain the first query
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-02T19:54:54Z
+Last updated: 2026-12-03T15:56:55Z
 
 > **Sprint:** 002 · **Workstream:** [First DataFusion integration](README.md) · **Tier:** B
 > **Phase:** 1 — assignment · **Handoff:** “Lesson 002c ready” — not granted
@@ -53,18 +53,18 @@ or broaden to unrelated targets simply to make the handoff appear comprehensive.
 
 ## Sketches
 
-Proposed acceptance matrix; revise against the accepted 002a contract:
+Assessed 002a acceptance matrix, pending human acceptance:
 
 | Case | Independent expectation | What it checks |
 |---|---|---|
 | Four rows with Z `0, 0, 2, 6`, first two complete XYZ rows identical | Count 4, mean 2 | Ordinary aggregation and duplicate preservation. |
 | Zero rows with the same schema | One row: count 0, null mean | Empty aggregate semantics, not an empty result table. |
-| Same four rows split into batches of one and three, if selected in 002a | Count 4, mean 2 | Result does not depend on batch boundaries; averaging batch means would be wrong. |
+| Same four rows split into batches of one and three, as proposed in the assessment | Count 4, mean 2 | Result does not depend on batch boundaries; averaging batch means would be wrong. |
 | Relevant error case selected in 002a | Explicit failure, not count 0 / null mean | Caller can distinguish failure from valid emptiness. |
 
 The arithmetic is hand-calculated; do not derive expected answers by rerunning the
-same implementation. Choose a justified floating-point comparison in 002a; these
-exactly representable sample values do not establish general numerical accuracy.
+same implementation. 002a proposes exact mean comparison for these
+exactly representable fixtures; this does not establish general numerical accuracy.
 
 ## Subtasks (Phase 2 checklist)
 
@@ -95,8 +95,9 @@ commits/merges, and starting Sprint 003 implementation.
 ## Assumptions
 
 002b's acceptance is required before this lesson executes. Existing scoped Cargo
-tooling is sufficient unless inspection proves otherwise. Exact paths/commands
-remain pending 002a; this draft intentionally contains no invented runnable commands.
+tooling is sufficient unless inspection proves otherwise. The assessed paths, commands, and resource
+preconditions are recorded in 002a and await acceptance. Use those scoped commands
+when authorized rather than broadening to historical binary targets.
 
 **Label:** **Lesson 002c ready** — reviewed demonstration and verification evidence
 exist, limitations are recorded, and the human explicitly accepts Sprint 002.

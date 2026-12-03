@@ -1,7 +1,7 @@
 # Lesson 002b — Execute the first SQL aggregate
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-02T19:54:54Z
+Last updated: 2026-12-03T15:56:55Z
 
 > **Sprint:** 002 · **Workstream:** [First DataFusion integration](README.md) · **Tier:** B
 > **Phase:** 1 — assignment · **Handoff:** “Lesson 002b ready” — not granted
@@ -41,8 +41,9 @@ before file-format and spatial concerns are introduced.
 ## Context walkthrough — what exists
 
 At drafting time the package contains only the `add` scaffold and historical
-notes; no Arrow/DataFusion path exists. 002a must replace the proposed schema,
-package/interface paths, and versions with accepted choices before execution.
+notes; no Arrow/DataFusion path exists. 002a now proposes a concrete
+schema, package/interface paths, versions, and resource limits; human acceptance
+and resolution of its disk-space precondition are required before execution.
 Read [lib.rs](../../../rust/spatial-core/src/lib.rs) and
 [Cargo.toml](../../../rust/spatial-core/Cargo.toml) again if they have changed.
 
@@ -50,8 +51,11 @@ Read [lib.rs](../../../rust/spatial-core/src/lib.rs) and
 
 Use existing Arrow and DataFusion APIs, preserving their native data and error
 representations where practical. Keep the query path small; avoid a mandatory
-`Point3D` layer, custom aggregation, service, or configuration framework. A library
-helper plus a small example may be appropriate, but 002a decides the actual shape.
+`Point3D` layer, custom aggregation, service, or configuration framework. The assessed 002a shape is
+`src/query.rs` with inline unit tests, one export in `src/lib.rs`, and
+`examples/first_query.rs` in `rust/spatial-core/`. Use the native signature, exact
+fixtures, dependencies/profiles, error check, and commands recorded in 002a after
+acceptance; keep one authoritative setup specification there.
 Do not expose a general arbitrary-SQL API merely to execute this fixed query.
 
 Add meaningful tests with the implementation; 002c is not permission to postpone
@@ -72,7 +76,8 @@ generated finite XYZ columns in declared units
 
 For the proposed Z values `[0, 0, 2, 6]`, expect count 4 and mean 2. For zero rows,
 keep the table schema and expect one result row with count 0 and null mean.
-Confirm these fixture choices in 002a; a construction error is not empty input.
+These are the assessed 002a fixtures, pending acceptance; a construction error
+is not empty input. Include the wrong-Z-type rejection check described there.
 
 ## Subtasks (Phase 2 checklist)
 
@@ -102,13 +107,15 @@ pruning, generic SQL submission, bindings, services, package moves not agreed in
 
 ## Assumptions
 
-002a establishes the exact contract and setup authority; it has not done so yet.
+The agent completed 002a's assessment; its concrete proposal awaits human
+acceptance. The 002a delegation does not delegate this lesson or authorize setup.
 Synthetic points are constructed in code. The first query demonstrates integration
 only; no bounded-memory, large-data, or cross-platform performance claim follows.
 
 **Label:** **Lesson 002b ready** — working query, essential checks, explanation,
 and explicit human acceptance exist; final sprint verification remains in 002c.
-**Status / next action:** Draft; blocked on accepted 002a and covered setup costs.
+**Status / next action:** Draft; blocked on accepted 002a, covered setup costs,
+and the agreed disk/resource preconditions. Human implementation remains the default.
 Record actual commands, failures/resolutions, environment, and revision context
 under the testing rule before presenting execution for review.
 
