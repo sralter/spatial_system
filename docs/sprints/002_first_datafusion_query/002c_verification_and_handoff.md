@@ -1,11 +1,11 @@
 # Lesson 002c — Verify and explain the first query
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-03T21:00:56Z
+Last updated: 2026-12-03T21:18:22Z
 
 > **Sprint:** 002 · **Workstream:** [First DataFusion integration](README.md) · **Tier:** B
-> **Phase:** 3 — review · **Status:** Verification/handoff prepared; final human acceptance pending
-> **Handoff:** “Lesson 002c ready” — not granted before human sprint acceptance
+> **Phase:** 3 — accepted · **Status:** Accepted in the human Sprint 002 closeout, 2026-12-03
+> **Handoff:** “Lesson 002c ready” — granted by final human acceptance
 
 **Requires:** Explicitly accepted [002b](002b_first_query.md) and its execution evidence.
 **Blocks:** Sprint 002 acceptance and dependent Sprint 003 implementation.
@@ -105,10 +105,10 @@ accepted resource limits were retained. Final 002c/Sprint 002 acceptance is pend
 
 **Label:** **Lesson 002c ready** — reviewed demonstration and verification evidence
 exist, limitations are recorded, and the human explicitly accepts Sprint 002.
-**Status / next action:** Agent implementation, checks, retrospective, and teaching
-companion prepared for final human review. Human may accept Sprint 002 or identify
-bounded concerns. Final integration and Sprint 003 implementation are not authorized
-by the checks or this handoff.
+**Status / next action:** Accepted and closed as part of Sprint 002 on 2026-12-03.
+Historical execution/review-pending statements in the retrospective describe the
+original handoff; the later final disposition below supersedes those status claims.
+Branch integration and the next sprint remain separate actions.
 
 ## Lesson 002c retrospective (Phase 3 — review)
 
@@ -204,3 +204,12 @@ and decides final Sprint 002 acceptance or bounded concerns. Final branch integr
 requires explicit approval of the resulting work. No commit, push, merge, or Sprint
 003 implementation occurred during 002c. The macOS warning and untested external
 input/platform/performance capabilities remain visible limitations.
+
+### Final human acceptance — 2026-12-03
+
+The human explicitly declared Sprint 002 accepted after reviewing the work and
+teaching material and reporting the changes pushed. This includes Lesson 002c.
+Accepted implementation/handoff revision: `9e0b63eb1ea270368d742912d0f657d002b686de`.
+The original execution evidence, limitations, and pending-review vintage above
+are preserved; final human acceptance supersedes the earlier pending status. No
+new tests, commit, push, or merge occurred while recording this disposition.

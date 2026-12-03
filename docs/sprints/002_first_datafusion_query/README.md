@@ -1,10 +1,10 @@
 # Sprint 002 — First working DataFusion integration
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-03T21:00:56Z
+Last updated: 2026-12-03T21:18:22Z
 
 > **Sprint:** 002 · **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — final sprint review · **Status:** Agent work/checks finished; human Sprint 002 acceptance pending
+> **Phase:** 3 — accepted · **Status:** Sprint 002 accepted and closed by the human on 2026-12-03
 > **Working branch:** `feature/002-first-query` · **Merge target:** `main`
 
 Parent: [Sprint 1 closeout and engine sequence](../spatial_edge_platform_sprint_1_v0.0.1.md).
@@ -57,7 +57,8 @@ The human accepted 002a and the 002b assignment on 2026-12-03, delegated agent
 execution of 002b through verification/retrospective, and waived its human attempt.
 The human subsequently directed agent implementation and a teaching walkthrough
 for 002c, satisfying the 002b progression gate. Agent-side 002c verification/handoff
-is now finished; human final review of Sprint 002 remains pending.
+is finished. The human explicitly accepted Sprint 002 on 2026-12-03 after
+reviewing the work/walkthroughs and reporting that the changes were pushed.
 
 The approved planning branch `feature/sprint-002-planning` was fast-forward merged
 into local `main` at `5927302`; `feature/002-first-query` was then created for the
@@ -73,8 +74,8 @@ when applicable checks pass and the human approves the resulting work.
 | ID | Topic | File | Tier | Status |
 |---|---|---|---|---|
 | 002a | Contract and setup decision | [002a](002a_contract_and_setup.md) | A | Accepted by human on 2026-12-03 |
-| 002b | First SQL result and essential checks | [002b](002b_first_query.md) | B | Progression to 002c approved by human direction, 2026-12-03 |
-| 002c | Verification and handoff | [002c](002c_verification_and_handoff.md) | B | Verification/handoff finished; human sprint acceptance pending |
+| 002b | First SQL result and essential checks | [002b](002b_first_query.md) | B | Accepted as part of final Sprint 002 acceptance, 2026-12-03 |
+| 002c | Verification and handoff | [002c](002c_verification_and_handoff.md) | B | Accepted as part of final Sprint 002 acceptance, 2026-12-03 |
 
 Tier A reflects the Arrow/DataFusion boundary and dependency decision, not
 permission to expand the sprint. The expected fixture is tiny and created in Rust
@@ -89,7 +90,7 @@ for the implemented Rust/Arrow/DataFusion path, tests, and measured build-artifa
 sizes. The [002c verification walkthrough](002c_walkthrough.md) explains the added
 empty-batch case and final evidence review. These share their task identities and
 this sprint branch; they are not new assignments or proof of human acceptance.
-Final integration remains unapproved.
+Sprint acceptance is now recorded; branch integration remains a separate action.
 
 ## Exclusions and ownership
 
@@ -107,7 +108,7 @@ agent nor the human has an additional sibling implementation assignment here.
 | Label | Establishes only |
 |---|---|
 | Lesson 002a ready | Contract, location, versions/features, and resource plan are documented and explicitly accepted. Downloads still require covered authorization. |
-| Lesson 002b ready | First query and essential checks executed, explained, and explicitly accepted; full sprint acceptance is pending. |
+| Lesson 002b ready | First query and essential checks executed, explained, and explicitly accepted; full sprint acceptance was subsequently granted on 2026-12-03. |
 | Lesson 002c ready | Verification and demonstration evidence reviewed; human explicitly accepts the sprint handoff and records remaining gaps. |
 
 No label is granted by drafting it. Task acceptance does not authorize a commit,
@@ -150,7 +151,17 @@ query/example algorithm, dependency, or profile changed. See the
 [002c retrospective](002c_verification_and_handoff.md#lesson-002c-retrospective-phase-3--review)
 for source fingerprint, commands, resource observations, and the known linker warning.
 
-**Final review:** Human reviews 002c and its companion and accepts Sprint 002 or
-records bounded concerns. Keep `feature/002-first-query` until the resulting work
-is approved for integration. No final merge, push, branch deletion, or Sprint 003
-implementation is authorized by these successful checks.
+## Final acceptance — 2026-12-03
+
+The human stated, “We can now declare sprint 002 accepted,” after reporting that
+changes were pushed and that the walkthroughs were helpful. Sprint 002 and its
+lessons are accepted and closed. Accepted implementation/handoff revision:
+`9e0b63eb1ea270368d742912d0f657d002b686de`. This acceptance entry is a later, uncommitted documentation update;
+it is not part of that revision.
+
+The six-test result, example output, known macOS linker warning, scope limitations,
+and storage observations remain as recorded in 002c. No new runtime verification
+is implied by acceptance. Branch integration is a separate action; no commit,
+push, merge, or branch deletion was performed to record this disposition. The next
+proposed assignment is scoping Sprint 003's exact in-memory filtering contract;
+no Sprint 003 implementation or bundle drafting is authorized by this closeout.

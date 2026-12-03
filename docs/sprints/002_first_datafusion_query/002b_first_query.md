@@ -1,11 +1,11 @@
 # Lesson 002b — Execute the first SQL aggregate
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-03T21:00:56Z
+Last updated: 2026-12-03T21:18:22Z
 
 > **Sprint:** 002 · **Workstream:** [First DataFusion integration](README.md) · **Tier:** B
-> **Phase:** 3 — review · **Status:** Progression to 002c approved by human direction on 2026-12-03
-> **Handoff:** “Lesson 002b ready” — progression authorized by the human
+> **Phase:** 3 — accepted · **Status:** Accepted in the human Sprint 002 closeout, 2026-12-03
+> **Handoff:** “Lesson 002b ready” — granted by final human acceptance
 
 **Requires:** Explicitly accepted [002a](002a_contract_and_setup.md), including
 concrete files, compatible dependencies, resource limits, and setup authorization.
@@ -117,12 +117,10 @@ only; no bounded-memory, large-data, or cross-platform performance claim follows
 
 **Label:** **Lesson 002b ready** — working query, essential checks, explanation,
 and explicit human acceptance exist; final sprint verification remains in 002c.
-**Status / next action:** Human explicitly directed agent implementation of 002c
-after receiving the 002b work/walkthrough. The dependency gate is satisfied by that
-direction; final Sprint 002 review and integration remain pending. The execution
-evidence below retains the original 002b snapshot; see 002c for later checks.
-Record actual commands, failures/resolutions, environment, and revision context
-under the testing rule before presenting execution for review.
+**Status / next action:** Accepted and closed as part of Sprint 002 on 2026-12-03.
+Historical execution/review-pending statements in the retrospective describe the
+original handoff; the later final disposition below supersedes those status claims.
+Branch integration and the next sprint remain separate actions.
 
 ## Lesson 002b retrospective (Phase 3 — review)
 
@@ -249,3 +247,12 @@ direction is recorded as authorization to progress from 002b; it does not imply 
 separate certification of understanding or final Sprint 002 acceptance. The
 [002c handoff](002c_verification_and_handoff.md) records one additional test and
 updated verification without rewriting the historical 002b results above.
+
+### Final human acceptance — 2026-12-03
+
+The human explicitly declared Sprint 002 accepted after reviewing the work and
+teaching material and reporting the changes pushed. This includes Lesson 002b.
+Accepted implementation/handoff revision: `9e0b63eb1ea270368d742912d0f657d002b686de`.
+The original execution evidence, limitations, and pending-review vintage above
+are preserved; final human acceptance supersedes the earlier pending status. No
+new tests, commit, push, or merge occurred while recording this disposition.

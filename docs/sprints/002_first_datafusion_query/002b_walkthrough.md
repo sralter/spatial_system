@@ -1,12 +1,12 @@
 # Lesson 002b walkthrough — From four points to a SQL answer
 
 Created: 2026-12-03T19:05:20Z
-Last updated: 2026-12-03T21:00:56Z
+Last updated: 2026-12-03T21:18:22Z
 
 **Companion to:** [002b assignment and retrospective](002b_first_query.md).
 **Audience:** A programmer learning Rust and building their first query integration.
 **Status:** Teaching material for the 002b implementation snapshot. The human later
-directed progression to 002c; final sprint acceptance remains pending. This is
+directed progression to 002c, then accepted Sprint 002 on 2026-12-03. This is
 project documentation, not coursework.
 **Branch:** `feature/002-first-query` → `main`; implementation is uncommitted above
 context revision `5927302`. Source fingerprint and original execution evidence are

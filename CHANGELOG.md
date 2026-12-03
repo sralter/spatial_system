@@ -2,7 +2,7 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-03T21:00:56Z
+Last updated: 2026-12-03T21:18:22Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
@@ -12,8 +12,8 @@ backfilled here; entries do not imply a release or human acceptance.
 - Completed agent-side [002c verification and handoff](docs/sprints/002_first_datafusion_query/002c_verification_and_handoff.md):
   added a typed-zero-row-batch regression case, mapped the contract to tests,
   verified the documented example, and authored a teaching walkthrough. Six library
-  tests and scoped Clippy/formatting pass; final Sprint 002 human acceptance remains
-  pending. The production query helper and dependency setup are unchanged.
+  tests and scoped Clippy/formatting pass; the human accepted Sprint 002 on
+  2026-12-03. The production query helper and dependency setup are unchanged.
 
 - Added teacher-style [002a](docs/sprints/002_first_datafusion_query/002a_walkthrough.md)
   and [002b](docs/sprints/002_first_datafusion_query/002b_walkthrough.md) companions,
@@ -24,7 +24,8 @@ backfilled here; entries do not imply a release or human acceptance.
 - Implemented the first in-memory Rust/DataFusion COUNT/AVG query in
   [Spatial Core](rust/spatial-core/README.md), with a runnable example and focused
   duplicate, empty-input, batch-boundary, and schema-mismatch tests. Five library
-  tests and scoped Clippy pass; 002b human review remains pending. Successful
+  tests and scoped Clippy pass; the work was subsequently accepted in Sprint 002
+  closeout. Successful
   macOS links emitted an unwind-table size warning, retained in the retrospective.
 - Adopted one feature branch per sprint bundle across planning and implementation,
   with integration after passing checks and explicit human approval of the result.

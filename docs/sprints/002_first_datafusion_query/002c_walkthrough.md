@@ -1,12 +1,13 @@
 # Lesson 002c walkthrough — Establishing confidence in the first query
 
 Created: 2026-12-03T21:00:56Z
-Last updated: 2026-12-03T21:00:56Z
+Last updated: 2026-12-03T21:18:22Z
 
 **Companion to:** [002c assignment and retrospective](002c_verification_and_handoff.md).
 **Audience:** A Rust beginner learning how to verify and hand off a small system.
-**Status:** Agent execution and teaching handoff prepared; human acceptance of
-002c and Sprint 002 remain pending. The user explicitly requested this companion.
+**Status:** 002c and Sprint 002 accepted by the human on 2026-12-03. This
+walkthrough preserves the original verification explanation; review-pending prose
+below describes the handoff before that subsequent acceptance.
 **Branch:** `feature/002-first-query` → `main`.
 **Source vintage:** Context revision `698d92e01372de14ecf415b1d80c1cf0b49b727a`,
 plus the uncommitted 002c empty-batch test and handoff documentation. The exact
@@ -289,3 +290,11 @@ source, 002b walkthrough, README, and task records while forming your explanatio
 The remaining decision is final review/acceptance of 002c and Sprint 002. Branch
 integration still requires your approval of the resulting work; passing tests and
 producing this document do not merge the branch or authorize Sprint 003 code.
+
+### Subsequent disposition
+
+The human accepted Sprint 002 on 2026-12-03 after reviewing the work/walkthroughs.
+The [bundle closeout](README.md#final-acceptance--2026-12-03) records the accepted
+revision and current status. The discussion of why human acceptance is separate
+from checks remains applicable; final integration and future implementation are
+separate actions. No new runtime verification was performed for this status update.
