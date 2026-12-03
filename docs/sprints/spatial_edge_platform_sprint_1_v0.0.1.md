@@ -2,7 +2,7 @@
 
 Created: Unknown (original local creation time was not recorded; first tracked on 2026-10-30T22:02:19Z)
 
-Last updated: 2026-12-02T19:54:54Z
+Last updated: 2026-12-03T21:26:34Z
 
 **Status:** Closed with explicit human acceptance on 2026-12-02; historical-tooling inventory deferred.
 
@@ -196,6 +196,73 @@ Remote object storage, Python interoperability, Swift visualization, architectur
 feature classification, weather streams, and richer failure/recovery experiments
 are later workstreams. Their inclusion in the platform vision does not put them in
 these initial engine assignments.
+
+### Roadmap clarification — 2026-12-03
+
+The human reaffirmed slow, engine-first progression while Sprint 002c is being
+worked on in a separate thread. This clarification records priorities and future
+interests; it does not establish Sprint 002 acceptance, authorize implementation,
+or accept every candidate sprint above as a detailed assignment.
+
+**Planning branch / merge target:** `feature/engine-roadmap` → `main`, in an
+isolated worktree based on local `main`. This updates the existing parent roadmap,
+not a new sprint bundle; future bundles retain their own branch across planning
+and implementation. The concurrent Sprint 002 working tree is outside this edit.
+
+#### Near-term emphasis
+
+Build the general point-cloud query capability before selecting a specialized
+application. Here, general means reusable across point-cloud questions, not an
+immediate commitment to arbitrary formats, user-submitted SQL, or a universal
+processing framework. Preserve native coordinates and metadata as already agreed.
+
+The proposed first batch remains 003–005: exact in-memory spatial/classification
+filtering, one independently verified local reader, then SQL over that local
+source using a full scan. The proposed second batch remains 006–007: conservative
+COPC candidate pruning with exact results, then a measured engine checkpoint.
+Confirm each scope after its prerequisites are accepted; split a bundle if reader
+feasibility or another boundary needs a separate investigation. Do not create the
+full future lesson bundles now.
+
+At Sprint 003 kickoff, a proposed lesson split is contract and fixture, filtered
+query implementation, then verification and explanation. Its contract should
+resolve inclusive bounds, classification representation, invalid bounds, missing
+values, duplicates, empty selections, and batch independence before implementation.
+These are planning questions, not newly accepted API decisions.
+
+#### Future workloads and devices
+
+Retain all three interests as future workstreams:
+
+- Terrain/elevation summaries within a selected area.
+- Object or vegetation classification and model inference. Decide separately
+  whether future model work includes training; no model/runtime is selected.
+- Weather data, including asynchronous streaming and processing under resource
+  constraints. This broadens the eventual platform beyond point clouds, but does
+  not add streaming or weather support to the current query-engine assignments.
+
+Begin simulated edge execution on one Mac using several local worker processes.
+Later device interests include an iPhone, Apple Watch, iPad, and possibly a work
+laptop. These are exploration targets, not promised equivalent worker roles.
+Evaluate each device's execution, connectivity, resource, and platform constraints
+when its experiment is scoped. Local process simulations do not establish behavior
+on those devices or across real networks.
+
+Introduce orchestration after a useful local workload exists. Preserve the
+candidate progression through autonomous, coordinated, and hybrid behavior;
+choose the exact orchestration insertion point at that checkpoint. Dagster,
+Airflow, and Kubernetes remain learning interests, with no installation or stack
+selection authorized. Workflow orchestration and container scheduling are distinct
+boundaries to investigate separately.
+
+A future Swift client remains part of the platform direction. A bounded local
+client could be considered once a useful operation and stable interface exist;
+completion of distributed execution is not an assumed prerequisite. Transport,
+bindings, UI scope, and device roles remain undecided.
+
+**Next planning action:** After accepted Sprint 002 handoff, agree on and draft
+Sprint 003 in full. Use these preferences to guide its examples without adding
+model inference, weather streams, orchestration, or device integration to it.
 
 ## 5. Checkpoint log
 
