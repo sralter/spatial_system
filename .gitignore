@@ -15,6 +15,13 @@ docs/research/open_source_repositories
 !/docs/sprints/002_first_datafusion_query/002a_walkthrough.md
 !/docs/sprints/002_first_datafusion_query/002b_walkthrough.md
 !/docs/sprints/002_first_datafusion_query/002c_walkthrough.md
+# Sprint 003 assignment documents only; other bundle artifacts remain local.
+!/docs/sprints/003_exact_filtering/
+/docs/sprints/003_exact_filtering/*
+!/docs/sprints/003_exact_filtering/README.md
+!/docs/sprints/003_exact_filtering/003a_contract_and_fixture.md
+!/docs/sprints/003_exact_filtering/003b_filtered_query.md
+!/docs/sprints/003_exact_filtering/003c_verification_and_handoff.md
 # Reproducible configurations are tracked; environments and measurements are local.
 benchmarks/pointcloud/.tools/
 benchmarks/pointcloud/.env/

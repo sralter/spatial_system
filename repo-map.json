@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "529bdb0f21f7ac719a73fe74278685277ce05736178208ea230bce8dfde36354",
+  "fingerprint": "b914df01b5a190355065ea8b60a45836af83bf4c0c8b619a19ec524a76f37435",
   "directories": {
     ".": [
       ".gitignore",
@@ -55,6 +55,12 @@
       "002b_walkthrough.md",
       "002c_verification_and_handoff.md",
       "002c_walkthrough.md",
+      "README.md"
+    ],
+    "docs/sprints/003_exact_filtering": [
+      "003a_contract_and_fixture.md",
+      "003b_filtered_query.md",
+      "003c_verification_and_handoff.md",
       "README.md"
     ],
     "rust": [

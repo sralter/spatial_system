@@ -2,11 +2,11 @@
 
 Created: Unknown (original local creation time was not recorded; first tracked on 2026-10-30T22:02:19Z)
 
-Last updated: 2026-12-03T21:26:34Z
+Last updated: 2026-12-03T21:42:11Z
 
 **Status:** Closed with explicit human acceptance on 2026-12-02; historical-tooling inventory deferred.
 
-**Current assignment:** Closeout complete. Draft and review the [Sprint 002 bundle](002_first_datafusion_query/README.md); engine implementation is not yet authorized.
+**Current assignment:** Sprint 002 is accepted and integrated. Review the [Sprint 003 draft bundle](003_exact_filtering/README.md), beginning with its filtering contract; no Sprint 003 implementation is authorized.
 
 **First project objective:** A Rust point-cloud SQL query engine using Apache DataFusion.
 
@@ -260,9 +260,10 @@ client could be considered once a useful operation and stable interface exist;
 completion of distributed execution is not an assumed prerequisite. Transport,
 bindings, UI scope, and device roles remain undecided.
 
-**Next planning action:** After accepted Sprint 002 handoff, agree on and draft
-Sprint 003 in full. Use these preferences to guide its examples without adding
-model inference, weather streams, orchestration, or device integration to it.
+**Next planning action:** The [Sprint 003 draft bundle](003_exact_filtering/README.md)
+is prepared following accepted Sprint 002 handoff and integration. Review its
+contract before implementation. Use these preferences to guide its examples without
+adding model inference, weather streams, orchestration, or device integration to it.
 
 ## 5. Checkpoint log
 
