@@ -1,11 +1,11 @@
 # Sprint 002 — First working DataFusion integration
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-03T15:56:55Z
+Last updated: 2026-12-03T19:05:20Z
 
 > **Sprint:** 002 · **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — 002a review · **Status:** Agent assessment complete; acceptance pending
-> **Working branch:** `feature/sprint-002-planning` · **Merge target:** `main`
+> **Phase:** 3 — 002b review · **Status:** 002a accepted; 002b implemented/checked, human review pending
+> **Working branch:** `feature/002-first-query` · **Merge target:** `main`
 
 Parent: [Sprint 1 closeout and engine sequence](../spatial_edge_platform_sprint_1_v0.0.1.md).
 Design: [architecture](../../../.rules/architecture.mdc),
@@ -52,23 +52,41 @@ or sprint duration has been agreed.
 | 002b | Explicit human acceptance of 002a and authorization covering setup costs | Implement only the agreed query path and its essential checks. |
 | 002c | Explicit human acceptance of 002b | Complete contract verification, the runnable demonstration, and the human handoff. |
 
-002a assessment executed on `feature/sprint-002-planning` and is now in Phase 3
-review. No setup or engine implementation has started. Passing assessment checks
-or accepting the bundle plan does not replace acceptance of individual lessons.
-Continue this feature branch for document review; record the actual branch again
-before 002b execution if integration changes it.
+The human accepted 002a and the 002b assignment on 2026-12-03, delegated agent
+execution of 002b through verification/retrospective, and waived its human attempt.
+002b implementation/checks are finished and its retrospective records actual
+results; human acceptance remains pending. 002c remains unstarted.
+
+The approved planning branch `feature/sprint-002-planning` was fast-forward merged
+into local `main` at `5927302`; `feature/002-first-query` was then created for the
+remaining Sprint 002 work, as explicitly requested. This one-time transition is
+recorded rather than retroactively presenting planning and implementation as one
+branch. Future bundles use one branch across all phases under the
+[Git workflow](../../../.rules/documentation_commits.mdc#working-branches).
+Keep this branch for the remaining lessons and final sprint review; merge only
+when applicable checks pass and the human approves the resulting work.
 
 ## Lesson index
 
 | ID | Topic | File | Tier | Status |
 |---|---|---|---|---|
-| 002a | Contract and setup decision | [002a](002a_contract_and_setup.md) | A | Agent assessment complete; human acceptance pending |
-| 002b | First SQL result and essential checks | [002b](002b_first_query.md) | B | Draft; blocked on accepted 002a |
+| 002a | Contract and setup decision | [002a](002a_contract_and_setup.md) | A | Accepted by human on 2026-12-03 |
+| 002b | First SQL result and essential checks | [002b](002b_first_query.md) | B | Implementation/checks finished; human acceptance pending |
 | 002c | Verification and handoff | [002c](002c_verification_and_handoff.md) | B | Draft; blocked on accepted 002b |
 
 Tier A reflects the Arrow/DataFusion boundary and dependency decision, not
 permission to expand the sprint. The expected fixture is tiny and created in Rust
 code; no dataset acquisition or separate binary fixture is needed.
+
+## Teaching companions
+
+The human requested in-depth retrospective teaching material after the waived
+implementation attempts. Read the [002a decision walkthrough](002a_walkthrough.md)
+for the assessment/design choices and the [002b code walkthrough](002b_walkthrough.md)
+for the implemented Rust/Arrow/DataFusion path, tests, and measured build-artifact
+sizes. These share their task identities and this sprint branch; they are not new
+assignments or proof of human acceptance. No 002c execution or final integration
+has occurred while preparing them.
 
 ## Exclusions and ownership
 
@@ -101,15 +119,23 @@ and no files/filtering in this sprint. See the accepted parent closeout.
 The [002a assessment](002a_contract_and_setup.md#assessment-concrete-implementation-and-setup-proposal)
 now proposes the exact schema, native helper interface, future file paths,
 DataFusion 56.0.0 with SQL-only optional features, Tokio 1.54.1 for tests/examples,
-and scoped checks. These choices and the resource envelope await human acceptance.
+and scoped checks. The human accepted these choices and the resource envelope
+and authorized their execution in 002b.
 
-A concrete preflight gap is disk space: about 7.0 GiB free was observed on
-2026-12-03; the proposed first-build envelope starts at 12 GiB free. No cleanup,
-relocation, dependency downloads, or installs are authorized. Review the contract and choose
-the disk/resource approach before authorizing 002b setup. The 002a retrospective
-records the actual assessment; 002b/002c remain `Not started`.
+The original disk constraint is resolved by independent human cleanup. Agent
+preflight observed approximately 60 GiB free; the accepted 12 GiB starting
+requirement, 2 GiB cache-growth and 6 GiB build budgets remain unchanged. Use one
+existing Cargo cache/target tree and synthetic in-memory points; no generated data
+files or unnecessary environments. The agent performed no cleanup.
 
 Planning verification on 2026-12-02: source/manifest and closeout inspected;
 document links, template sections, ignore scope, diff whitespace, and repository-map
 freshness checked before handoff. No Cargo builds, installs, benchmark runs, or
 manual engine execution were performed. See each lesson for future evidence.
+
+002b verification on 2026-12-03: five scoped library tests passed, the example
+printed `point_count=4 mean_z=2`, and scoped Clippy with warnings denied plus
+formatting checks passed. Registry storage was about 207 MiB and package target
+about 2.19 GiB, within the accepted budgets. Test/example links succeeded with an
+Apple unwind-table warning; see the [002b retrospective](002b_first_query.md#lesson-002b-retrospective-phase-3--review)
+for commands, source context, costs, known limits, and next review action.

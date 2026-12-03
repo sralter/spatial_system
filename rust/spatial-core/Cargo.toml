@@ -4,3 +4,15 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+datafusion = { version = "56.0.0", default-features = false, features = ["sql"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt-multi-thread"] }
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false

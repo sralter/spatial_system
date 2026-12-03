@@ -6,7 +6,7 @@ alwaysApply: false
 # Reasoning debrief
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-03T19:05:20Z
 
 ## Purpose and applicability
 
@@ -51,6 +51,9 @@ Use the authoritative location defined by
 For new sprint tasks, the retrospective in
 [task_documents.mdc](task_documents.mdc) is the task-level home for this reasoning
 and verification evidence; do not create a parallel debrief by default.
+When the human attempt was waived, the teaching companion required by that rule
+holds the in-depth learning narrative. Link it from the retrospective rather than
+duplicating its explanation in a separate debrief.
 
 Use [documentation_decisions.mdc](documentation_decisions.mdc) when the reasoning
 warrants an ADR. Otherwise, an existing task record or relevant code documentation

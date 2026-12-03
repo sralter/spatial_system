@@ -6,7 +6,7 @@ alwaysApply: false
 # Task documents and sprint bundles
 
 Created: 2026-12-02T18:30:09Z
-Last updated: 2026-12-02T19:54:54Z
+Last updated: 2026-12-03T19:05:20Z
 
 ## Ownership and applicability
 
@@ -43,6 +43,12 @@ Draft the full ordered bundle before its implementation. Drafting does not
 authorize implementation. Revise future tasks as accepted findings change, keeping
 historical execution evidence intact. Do not create operational packages as
 planning scaffolding.
+
+Use one feature branch per sprint bundle across planning and every lesson, under
+[the Git workflow](documentation_commits.mdc#working-branches). Keep it through
+implementation and review; merge to `main` after applicable checks pass and the
+human explicitly approves integration. Record any explicitly agreed branch
+transition in the overview and affected lesson metadata.
 
 ## Bundle README structure
 
@@ -171,3 +177,46 @@ and any Git exception follow [pipeline_io.mdc](pipeline_io.mdc). Link authoritat
 reasoning rather than duplicating it. A separate debrief or changelog entry is not
 required for every edit; apply [documentation_debrief.mdc](documentation_debrief.mdc)
 and [changelog.mdc](changelog.mdc) at meaningful checkpoints.
+
+## Teaching walkthrough after a waived human attempt
+
+When the human waives their implementation attempt and delegates a task to the
+agent, deliver an in-depth teaching companion alongside the completed task:
+`<task-id>_walkthrough.md` in the same bundle. Link it from the task retrospective
+and bundle overview. It shares the task identity and branch; it is not another
+assignment. Include it in the scoped document ignore exceptions when needed.
+Do not create empty walkthroughs before execution. Apply this to the current
+delegated task and future work; unrelated historical backfills need their own scope.
+
+Write as a teacher for the human's current experience, not as a terse change log.
+For a Rust beginner, explain unfamiliar syntax, types, ownership/borrowing, error
+handling, and async/runtime behavior as they actually occur in the code. Include:
+
+- Purpose, the original problem, and the observable before/after outcome.
+- A map of relevant files and the input-to-output/control flow.
+- Small, accurate code excerpts with explanations of types, syntax, and behavior;
+  label omissions and conceptual sketches. Link the authoritative source files.
+- Computer-science concepts behind the implementation: representation,
+  abstraction boundaries, algorithms, complexity/resources where established,
+  invariants, and meaningful tradeoffs. Explain why suitable existing machinery
+  was reused and where custom code begins.
+- A worked example with independently derived results, relevant edge/failure
+  cases, and how actual tests support the contract.
+- What remains unimplemented or unverified, known warnings, and the difference
+  between successful checks and human understanding/acceptance.
+- Safe reading/inspection commands or optional exercises where useful; identify
+  commands that build, download, write files, or incur costs. Reflection prompts
+  are optional, not an additional examination or permission gate.
+
+For assessment-only tasks, teach the decisions, evidence, alternatives, and
+remaining uncertainty; do not invent implementation or runtime results. Scale
+depth to the task while preserving the requested educational value.
+
+Include normal freshness metadata, the source revision/dirty-state context, and
+verification vintage. Cite primary documentation for general technical claims;
+ground project-specific claims in inspected source and actual evidence. If code
+changes during review, update affected explanations/excerpts or mark their scope.
+The walkthrough is the authoritative teaching narrative; the task retrospective
+remains the concise execution/acceptance evidence record. Link rather than copying
+full logs or maintaining competing explanations in multiple records. Do not claim
+that delivery of the walkthrough establishes human understanding or acceptance.

@@ -6,7 +6,7 @@ alwaysApply: false
 # Dependencies
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-03T16:46:50Z
 
 ## Purpose and applicability
 
@@ -78,6 +78,13 @@ Explain the need and agree on that scope first.
 
 Existing authorization remains sufficient when it already covers the proposed
 installation and its effects. Do not request the same authorization twice.
+
+Keep setup storage proportionate: reuse suitable caches, select needed features,
+and avoid redundant environments, duplicate build trees, or unnecessary generated
+data. For the current local Rust engine setup, retain the agreed 12 GiB free-disk
+starting allowance and the task's cache/build limits. This is disk space, not RAM;
+do not treat extra available space as a reason to expand the task or its budgets.
+Retained evidence and existing artifacts still require agreement before cleanup.
 
 If the resolved dependency set or installation costs materially exceed the agreed
 scope, pause the affected work and discuss options before continuing.

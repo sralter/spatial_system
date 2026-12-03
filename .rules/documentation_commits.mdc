@@ -6,7 +6,7 @@ alwaysApply: false
 # Commit documentation
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-03T16:46:50Z
 
 ## Purpose and applicability
 
@@ -23,6 +23,21 @@ Check status and the current branch before editing. Continue a suitable existing
 feature branch, or create one from `main`, preserving uncommitted user work.
 An explicit implementation request authorizes the necessary feature branch.
 Record the actual branch and intended merge target in the task when applicable.
+
+For a sprint bundle, use one `feature/<sprint-id>-<short-name>` branch for its
+planning, setup, implementation, tests, documentation, and all lessons. Continue
+that branch across sessions and task-level reviews; do not create a branch per
+lesson or split planning and implementation by default. Record it in the bundle
+overview and task metadata.
+
+Merge the bundle branch into `main` only after the applicable checks pass and
+the human explicitly approves the resulting work for integration. Approval of a
+plan or permission to implement does not approve the resulting implementation.
+Keep the branch open while work or review remains. Explicitly agreed exceptions
+may use a separate planning branch, with its integration and successor recorded;
+Sprint 002's planning-to-implementation split is such a one-time transition.
+Neither this convention nor passing checks authorizes automatic commits, pushes,
+merges, branch deletion, or dependent sprint implementation.
 
 Keep existing tracking choices for `AGENTS.md` and `.rules/`; these project rules
 remain versioned. Do not introduce an `sra` integration branch or ignore the rules.

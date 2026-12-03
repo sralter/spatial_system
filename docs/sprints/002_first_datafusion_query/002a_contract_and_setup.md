@@ -1,11 +1,11 @@
 # Lesson 002a — Agree on the query contract and setup
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-03T15:56:55Z
+Last updated: 2026-12-03T19:05:20Z
 
 > **Sprint:** 002 · **Workstream:** [First DataFusion integration](README.md) · **Tier:** A
-> **Phase:** 3 — review · **Status:** Agent assessment complete; human acceptance pending
-> **Handoff:** “Lesson 002a ready” — completion label not yet granted
+> **Phase:** 3 — review · **Status:** Accepted by the human on 2026-12-03
+> **Handoff:** “Lesson 002a ready” — granted by explicit human acceptance
 
 **Requires:** Accepted [Sprint 1 closeout](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Blocks:** [002b](002b_first_query.md); this is a hard acceptance dependency.
@@ -13,8 +13,10 @@ Last updated: 2026-12-03T15:56:55Z
 **Reference:** [Architecture](../../../.rules/architecture.mdc),
 [dependencies](../../../.rules/dependencies.mdc), and
 [Cargo manifest](../../../rust/spatial-core/Cargo.toml).
-**Working branch / merge target:** `feature/sprint-002-planning` → `main`;
-assessment executed on this existing feature branch; no package setup changed.
+**Working branch / merge target:** Assessment completed on `feature/sprint-002-planning`,
+merged locally into `main` at `5927302` by explicit request. Remaining Sprint 002
+work continues on `feature/002-first-query` → `main`. This agreed transition is an
+exception to the new one-branch-per-bundle default.
 **Ownership:** On 2026-12-03 the human reviewed the assignment, delegated 002a to
 the agent, and waived the human attempt for this lesson. The agent performed the
 assessment and document updates. The human retains final acceptance and ownership
@@ -202,9 +204,11 @@ Proposed envelope for a separately authorized first setup:
 These are an estimated download allowance and proposed local budgets, not a
 guarantee that the build fits.
 Check resources during execution; a threshold check is not a filesystem quota.
-Current free space does **not** meet the proposed starting condition. Before setup,
-the human must decide whether to free space independently or agree on a different
-build/cache location and revised costs. No cleanup or relocation is authorized here.
+At assessment time the observed 7 GiB did **not** meet the starting condition.
+The human subsequently reported independent cleanup and approved continuation;
+a preflight on 2026-12-03 observed approximately 60 GiB free. The 12 GiB starting
+requirement and existing budgets are retained. The agent performed no cleanup or
+relocation.
 
 The 002a delegation covers this assessment and document updates only. No Cargo
 fetch, dependency resolution with downloads, build, installation, manifest/lockfile
@@ -286,11 +290,17 @@ dataset or committed fixture approval is needed for points constructed in Rust c
 
 **Label:** **Lesson 002a ready** — human accepted the documented contract, setup
 decision, and resource plan. It does not itself establish installation authority.
-**Status / next action:** Agent assessment complete; human reviews the concrete
-proposal, resource limits, and disk constraint. 002b remains blocked on explicit
-002a acceptance, covered setup authorization, and the agreed resource preconditions.
+**Status / next action:** Human explicitly approved 002a and the 002b assignment on
+2026-12-03, delegated 002b implementation through verification/retrospective, and
+retained the 12 GiB free-disk preflight. Setup authority now covers the approved
+002b dependency/build work within the recorded budgets. 002b results still require
+human review; this is not advance acceptance of an implementation.
 
 ## Lesson 002a retrospective (Phase 3 — review)
+
+**Teaching companion:** [002a walkthrough](002a_walkthrough.md), prepared after
+the waived human attempt. The companion explains the work; this retrospective
+remains the execution/acceptance evidence record.
 
 ### Summary and ownership
 
@@ -353,3 +363,12 @@ Human review/acceptance pending. The setup proposal is concrete, but neither the
 resolved graph nor actual cold-build costs are verified. Next owner: human reviews
 002a and chooses the disk/resource approach; then separately authorizes the agreed
 002b execution. No automatic cleanup, installation, or dependent implementation.
+
+### Subsequent human disposition — 2026-12-03
+
+The human explicitly approved 002a's work and the 002b assignment, waived the
+human attempt for 002b, and authorized agent execution through Phase 3 and its
+retrospective. Independent human cleanup resolved the disk precondition; the
+agent rechecked approximately 60 GiB free before setup. No new resource budget
+was inferred from the additional available space. The original assessment above
+remains a historical record of what was and was not verified at that checkpoint.

@@ -1,7 +1,7 @@
 # Lesson 002c — Verify and explain the first query
 
 Created: 2026-12-02T19:49:36Z
-Last updated: 2026-12-03T15:56:55Z
+Last updated: 2026-12-03T16:46:50Z
 
 > **Sprint:** 002 · **Workstream:** [First DataFusion integration](README.md) · **Tier:** B
 > **Phase:** 1 — assignment · **Handoff:** “Lesson 002c ready” — not granted
@@ -13,8 +13,9 @@ Last updated: 2026-12-03T15:56:55Z
 [testing](../../../.rules/testing.mdc),
 [human review](../../../.rules/documentation_review.mdc), and
 [debrief](../../../.rules/documentation_debrief.mdc).
-**Working branch / merge target:** Planning on `feature/sprint-002-planning` →
-`main`; record actual execution branch and tested revision/dirty state.
+**Working branch / merge target:** `feature/002-first-query` → `main`; remain on
+the Sprint 002 execution branch after accepted 002b. Record tested revision/dirty
+state when this lesson executes; the planning transition is in the overview.
 **Ownership:** Human completes tests/demonstration and confirms understanding;
 agent assists with evidence review and explanations. No implementation is delegated.
 
@@ -53,7 +54,7 @@ or broaden to unrelated targets simply to make the handoff appear comprehensive.
 
 ## Sketches
 
-Assessed 002a acceptance matrix, pending human acceptance:
+Accepted 002a contract; verify against actual 002b coverage before adding tests:
 
 | Case | Independent expectation | What it checks |
 |---|---|---|
@@ -96,7 +97,7 @@ commits/merges, and starting Sprint 003 implementation.
 
 002b's acceptance is required before this lesson executes. Existing scoped Cargo
 tooling is sufficient unless inspection proves otherwise. The assessed paths, commands, and resource
-preconditions are recorded in 002a and await acceptance. Use those scoped commands
+preconditions were accepted in 002a. This lesson still requires accepted 002b. Use those scoped commands
 when authorized rather than broadening to historical binary targets.
 
 **Label:** **Lesson 002c ready** — reviewed demonstration and verification evidence

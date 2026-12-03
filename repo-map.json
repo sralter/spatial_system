@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "ca32fda8998403a8ffe557c99fd9e810df215d0955d31f668b38118e483cdc3e",
+  "fingerprint": "17a997ccc2306a5324b1353d2a820e80cfe1d2301640a232e77a1d71e6eadae9",
   "directories": {
     ".": [
       ".gitignore",
@@ -50,7 +50,9 @@
     ],
     "docs/sprints/002_first_datafusion_query": [
       "002a_contract_and_setup.md",
+      "002a_walkthrough.md",
       "002b_first_query.md",
+      "002b_walkthrough.md",
       "002c_verification_and_handoff.md",
       "README.md"
     ],
@@ -58,10 +60,15 @@
       "COURSE_PROGRESS.md"
     ],
     "rust/spatial-core": [
-      "Cargo.toml"
+      "Cargo.toml",
+      "README.md"
+    ],
+    "rust/spatial-core/examples": [
+      "first_query.rs"
     ],
     "rust/spatial-core/src": [
-      "lib.rs"
+      "lib.rs",
+      "query.rs"
     ],
     "rust/spatial-core/src/bin": [
       "first_rust_script.rs",
@@ -80,6 +87,12 @@
     ]
   },
   "symbols": {
+    "rust/spatial-core/examples/first_query.rs": [
+      [
+        "main",
+        9
+      ]
+    ],
     "rust/spatial-core/src/bin/first_rust_script.rs": [
       [
         "double_distance",
@@ -117,11 +130,45 @@
     "rust/spatial-core/src/lib.rs": [
       [
         "add",
-        1
+        3
       ],
       [
         "tests.it_works",
-        10
+        12
+      ]
+    ],
+    "rust/spatial-core/src/query.rs": [
+      [
+        "query_points",
+        21
+      ],
+      [
+        "tests.schema",
+        42
+      ],
+      [
+        "tests.batch",
+        50
+      ],
+      [
+        "tests.assert_result",
+        61
+      ],
+      [
+        "tests.preserves_duplicates_in_aggregate",
+        101
+      ],
+      [
+        "tests.empty_table_has_zero_count_and_null_mean",
+        107
+      ],
+      [
+        "tests.aggregate_is_independent_of_batch_boundaries",
+        113
+      ],
+      [
+        "tests.mismatched_batch_schema_is_an_error",
+        121
       ]
     ],
     "tools/repo_map.py": [

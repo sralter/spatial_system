@@ -2,10 +2,29 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-02T19:54:54Z
+Last updated: 2026-12-03T19:05:20Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-03
+
+- Added teacher-style [002a](docs/sprints/002_first_datafusion_query/002a_walkthrough.md)
+  and [002b](docs/sprints/002_first_datafusion_query/002b_walkthrough.md) companions,
+  including an inspected build-artifact breakdown. Task rules now require a linked,
+  in-depth teaching walkthrough when the human attempt is waived and the agent
+  executes the task. Review/acceptance and implementation scope remain distinct.
+
+- Implemented the first in-memory Rust/DataFusion COUNT/AVG query in
+  [Spatial Core](rust/spatial-core/README.md), with a runnable example and focused
+  duplicate, empty-input, batch-boundary, and schema-mismatch tests. Five library
+  tests and scoped Clippy pass; 002b human review remains pending. Successful
+  macOS links emitted an unwind-table size warning, retained in the retrospective.
+- Adopted one feature branch per sprint bundle across planning and implementation,
+  with integration after passing checks and explicit human approval of the result.
+  Sprint 002's approved planning branch was merged locally; remaining work uses
+  `feature/002-first-query`. Retained prudent storage use and the 12 GiB starting
+  free-disk allowance.
 
 ## 2026-12-02
 
