@@ -1,7 +1,7 @@
 # Lesson 003a — Agree on the filtered-query contract
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-09T17:03:52Z
+Last updated: 2026-12-09T17:18:01Z
 
 > **Sprint:** 003 · **Workstream:** [Bundle](README.md) · **Tier:** A
 > **Phase:** 3 — accepted · **Handoff:** “Lesson 003a ready” — granted 2026-12-09
@@ -163,66 +163,18 @@ All accepted expected means here are exactly representable; use exact comparison
 for them. Do not claim exact general floating-point means. Any later fixture with
 non-exact expected arithmetic needs a justified tolerance before acceptance.
 
+<a id="seeded-generator-design-future-implementation"></a>
+
 ## Seeded generator design — future implementation
 
-The human explicitly chose **design only** on 2026-12-09. The 18-row boundary
-fixture above is already constructed in code; neither it nor generated random
-rows need dataset storage. Keep those independent, deliberately chosen boundary
-cases in 003b even when a generator becomes available.
-
-Prefer Rust for this first generator because consumers already accept Arrow
-batches in Rust. This avoids a second runtime, serialization and a Python/Arrow
-boundary. No comparative speed benchmark was run; this is an integration choice,
-not a claim that Python is always slower.
-
-Proposed home: `rust/spatial-core/src/tools/point_cloud.rs`, exported through
-`src/tools/mod.rs` and `pub mod tools` in `src/lib.rs`. This is a reusable library
-module under the existing package, not the repository-maintenance `tools/`
-environment or a new crate. Do not create those files until implementation is
-separately assigned. Other Rust components could import
-`spatial_core::tools::point_cloud`; cross-language consumers remain future work.
-
-Proposed minimal version-1 interface: a generator constructed from `seed: u64`
-and `point_count: usize`, exposing the four-field schema and producing Arrow
-batches on explicit requests of a positive batch size. An exhausted generator
-returns no further batch; zero total points still exposes the schema. Reject a
-zero batch size explicitly. Generation retains RNG state across requests so the
-ordered rows are independent of batch splitting. No global RNG, runtime, file
-writes, CLI, configurable terrain model or concurrency layer.
-
-Proposed reproducibility contract:
-
-- Use named `ChaCha8Rng` from the installed `rand_chacha` 0.9.0 implementation,
-  not an unspecified default RNG. Form its 32-byte seed with the u64's eight
-  little-endian bytes followed by 24 zero bytes; start at default stream/position.
-- Consume exactly four successive `next_u32()` words per row, ordered X, Y, Z,
-  classification. Map each coordinate word as
-  `f64::from(word >> 19) / 4.0 - 1024.0`, giving quarter-metre values in
-  `[-1024, 1023.75]`. Map class from the fourth word's upper eight bits.
-- These bounded integers and binary fractions are exactly representable as
-  Float64. Emit finite, non-null Float64 XYZ and non-null UInt8 class, in the
-  assessed schema order, with synthetic Cartesian metre meaning and no CRS.
-- Identity is generator version + algorithm/dependency version + seed + row count.
-  Batch size changes layout, not row identity. Preserve version-1 output when
-  evolving mappings; introduce a new version rather than silently changing it.
-  Promise identical ordered values, not byte-identical future file encodings.
-
-Future checks: a small reviewed golden prefix independent of the generator under
-test; same version/seed/count repeated exactly; distinct chosen seeds; zero rows;
-zero batch-size rejection; finite values/range/schema; one batch versus uneven
-batches and prefix stability. Keep hand-derived filtering answers independent of
-this random stream. Generation is O(N) work and O(B) batch memory; accumulating all
-returned batches would still consume O(N) memory, as the current MemTable caller
-does. Random points alone do not guarantee faces, duplicates or rare classes.
-
-`rand_chacha` 0.9.0 and `rand_core` 0.9.5 already occur in Cargo.lock and the local
-cache, but are not direct package dependencies. Future implementation must declare
-needed direct dependencies and agree on that exception to this bundle's current
-no-new-dependencies scope. No manifest/lockfile changes or installations occurred.
-Installed primary source: `rand_chacha-0.9.0/src/lib.rs` documents deterministic,
-portable output; `src/chacha.rs` implements `from_seed` and `next_u32`.
-A generator is not a LAS/COPC writer, physical LiDAR simulator or performance
-benchmark. Review its utility and resource envelope before implementation.
+The human chose **design only** on 2026-12-09, then requested durable tracking
+during 003c. The proposal now lives in
+[ADR 0002 — Seeded Rust point-cloud fixture generator](../../decisions/0002-seeded-point-cloud-fixture-generator.md).
+That record is authoritative for its versioned algorithm/seed/row mapping,
+proposed module/API, dependencies, verification and limitations. The
+[backlog](../backlog.md) tracks its separate implementation assignment.
+The accepted 003a filtering contract and independent boundary fixture above are
+unchanged; no generator code is included in Sprint 003.
 
 ## Subtasks (Phase 2 checklist)
 

@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "d587a2776db0b525095ce6e2972d149adcd5df4dad2feebdbefaa70bc27b94b4",
+  "fingerprint": "682fa5f0dd9c6f85e3069ffab0a6d7298592666285b41120b1d99c1c9780594a",
   "directories": {
     ".": [
       ".gitignore",
@@ -37,7 +37,8 @@
       "testing.mdc"
     ],
     "docs/decisions": [
-      "0001-prioritize-selective-copc-sql.md"
+      "0001-prioritize-selective-copc-sql.md",
+      "0002-seeded-point-cloud-fixture-generator.md"
     ],
     "docs/research": [
       "1-point-cloud-rust-ecosystem-review.md",
@@ -63,6 +64,7 @@
       "003b_filtered_query.md",
       "003b_walkthrough.md",
       "003c_verification_and_handoff.md",
+      "003c_walkthrough.md",
       "README.md"
     ],
     "rust": [

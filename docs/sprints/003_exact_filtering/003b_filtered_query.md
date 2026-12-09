@@ -1,10 +1,10 @@
 # Lesson 003b — Implement the bounded filtered aggregate
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-09T17:03:52Z
+Last updated: 2026-12-09T17:18:01Z
 
 > **Sprint:** 003 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implemented and verified; human review pending · **Handoff:** “Lesson 003b ready” — not granted
+> **Phase:** 3 — accepted · **Handoff:** “Lesson 003b ready” — granted 2026-12-09
 
 **Requires:** Explicit human acceptance of [003a](003a_contract_and_fixture.md).
 **Blocks:** 003c execution until explicit human acceptance.
@@ -95,7 +95,7 @@ affected work proceeds. The original draft was unexecuted; the retrospective bel
 
 **Label:** **Lesson 003b ready** — implementation/checks and limits reviewed,
 with explicit human acceptance; final sprint handoff remains pending.
-**Status / next action:** Implementation complete; scoped checks passed. Human review/acceptance and 003c execution remain pending. See the [003b teaching walkthrough](003b_walkthrough.md).
+**Status / next action:** Accepted 2026-12-09 by the human’s instruction to proceed with 003c. 003c verification/handoff is delegated. See the [003b teaching walkthrough](003b_walkthrough.md).
 
 ## Lesson 003b retrospective (Phase 3 — review)
 
@@ -173,15 +173,26 @@ Final runtime evidence, all on 2026-12-09:
   within agreed limits. No downloads, new environments or storage cleanup.
 
 Xcode was needed for its active macOS linker/SDK tools, not for Swift source.
- No benchmark, other platform, optimized build or arbitrary external
-row validation is claimed. Human acceptance remains pending; 003c and generator
-implementation are not delegated by this task.
+No benchmark, other platform, optimized build or arbitrary external
+row validation is claimed. At this original handoff, human acceptance and 003c
+delegation were pending; the subsequent acceptance below supersedes that status.
+Generator implementation remains unassigned.
 
 
 ### Review checkpoint
 
 All eight implementation acceptance criteria have passing scoped evidence above.
-Human review/acceptance is pending, so “Lesson 003b ready” is not granted. No
-commits, pushes or merge were performed. The next owner is the human reviewing
-[the implementation](../../../rust/spatial-core/src/query.rs) and walkthrough;
-003c requires explicit 003b acceptance and a separate execution instruction.
+At this original handoff, human review/acceptance was pending and “Lesson 003b
+ready” was not granted. No commits, pushes or merge were performed. The subsequent
+acceptance below supersedes the pending status; the implementation/evidence above
+remain unchanged.
+
+
+### Human acceptance — 2026-12-09
+
+After the 003b handoff, the human instructed: “Let's implement 003c (I read through
+003c and approve)” and requested persistence of the generator design. This accepts
+003b for the required transition and delegates 003c verification/documentation.
+“Lesson 003b ready” is granted. Approval to execute 003c does not pre-accept its
+resulting Sprint 003 closeout, authorize integration, or assign the generator's
+implementation.

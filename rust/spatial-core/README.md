@@ -1,12 +1,13 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-09T17:03:52Z
+Last updated: 2026-12-09T17:18:01Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
 records the unfiltered baseline. [Sprint 003](../../docs/sprints/003_exact_filtering/README.md)
-adds inclusive spatial/classification filtering; its implementation is awaiting human review.
+adds inclusive spatial/classification filtering. 003b is human-accepted; 003c
+verification passes and final Sprint 003 acceptance is pending.
 
 ## Query contract
 
@@ -106,7 +107,8 @@ not itself evidence that it ran.
 
 Start with the [002b code walkthrough](../../docs/sprints/002_first_datafusion_query/002b_walkthrough.md),
 then read the [002c verification walkthrough](../../docs/sprints/002_first_datafusion_query/002c_walkthrough.md).
-Continue with the [003b walkthrough](../../docs/sprints/003_exact_filtering/003b_walkthrough.md).
+Continue with the [003b walkthrough](../../docs/sprints/003_exact_filtering/003b_walkthrough.md)
+and [003c evidence walkthrough](../../docs/sprints/003_exact_filtering/003c_walkthrough.md).
 The task retrospectives record executed commands, environment, revision context,
 and results. The documented commands may compile missing/stale artifacts; after
 setup is cached, the shown `--offline` flag prevents network access and makes
@@ -133,7 +135,8 @@ budgets and stop conditions in [002a](../../docs/sprints/002_first_datafusion_qu
 No datasets, file readers, generic SQL submission,
 services, bindings, or performance/scaling claims are part of this integration.
 All synthetic data is constructed in memory; no fixture/data files are generated.
-The reusable seeded Rust fixture generator is [designed in 003a](../../docs/sprints/003_exact_filtering/003a_contract_and_fixture.md#seeded-generator-design-future-implementation)
+The reusable seeded Rust fixture generator is proposed in
+[ADR 0002](../../docs/decisions/0002-seeded-point-cloud-fixture-generator.md)
 and deferred to a separately assigned task after filtering closeout. Current
 hand-authored boundary rows remain independent correctness inputs.
 

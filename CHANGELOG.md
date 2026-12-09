@@ -2,18 +2,25 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-09T17:03:52Z
+Last updated: 2026-12-09T17:18:01Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-09
 
+- Completed agent-side [003c verification/handoff](docs/sprints/003_exact_filtering/003c_verification_and_handoff.md):
+  current-source review found no missing criteria requiring code changes; 15 tests,
+  both documented examples and scoped Clippy/formatting pass. 003b is human-accepted;
+  final Sprint 003 acceptance remains pending. Preserved the seeded generator
+  design in proposed [ADR 0002](docs/decisions/0002-seeded-point-cloud-fixture-generator.md)
+  with a linked backlog follow-up; generator implementation remains unassigned.
+
 - Added inclusive XYZ-box and UInt8 classification filtering to Spatial Core's
   fixed count/mean query, with explicit request/schema errors and typed SQL values.
   [003b](docs/sprints/003_exact_filtering/003b_filtered_query.md) records 15 passing
-  library tests, both working examples and passing Clippy/formatting. Human review
-  remains pending; the seeded generator is design only and the nonfatal macOS
+  library tests, both working examples and passing Clippy/formatting. Human accepted 003b on 2026-12-09;
+  the seeded generator is design only and the nonfatal macOS
   unwind-table linker warning remains.
 
 ## 2026-12-03
