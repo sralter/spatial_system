@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "9a8d1bad19076aa358cd889416f48573b9affc3102dc4c0cab15a3ce484264d8",
+  "fingerprint": "c176ccd6c31ed5168d9c115a198a0778c4e1e586f1f58c19d73d89671c3a73b9",
   "directories": {
     ".": [
       ".gitignore",
@@ -71,6 +71,7 @@
     ],
     "docs/sprints/004_local_reader": [
       "004a_reader_and_fixture_contract.md",
+      "004a_walkthrough.md",
       "004b_bounded_arrow_reader.md",
       "004c_reader_verification_and_handoff.md",
       "README.md"

@@ -1,12 +1,12 @@
 # Sprint 004 — One local point-cloud reader
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-09T22:29:36Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 1 — human-oriented draft · **Status:** Not started; no implementation delegated
+> **Phase:** 3 — 004a assessment review · **Status:** 004a agent-delegated and assessed; human acceptance pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
-> **Planned execution branch:** `feature/004-local-reader`
+> **Working execution branch:** `feature/004-local-reader`
 
 ## North star
 
@@ -15,10 +15,9 @@ Decode one agreed tiny local point-cloud source into bounded Arrow batches, pres
 This is one of the 004–007 drafts explicitly requested after the human accepted
 Sprint 003 on 2026-12-09. The human approved keeping this multi-bundle planning
 pass on the current branch as an exception to the normal one-branch-per-bundle
-workflow. After separately authorized integration makes accepted prerequisites and
-these drafts available on `main`, create the named execution branch from `main`
-at kickoff and retain it for this bundle. No branch creation/commit/merge is
-performed by writing this plan.
+workflow. At 004a kickoff the human had created `feature/004-local-reader`; its
+HEAD and merge-base with `main` were both `531cd30796fad09fb8de53dc14b2099ff9bc4996`.
+Continue this execution branch for the bundle. The agent made no commit or merge.
 
 Design references: [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md),
 [architecture](../../../.rules/architecture.mdc),
@@ -76,9 +75,14 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 004a | [Reader, fixture and coordinate contract](004a_reader_and_fixture_contract.md) | A | Draft; human review pending |
+| 004a | [Reader, fixture and coordinate contract](004a_reader_and_fixture_contract.md) | A | Assessment complete; contract/setup acceptance pending |
 | 004b | [Owned bounded Arrow decoding](004b_bounded_arrow_reader.md) | B | Draft; human review pending |
 | 004c | [Metadata, errors and local-file handoff](004c_reader_verification_and_handoff.md) | B | Draft; human review pending |
+
+004a now recommends las-rs 0.11.2 without default/compression features, bounded
+`PointData` column reads, and a raw-header preflight. Its detailed support,
+metadata/error matrix and setup proposal supersede the exploratory table below;
+no runtime capability or dependency installation is claimed.
 
 ## Proposed decisions and unresolved gates
 
@@ -148,11 +152,19 @@ Each lesson's ready label requires its stated evidence and explicit human
 acceptance. The final lesson ready label also requires Sprint 004 acceptance:
 one local reader has independent row/metadata/error evidence and a reproducible
 small demonstration, with its support and validation limits understood. Future implementation is still a separate instruction. All labels are
-currently ungranted; no execution/experiment or human understanding is asserted.
+currently ungranted. Only 004a source assessment is complete; no reader runtime
+experiment or human understanding is asserted.
 
 ## Next review action
 
-Review the first assessment lesson and revise proposed decisions before kickoff.
+Review the completed [004a assessment](004a_reader_and_fixture_contract.md#source-assessment-and-proposed-implementation-contract--2026-12-09)
+and [teaching walkthrough](004a_walkthrough.md). Accept or revise its concrete
+contract/setup before separately assigning 004b. The existing execution branch
+was confirmed based on current `main` at kickoff; no commit or integration occurred.
+
+The planning-only resource prohibition above described the drafting pass. 004a
+now authorizes source assessment and documentation, with no dependency installation,
+fixture generation or compilation. Its proposed tighter setup ceiling awaits review.
 For later bundles, first accept the actual prerequisite sprint and recheck this
 draft against its delivered code. This is the human attempt's preparation material,
 not an agent-only work order or a claim that the future system already exists.

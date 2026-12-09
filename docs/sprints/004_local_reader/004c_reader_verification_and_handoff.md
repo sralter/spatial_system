@@ -1,7 +1,7 @@
 # Lesson 004c — Verify metadata, failures and one local-file demonstration
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-09T22:29:36Z
 
 > **Sprint:** 004 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — draft assignment · **Handoff:** “Lesson 004c ready” — not granted
@@ -43,6 +43,22 @@ file. Tests may use the agreed task-owned temporary resources; retained demo inp
 uses a unique `data/raw/synthetic_reader/v1/<run>/` location and is then read-only.
 Version its recipe/expected table and safe metadata, not its binary dataset by
 default. Existing ignored data is not permission to inspect or delete it.
+
+## 004a assessment reconciliation — pending acceptance
+
+Use the [concrete 004a contract](004a_reader_and_fixture_contract.md#source-assessment-and-proposed-implementation-contract--2026-12-09)
+when accepted: las-rs 0.11.2 with no default/compression features; exactly tiny
+uncompressed LAS 1.4 format 6, no extra bytes/EVLRs, 1 MiB source cap; raw-header
+preflight before high-level opening; `read_points(B)` and borrowed XYZ/class column
+iterators copied into owned Arrow arrays. Preserve every class byte, including 12,
+without higher-level `Point` normalization. The matrix fixes metadata/error/state
+behavior and request range 1..=1024. It supersedes exploratory point-loop sketches.
+No acceptance, installation or implementation of this lesson is recorded here.
+
+The explicit fixture-creation example is proposed as `examples/write_reader_fixture.rs`,
+separate from `examples/read_points.rs`. Raw CRS regular VLR bytes are preserved;
+EVLRs are rejected. Reuse 004b class/batching/error coverage and add only missing
+metadata, path, support-boundary, size and truncation cases.
 
 ## Approach and alternatives
 

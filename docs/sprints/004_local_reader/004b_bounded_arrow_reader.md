@@ -1,7 +1,7 @@
 # Lesson 004b — Decode owned Arrow batches without losing rows
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-09T22:29:36Z
 
 > **Sprint:** 004 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — draft assignment · **Handoff:** “Lesson 004b ready” — not granted
@@ -46,6 +46,17 @@ A library may expose owned points, borrowed views, a record iterator, or reusabl
 slabs. Write down which exact selected API is used. Borrowed views cannot be
 stored in a returned RecordBatch after the slab is refilled. Start by copying the
 four required values into owned arrays; optimizing that copy is not this lesson.
+
+## 004a assessment reconciliation — pending acceptance
+
+Use the [concrete 004a contract](004a_reader_and_fixture_contract.md#source-assessment-and-proposed-implementation-contract--2026-12-09)
+when accepted: las-rs 0.11.2 with no default/compression features; exactly tiny
+uncompressed LAS 1.4 format 6, no extra bytes/EVLRs, 1 MiB source cap; raw-header
+preflight before high-level opening; `read_points(B)` and borrowed XYZ/class column
+iterators copied into owned Arrow arrays. Preserve every class byte, including 12,
+without higher-level `Point` normalization. The matrix fixes metadata/error/state
+behavior and request range 1..=1024. It supersedes exploratory point-loop sketches.
+No acceptance, installation or implementation of this lesson is recorded here.
 
 ## Approach and alternatives
 

@@ -2,11 +2,11 @@
 
 Created: Unknown (original local creation time was not recorded; first tracked on 2026-10-30T22:02:19Z)
 
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-09T22:29:36Z
 
 **Status:** Closed with explicit human acceptance on 2026-12-02; historical-tooling inventory deferred.
 
-**Current assignment:** Sprint 003, including the seeded generator in 003d, is human-accepted. The human requested detailed, human-oriented drafts of [004](004_local_reader/README.md), [005](005_local_source_sql/README.md), [006](006_selective_copc/README.md) and [007](007_engine_checkpoint/README.md). This is documentation-only planning; the first implementation/assessment task remains unassigned.
+**Current assignment:** Sprint 003 is human-accepted. The human approved and delegated [004a](004_local_reader/004a_reader_and_fixture_contract.md) on `feature/004-local-reader`; its source assessment and teaching companion are complete, with contract/setup acceptance pending. No reader dependency, fixture or adapter is installed or implemented. Later lessons and the [005](005_local_source_sql/README.md), [006](006_selective_copc/README.md) and [007](007_engine_checkpoint/README.md) drafts remain gated.
 
 **First project objective:** A Rust point-cloud SQL query engine using Apache DataFusion.
 
