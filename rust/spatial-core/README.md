@@ -1,13 +1,15 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-09T19:04:22Z
+Last updated: 2026-12-09T19:39:23Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
 records the unfiltered baseline. [Sprint 003](../../docs/sprints/003_exact_filtering/README.md)
 adds inclusive spatial/classification filtering and the seeded generator. 003a–003c
-are human-accepted; 003d implementation and expanded-bundle acceptance are pending review.
+and 003d are human-accepted as the completed Sprint 003.
+[Draft Sprint 004](../../docs/sprints/004_local_reader/README.md) starts the proposed
+local-reader sequence; no reader/provider/pruning capability is implemented yet.
 
 ## Query contract
 

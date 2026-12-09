@@ -2,12 +2,22 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-09T19:04:22Z
+Last updated: 2026-12-09T19:39:23Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-09
+
+- Human accepted expanded Sprint 003, including the seeded generator. Drafted
+  [004](docs/sprints/004_local_reader/README.md),
+  [005](docs/sprints/005_local_source_sql/README.md),
+  [006](docs/sprints/006_selective_copc/README.md) and
+  [007](docs/sprints/007_engine_checkpoint/README.md) with worked examples,
+  source-reading paths, partial sketches, staged human implementation routes and
+  failure hints. Task-document guidance now preserves that preparation standard;
+  future execution remains individually gated. The human approved a current-branch
+  planning exception; no future code, dependency setup, dataset or experiment ran.
 
 - Extended Sprint 003 with [003d](docs/sprints/003_exact_filtering/003d_seeded_fixture_generator.md)
   at the human's request after accepting the filtering handoff. Added a reusable

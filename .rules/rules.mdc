@@ -6,7 +6,7 @@ alwaysApply: true
 # Project rules index
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-03T19:05:20Z
+Last updated: 2026-12-09T19:39:23Z
 
 Use this index to select guidance for the current task.
 Read the baseline rules, then the relevant topic-specific rules before acting.
@@ -47,7 +47,7 @@ The root [AGENTS.md](../AGENTS.md) provides entry and discovery instructions.
 
 | Rule | Read when working on |
 |---|---|
-| [task_documents.mdc](task_documents.mdc) | Sprint bundles under docs/sprints/, task/lesson format, review gates, retrospectives, and teaching walkthroughs after waived attempts. |
+| [task_documents.mdc](task_documents.mdc) | Sprint bundles under docs/sprints/, human implementation preparation, task/lesson format, review gates, retrospectives, and teaching walkthroughs after waived attempts. |
 | [documentation_decisions.mdc](documentation_decisions.mdc) | ADRs, assumptions, invariants, commit references, and supersession. |
 | [documentation_debrief.mdc](documentation_debrief.mdc) | Preserving reasoning at substantive checkpoints. |
 | [documentation_review.mdc](documentation_review.mdc) | Active human review, understanding, and acceptance. |

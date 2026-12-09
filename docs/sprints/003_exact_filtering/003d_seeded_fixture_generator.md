@@ -1,10 +1,10 @@
 # Lesson 003d — Implement the seeded Rust fixture generator
 
 Created: 2026-12-09T18:57:06Z
-Last updated: 2026-12-09T19:04:22Z
+Last updated: 2026-12-09T19:39:23Z
 
 > **Sprint:** 003 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implemented and verified; human review pending · **Handoff:** “Lesson 003d ready” — not granted
+> **Phase:** 3 — accepted · **Handoff:** “Lesson 003d ready” — granted 2026-12-09
 
 **Requires:** Accepted 003c filtering handoff and the human's 2026-12-09 bundle extension.
 **Blocks:** Expanded Sprint 003 final acceptance; no reader work assigned.
@@ -100,9 +100,9 @@ never regenerate expected results through the generator under test.
 
 **Label:** **Lesson 003d ready** — implementation/evidence reviewed and human accepts
 the added task and expanded Sprint 003, with limitations recorded.
-**Status / next action:** Implementation and scoped checks complete; human reviews
-[the walkthrough](003d_walkthrough.md) and accepts 003d/expanded Sprint 003 or
-identifies a remaining concern. No integration action is authorized.
+**Status / next action:** Human accepted 003d and the expanded Sprint 003 on
+2026-12-09. The [walkthrough](003d_walkthrough.md) and verification evidence remain
+the handoff references. No integration action is authorized by acceptance.
 
 ## Lesson 003d retrospective (Phase 3 — review)
 
@@ -203,3 +203,18 @@ original hand-authored boundary cases remain the independent query oracle.
 verified; human acceptance of this concrete result and expanded Sprint 003 is
 pending. No “Lesson 003d ready” label, commit, push, merge, reader work or later
 sprint execution is granted by tests or this checkpoint.
+
+
+### Final human acceptance — 2026-12-09
+
+The human explicitly stated, “I approve sprint 003.” This accepts 003d and the
+expanded bundle, including its recorded limitations. “Lesson 003d ready” is granted;
+all four lessons are accepted. The prior pending-review wording describes the
+original handoff and is superseded by this explicit acceptance.
+
+Accepted source is present at `d05055fdd96f62f936abc415759061b62d869af6`; the earlier 003d checks
+record 21 passing tests, all three examples and scoped Clippy/formatting. Those
+checks were not rerun during this documentation-only closeout/planning pass.
+Acceptance does not authorize a commit, push, merge or future implementation.
+The human separately requested drafting 004–007 and approved the planning-branch
+exception recorded in the parent roadmap/new bundle overviews.

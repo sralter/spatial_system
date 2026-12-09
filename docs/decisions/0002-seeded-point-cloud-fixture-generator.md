@@ -1,13 +1,13 @@
 # ADR 0002 — Versioned, seeded Rust point-cloud fixture generator
 
 Created: 2026-12-09T17:13:36Z
-Last updated: 2026-12-09T19:04:22Z
+Last updated: 2026-12-09T19:39:23Z
 
-**Status:** Accepted direction — assigned to Sprint 003d on 2026-12-09; implementation review pending.
+**Status:** Accepted — implemented in 003d; human accepted expanded Sprint 003 on 2026-12-09.
 **Context revision:** `b775b2d47de11fbd67ec38383a2f01aff9d4fd97`.
-**Implementation revision:** Pending; 003d code changes are uncommitted on context revision
-`2529f3f6d53d94416884d48bc9c806ffdd75d2bd`. The original context revision above
-identifies the design assessment, not the later implementation.
+**Implementation revision:** `d05055fdd96f62f936abc415759061b62d869af6` contains the accepted
+003d generator. Earlier execution evidence/dirty-state context remains in the
+[003d retrospective](../sprints/003_exact_filtering/003d_seeded_fixture_generator.md).
 
 ## Context and provenance
 
@@ -18,8 +18,8 @@ that the design be persisted during 003c. The original design was recorded in
 This record carries the design forward as its authoritative home. Persistence
 alone did not authorize implementation; the subsequent 003d assignment below
 does. The original context revision identifies the filtering baseline inspected
-while forming the design; the later 003d context and uncommitted implementation
-are distinguished above.
+while forming the design; the later 003d assessment context and accepted
+implementation revision are distinguished above.
 
 The implemented [Spatial Core](../../rust/spatial-core/README.md) consumes trusted
 in-memory Arrow batches. Its small hand-authored boundary fixture already rebuilds
@@ -49,8 +49,7 @@ across requests; do not reset it per batch. 003d selects `PointCloudGenerator::n
 `next_batch(&mut self, batch_size) -> Result<Option<RecordBatch>>` under the
 existing package’s `tools::point_cloud` module. Zero size is a DataFusion Plan
 error, exhaustion is None, and column reserve failures are ResourcesExhausted
-before random words/remaining rows are consumed. Human review of this concrete
-implementation remains pending.
+before random words/remaining rows are consumed. The human accepted this concrete implementation with Sprint 003 on 2026-12-09.
 
 Emit exactly four non-null fields, in order: `x`, `y`, `z` as Float64, followed
 by `classification` as UInt8. Coordinates represent synthetic Cartesian metres,
@@ -169,3 +168,10 @@ and TC2 (key byte 0 = 1) of
 This is an expired informational draft used as reference data, not an IETF standard.
 The point prefixes were calculated separately from its little-endian words with
 integer division and quarter-metre arithmetic, not obtained from the generator.
+
+
+## Implementation acceptance — 2026-12-09
+
+The human explicitly approved Sprint 003 after the 003d implementation handoff.
+The accepted generator’s evidence is retained in its task record; no generator
+behavior or version mapping changed during this acceptance/planning update.

@@ -6,7 +6,7 @@ alwaysApply: false
 # Task documents and sprint bundles
 
 Created: 2026-12-02T18:30:09Z
-Last updated: 2026-12-03T19:05:20Z
+Last updated: 2026-12-09T19:39:23Z
 
 ## Ownership and applicability
 
@@ -81,7 +81,7 @@ Replace placeholders with actual context; omit metadata that has no relevance.
 # Lesson 002a — Concrete outcome
 
 Created: <UTC timestamp>
-Last updated: 2026-12-02T19:54:54Z
+Last updated: 2026-12-09T19:39:23Z
 
 > **Sprint:** 002 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — assignment · **Handoff:** “Lesson 002a ready”
@@ -138,6 +138,33 @@ dependencies, commands, branches, or approvals into a new assignment.
 Phase 1 is assignment/design, Phase 2 is authorized execution, and Phase 3 is
 verification and review. No compulsory human solo attempt is added. Respect
 existing session authorization; record it without repeatedly requesting it.
+
+## Preparation for a human implementation attempt
+
+Write the assignment so a human can begin and progress with repository/source
+references, without needing the agent to invent the missing implementation plan.
+Scale detail to unfamiliarity and ambiguity; do not replace meaningful guidance
+with repeated generic checklists. Include, where relevant:
+
+- A reading path to actual functions/types/configuration, what each contributes,
+  and which expected prerequisite files do not exist yet.
+- Concepts needed to understand representation, ownership/borrowing, control flow,
+  errors and async boundaries, explained in the context of this task.
+- A concrete recommended approach and alternatives with consequences, clearly
+  separating accepted contracts from proposals and source feasibility from runtime
+  evidence. Pin/recheck third-party APIs rather than promising an untested sketch.
+- Small partial sketches or pseudocode that expose the difficult decisions without
+  completing the assigned solution for the human.
+- A staged implementation route with independently reasoned examples, expected
+  observations, failure cases and a clear stopping point.
+- Progressive hints and common failure clues so assistance can remain assistance.
+
+Put shared contracts/fixtures in one authoritative home and link them. Future
+conditional bundles must name their unresolved entry gates; do not compensate for
+unknown feasibility by fabricating concrete implementation facts. A human attempt
+is optional; explicit agent delegation remains available under co-authoring. The
+post-delegation teaching companion below supplements this preparation rather than
+substituting for it. These project instructions do not change coursework rules.
 
 ## Review and handoff
 

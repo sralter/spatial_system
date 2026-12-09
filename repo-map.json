@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "6505ee782f390017c71bb9df72b84f5189b15510d4a5372c986a9769482213fd",
+  "fingerprint": "9a8d1bad19076aa358cd889416f48573b9affc3102dc4c0cab15a3ce484264d8",
   "directories": {
     ".": [
       ".gitignore",
@@ -67,6 +67,31 @@
       "003c_walkthrough.md",
       "003d_seeded_fixture_generator.md",
       "003d_walkthrough.md",
+      "README.md"
+    ],
+    "docs/sprints/004_local_reader": [
+      "004a_reader_and_fixture_contract.md",
+      "004b_bounded_arrow_reader.md",
+      "004c_reader_verification_and_handoff.md",
+      "README.md"
+    ],
+    "docs/sprints/005_local_source_sql": [
+      "005a_provider_execution_contract.md",
+      "005b_full_scan_table_provider.md",
+      "005c_file_query_contract.md",
+      "005d_provider_verification_and_handoff.md",
+      "README.md"
+    ],
+    "docs/sprints/006_selective_copc": [
+      "006a_copc_selection_contract.md",
+      "006b_conservative_candidate_scan.md",
+      "006c_pruning_verification_and_handoff.md",
+      "README.md"
+    ],
+    "docs/sprints/007_engine_checkpoint": [
+      "007a_measurement_contract.md",
+      "007b_bounded_measurement_runner.md",
+      "007c_engine_review_and_handoff.md",
       "README.md"
     ],
     "rust": [

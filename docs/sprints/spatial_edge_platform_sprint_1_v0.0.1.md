@@ -2,11 +2,11 @@
 
 Created: Unknown (original local creation time was not recorded; first tracked on 2026-10-30T22:02:19Z)
 
-Last updated: 2026-12-03T21:42:11Z
+Last updated: 2026-12-09T19:39:23Z
 
 **Status:** Closed with explicit human acceptance on 2026-12-02; historical-tooling inventory deferred.
 
-**Current assignment:** Sprint 002 is accepted and integrated. Review the [Sprint 003 draft bundle](003_exact_filtering/README.md), beginning with its filtering contract; no Sprint 003 implementation is authorized.
+**Current assignment:** Sprint 003, including the seeded generator in 003d, is human-accepted. The human requested detailed, human-oriented drafts of [004](004_local_reader/README.md), [005](005_local_source_sql/README.md), [006](006_selective_copc/README.md) and [007](007_engine_checkpoint/README.md). This is documentation-only planning; the first implementation/assessment task remains unassigned.
 
 **First project objective:** A Rust point-cloud SQL query engine using Apache DataFusion.
 
@@ -31,8 +31,10 @@ ADR under the [decision rule](../../.rules/documentation_decisions.mdc).
 
 What exists and what does not:
 
-- The reusable Rust package still contains Cargo's `add` scaffold; no project query
-  engine, point-summary API, file provider, or spatial pruning has been implemented.
+- At the research-closeout baseline the package contained Cargo’s `add` scaffold.
+  Accepted Sprint 002/003 now deliver in-memory SQL aggregates, inclusive XYZ/class
+  filtering and a seeded Arrow generator. A local file reader/provider, spatial
+  pruning, point-summary API and later operating modes remain unimplemented.
 - The [ecosystem review](../research/1-point-cloud-rust-ecosystem-review.md),
   [query landscape](../research/point-cloud-query-landscape.md), and
   [retrospective](../research/sprint-1-retrospective.md) preserve earlier work.
@@ -170,9 +172,11 @@ repository extraction, release, staging or commit is part of Sprint 1 closeout.
 ## 4. Proposed sequential sprints after closeout
 
 These are **candidate capability milestones**, not calendar promises or implementation
-authorization. Scope only the next sprint after the current one is accepted. Create
-its detailed record only then; use this table for orientation rather than creating
-placeholder crates, directories, or ten simultaneous sprint documents.
+authorization. The original plan scoped one next bundle at a time. On 2026-12-09,
+the human explicitly requested the next handful (004–007) as comprehensive drafts;
+that planning amendment below permits those documents now. Each actual execution
+still waits for prerequisite/task acceptance and its own instruction. No placeholder
+operational crates/directories or later-mode implementation is authorized.
 
 | Sprint | One principal outcome | Relevant verification and stopping point |
 |---|---|---|
@@ -220,9 +224,9 @@ The proposed first batch remains 003–005: exact in-memory spatial/classificati
 filtering, one independently verified local reader, then SQL over that local
 source using a full scan. The proposed second batch remains 006–007: conservative
 COPC candidate pruning with exact results, then a measured engine checkpoint.
-Confirm each scope after its prerequisites are accepted; split a bundle if reader
-feasibility or another boundary needs a separate investigation. Do not create the
-full future lesson bundles now.
+At that clarification, full future lesson bundles were not assigned. The later
+2026-12-09 request below authorizes 004–007 drafting only. Confirm actual execution
+scopes after their prerequisites are accepted and split feasibility blockers.
 
 At Sprint 003 kickoff, a proposed lesson split is contract and fixture, filtered
 query implementation, then verification and explanation. Its contract should
@@ -260,15 +264,66 @@ client could be considered once a useful operation and stable interface exist;
 completion of distributed execution is not an assumed prerequisite. Transport,
 bindings, UI scope, and device roles remain undecided.
 
-**Next planning action:** The [Sprint 003 draft bundle](003_exact_filtering/README.md)
-is prepared following accepted Sprint 002 handoff and integration. Review its
-contract before implementation. Use these preferences to guide its examples without
-adding model inference, weather streams, orchestration, or device integration to it.
+**Historical next action at the 2026-12-03 clarification:** review the then-draft
+Sprint 003. It has since been implemented and accepted. The current planning
+assignment is the 004–007 amendment below; model inference, weather, orchestration
+and device integration remain outside these engine bundles.
+
+### Planning amendment — 2026-12-09
+
+The human explicitly accepted expanded Sprint 003 and requested the next handful
+of task bundles with substantially deeper teaching material for personal attempts.
+The bounded draft set is:
+
+| Draft | One outcome | First human action |
+|---|---|---|
+| [004 — Local reader](004_local_reader/README.md) | One independently verified native-coordinate reader boundary | Review 004a’s decoder/fixture/metadata assessment. |
+| [005 — Local-source SQL](005_local_source_sql/README.md) | Exact fixed SQL over that source, initially full scan | Reconcile draft 005a with accepted actual 004. |
+| [006 — Selective COPC](006_selective_copc/README.md) | Conservative candidates with exact residual results | Resolve valid reader/COPC fixture/observability gate in 006a after accepted 005. |
+| [007 — Engine checkpoint](007_engine_checkpoint/README.md) | Small interpretable correctness/work/time report | Accept a bounded measurement protocol after accepted 006. |
+
+The human approved “Use current branch for planning” after being shown the normal
+one-branch-per-bundle rule. **Planning exception:** retain these drafts and 003
+acceptance records on `feature/003-exact-filtering`. Integration/commits are still
+separate instructions. Planned execution branches, each from `main` after accepted
+prerequisite/planning integration: `feature/004-local-reader`,
+`feature/005-local-source-sql`, `feature/006-selective-copc`,
+`feature/007-engine-checkpoint`. No new branch or worktree was created for drafting.
+This exception does not change the normal branch convention for future work.
+
+Human implementation remains the default; explicit delegation of an individual
+task remains available. Draft lessons now include specific reading paths, conceptual
+representation/ownership/control-flow explanations, worked independent examples,
+trade-offs, partial sketches, staged implementation and progressively stronger
+hints/common failure clues. This preparation precedes a human attempt; it is not
+replaced by an agent’s post-implementation walkthrough. No mandatory solo attempt
+or closed-book examination is introduced.
+
+Planning context: `d05055fdd96f62f936abc415759061b62d869af6`, with later uncommitted
+acceptance/draft/guidance changes. Current source/manifests, accepted 003 evidence,
+reader primary-documentation pointers and installed DataFusion 56.0.0 provider
+source were inspected. New reader/API signatures, fixture routes and setup costs
+remain explicit first-lesson gates; no reader was installed, file generated,
+source implemented, benchmark run or Cargo check rerun by this planning pass.
+Later drafts are conditional on actual predecessor delivery, not promises that
+future architecture/API details have already been accepted.
+
+Draft verification on 2026-12-09: 17 new documents (four overviews, 13 lessons).
+An inline check passed 276 local file links and 26 heading/explicit anchors across
+26 maintained/draft documents, all required lesson sections/Not started retrospectives,
+and table column widths. Links inside illustrative code-fenced templates were
+excluded from file-target validation. Narrow ignore checks confirmed intended
+bundle documents are visible while unrelated local artifacts in all four bundles
+remain ignored. `git diff --check` passed. The working-tree repository map was
+refreshed with `tools/.venv/bin/python tools/repo_map.py` and its `--check` passed.
+No Rust/Cargo manifests, implementation sources, datasets or coursework changed;
+no runtime tests, installations or benchmarks were run for this planning pass.
 
 ## 5. Checkpoint log
 
 | Date | Checkpoint | Outcome / remaining work |
 |---|---|---|
+| 2026-12-09 | Sprint 003 accepted; 004–007 drafting assigned | Accepted generator/filtering handoff; comprehensive human-attempt drafts on the explicitly approved current planning branch. No future implementation/integration authorized. |
 | 2026-10-30 | Historical agent-led research/baseline | See linked research and retrospective. Evidence exists; human understanding/acceptance was not certified. |
 | 2026-11-02 | Scope clarification | Engine learning/portfolio value affirmed without an OSS-gap prerequisite. Research closeout selected; local artifacts retained pending an inventory-only task. |
 | 2026-11-10 | Rules-aligned plan rewrite | Sprint 1 bounded to closeout; later capabilities separated into provisional sprints. Screenshot interpreted as operating modes, not tool selection. Document review and 1A agreement pending. |

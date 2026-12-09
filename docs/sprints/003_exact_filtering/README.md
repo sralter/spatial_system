@@ -1,10 +1,10 @@
 # Sprint 003 — Exact spatial and classification filtering
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-09T19:04:22Z
+Last updated: 2026-12-09T19:39:23Z
 
 > **Sprint:** 003 · **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 003d implemented and verified · **Status:** 003a–003c accepted; expanded bundle review pending
+> **Phase:** Closed · **Status:** Expanded Sprint 003 explicitly human-accepted 2026-12-09
 > **Working branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 
 ## North star
@@ -56,7 +56,7 @@ merge or temporary worktree is needed.
 | 003a | Contract, fixture and setup assessment | [003a](003a_contract_and_fixture.md) | A | Accepted 2026-12-09 |
 | 003b | Bound filtered query and essential checks | [003b](003b_filtered_query.md) | B | Accepted 2026-12-09 |
 | 003c | Verification, demonstration and handoff | [003c](003c_verification_and_handoff.md) | B | Accepted filtering handoff 2026-12-09 |
-| 003d | Seeded Rust fixture generator | [003d](003d_seeded_fixture_generator.md) | B | 21 tests/three examples/checks pass; human review pending |
+| 003d | Seeded Rust fixture generator | [003d](003d_seeded_fixture_generator.md) | B | Accepted 2026-12-09 |
 
 Tier A reflects the new public request/schema contract. The implementation remains
 one bounded component, without a new package or query framework.
@@ -83,8 +83,8 @@ direction, with its version-1 contract in [ADR 0002](../../decisions/0002-seeded
 | Lesson 003d ready | Added generator implementation/checks reviewed and human accepts the expanded Sprint 003 with limitations recorded. |
 
 “Lesson 003a ready” and “Lesson 003b ready” were granted on 2026-12-09;
-“Lesson 003c ready” was granted with the 003d extension. Expanded sprint acceptance
-now awaits the 003d result. Lesson acceptance does not grant
+“Lesson 003c ready” was granted with the 003d extension. “Lesson 003d ready” and expanded Sprint 003 acceptance were granted on
+2026-12-09 by the human’s explicit sprint approval. Lesson acceptance does not grant
 commits, pushes, integration, or implementation of a dependent lesson automatically.
 If a human attempt is waived and implementation delegated, provide the teaching
 companion required by [task documents](../../../.rules/task_documents.mdc); create
@@ -115,8 +115,17 @@ The warning was historically observed during 003b linking and replayed by the
 cached 003c commands; these checks do not establish a fresh link. [Backlog](../backlog.md) verification-tooling trigger is
 addressed by reusing Cargo/rustfmt/Clippy; CI remains separately deferred.
 
-**Next action:** Human reviews the [003d result](003d_seeded_fixture_generator.md)
-and [walkthrough](003d_walkthrough.md), then accepts the expanded Sprint 003 or
-identifies a bounded remaining concern. All 21 tests, three examples, scoped
-Clippy and formatting pass; existing nonfatal macOS linker warnings remain. No integration action or
-Sprint 004/reader implementation is implied by the generator request.
+## Final acceptance — 2026-12-09
+
+The human explicitly approved Sprint 003, including 003d and its recorded limits.
+Accepted context revision: `d05055fdd96f62f936abc415759061b62d869af6`. The
+[003d retrospective](003d_seeded_fixture_generator.md#final-human-acceptance--2026-12-09)
+records this acceptance. Twenty-one tests, three examples and scoped checks are
+prior executed evidence, not newly rerun checks for this closeout. The nonfatal
+macOS linker warning and unverified scale/other-platform behavior remain visible.
+
+**Next action:** Review [Sprint 004](../004_local_reader/README.md) as the first of
+the human-requested 004–007 drafts. The human approved a planning-only exception
+on this branch; future execution uses one dedicated branch per bundle after
+separately authorized prerequisite/planning integration. No merge or future
+implementation is implied by sprint acceptance or drafting.
