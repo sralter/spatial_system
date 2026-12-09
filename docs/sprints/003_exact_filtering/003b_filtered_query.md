@@ -1,17 +1,17 @@
 # Lesson 003b — Implement the bounded filtered aggregate
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-09T14:28:15Z
+Last updated: 2026-12-09T17:03:52Z
 
 > **Sprint:** 003 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment · **Handoff:** “Lesson 003b ready” — not granted
+> **Phase:** 3 — implemented and verified; human review pending · **Handoff:** “Lesson 003b ready” — not granted
 
 **Requires:** Explicit human acceptance of [003a](003a_contract_and_fixture.md).
 **Blocks:** 003c execution until explicit human acceptance.
 **Parent record:** [Bundle overview](README.md); [parent roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Architecture](../../../.rules/architecture.mdc), [secure SQL](../../../.rules/secure_sql.mdc), [testing](../../../.rules/testing.mdc).
 **Working branch / merge target:** `feature/003-exact-filtering` → `main`; retain throughout this bundle.
-**Ownership:** Human owns decisions and implementation by default; agent assists with investigation, explanations and review. No implementation delegated.
+**Ownership:** Human delegated 003b implementation on 2026-12-09 after reviewing the task. Agent implements, verifies and supplies the teaching walkthrough; human reviews and accepts the outcome.
 
 ## Objective
 
@@ -91,13 +91,97 @@ abstractions or extend a lesson when an unexpected compatibility issue appears.
 
 003a choices have been accepted before implementation. Its resource envelope and
 scoped commands govern execution. Any necessary departure is discussed before
-affected work proceeds. No implementation has occurred while drafting this lesson.
+affected work proceeds. The original draft was unexecuted; the retrospective below records subsequent delegated implementation.
 
 **Label:** **Lesson 003b ready** — implementation/checks and limits reviewed,
 with explicit human acceptance; final sprint handoff remains pending.
-**Status / next action:** Draft; await accepted 003a. Human implementation is the
-default. A later explicit waiver/delegation requires its teaching walkthrough.
+**Status / next action:** Implementation complete; scoped checks passed. Human review/acceptance and 003c execution remain pending. See the [003b teaching walkthrough](003b_walkthrough.md).
 
 ## Lesson 003b retrospective (Phase 3 — review)
 
-**Not started.**
+### Outcome and authorization
+
+Human accepted the 003a checkpoint and delegated 003b on 2026-12-09. Agent added
+`Bounds3D` and `query_filtered_points` to `src/query.rs`, nine focused library
+tests, `examples/filtered_query.rs`, component documentation and the
+[teaching companion](003b_walkthrough.md). Existing unfiltered behavior is retained.
+No generator implementation, new dependency, manifest/lockfile change, dataset
+file, external reader or dependent task is included.
+
+### Contract-to-check map
+
+| Criterion | Implementation/check |
+|---|---|
+| Inclusive axes AND class; individual membership | `filtered_individual_faces_edges_corners_and_outside` checks all 18 cases against explicit membership expectations; `filtered_fixture_preserves_duplicates_and_batch_independence` expects count 11, mean 1. |
+| Parameter/axis order | `filtered_asymmetric_bounds_bind_each_axis_in_order` expects 1/22. |
+| Degenerate bounds and alternate classes | `filtered_degenerate_bounds_and_second_class` expects centre 2/1, class 3 1/2, and valid matching codes 0/255. |
+| Empty inputs/selections | `filtered_empty_inputs_and_selections`: no batches, typed empty batch, spatial miss, class miss; all 0/null. |
+| Invalid bounds | `filtered_rejects_invalid_bounds_even_without_batches`: three reversed-axis cases and 18 nonfinite endpoint/axis cases; Plan errors. |
+| Strict schema | `filtered_rejects_incompatible_declared_schemas_without_batches`: missing/extra/reordered fields, and nullable/wrong type/wrong name at each position; Plan errors. |
+| Metadata and batch compatibility | `filtered_accepts_unconstrained_schema_and_field_metadata` accepts annotated fields/schema; `filtered_propagates_batch_schema_mismatch` retains a visible Plan error. |
+| Output and regressions | Shared `assert_result` checks exact result names/types/nullability, one row, values/null state; original six tests and first_query retained. |
+| SQL/tooling | Fixed seven-placeholder statement with six Float64 and one UInt8 values. Explicit Cargo targets, locked offline, two jobs. |
+
+### Verification environment and results
+
+2026-12-09, Darwin arm64; rustc 1.98.1, Cargo 1.98.1, DataFusion 56.0.0 from the
+unchanged lockfile. Clean baseline `86bdcf3b894c5404f38816e1b7de8292baa4aabf` on
+`feature/003-exact-filtering`, plus these uncommitted source/example/doc changes.
+Starting `df -k .`: ~163.7 GiB available. `du -sk` target: 2,293,924 KiB;
+Cargo registry/cache: 212,312 KiB. Existing target/cache and profile reused.
+Retained 003a ceilings: two jobs; stop below 3 GiB observed free, 6 GiB additional
+target growth and 2 GiB cache expansion. Snapshots do not enforce total memory.
+
+- `cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --locked --offline --jobs 2`:
+  initial attempt compiled the test target but failed at linking (cc exit 69).
+  Xcode reported its license agreement had not been accepted. No tests executed
+  on that attempt. Asked the human to review/accept via `sudo xcodebuild -license`;
+  no system configuration/license acceptance performed by the agent.
+- `cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example first_query --example filtered_query --locked --offline --jobs 2 -- -D warnings`:
+  passed initially (1.03 seconds), and after the assertion correction (0.96 seconds);
+  no warnings.
+- `rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs`:
+  passed after formatting the new/changed source.
+
+The human accepted the Xcode license in their own terminal and reported completion.
+The next test run linked and executed: 14 passed, 1 failed because the existing
+shared assertion compared whole schemas, including metadata. DataFusion preserved
+schema metadata from the accepted annotated input. The output contract specifies
+names/types/nullability, not empty metadata; the assertion was corrected to check
+exactly those structural properties. Production logic/expected aggregate values
+were unchanged. This is a test-contract correction, not a relaxed filtering check.
+That run also emitted transient xcrun file-event/cache-directory diagnostics;
+the final successful test run did not repeat them.
+
+Final runtime evidence, all on 2026-12-09:
+
+- Same `cargo test` command: **15 passed, 0 failed**, including all six original
+  tests and nine added tests (test execution 0.16 seconds; build 3.72 seconds).
+- `cargo run --manifest-path rust/spatial-core/Cargo.toml --example first_query --locked --offline --jobs 2`:
+  passed, printed `point_count=4 mean_z=2` (4.00-second build).
+- `cargo run --manifest-path rust/spatial-core/Cargo.toml --example filtered_query --locked --offline --jobs 2`:
+  passed, printed `point_count=11 mean_z=1` (3.06-second build).
+- Successful test/example links emitted the known nonfatal `__eh_frame` compact
+  unwind-table size warning. Exception-unwind performance remains unmeasured.
+- Final `rustfmt --check` and `git diff --check` passed. Local file-link checks
+  passed across the bundle and component README. `git check-ignore` confirmed the
+  new walkthrough is visible and unrelated bundle artifacts remain ignored.
+- `tools/.venv/bin/python tools/repo_map.py` refreshed the map, followed by a passing
+  `tools/.venv/bin/python tools/repo_map.py --check`.
+- Final `df -k .`: ~163.7 GiB available; target 2,948,012 KiB (~2.81 GiB), growth
+  654,088 KiB (~0.62 GiB). Registry/cache remained 212,312 KiB. Observed sizes stayed
+  within agreed limits. No downloads, new environments or storage cleanup.
+
+Xcode was needed for its active macOS linker/SDK tools, not for Swift source.
+ No benchmark, other platform, optimized build or arbitrary external
+row validation is claimed. Human acceptance remains pending; 003c and generator
+implementation are not delegated by this task.
+
+
+### Review checkpoint
+
+All eight implementation acceptance criteria have passing scoped evidence above.
+Human review/acceptance is pending, so “Lesson 003b ready” is not granted. No
+commits, pushes or merge were performed. The next owner is the human reviewing
+[the implementation](../../../rust/spatial-core/src/query.rs) and walkthrough;
+003c requires explicit 003b acceptance and a separate execution instruction.

@@ -1,10 +1,10 @@
 # Sprint 003 — Exact spatial and classification filtering
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-09T14:28:15Z
+Last updated: 2026-12-09T17:03:52Z
 
 > **Sprint:** 003 · **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 003a assessment complete · **Status:** Human acceptance pending; runtime implementation not started
+> **Phase:** 003b implemented and verified · **Status:** Human review pending
 > **Working branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 
 ## North star
@@ -17,7 +17,7 @@ Design references: [parent roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md#
 [ADR 0001](../../decisions/0001-prioritize-selective-copc-sql.md),
 [architecture](../../../.rules/architecture.mdc), and
 [secure SQL](../../../.rules/secure_sql.mdc).
-The proposed contract and independent fixture have one home in [003a](003a_contract_and_fixture.md).
+The accepted contract and independent fixture have one home in [003a](003a_contract_and_fixture.md).
 
 ## Why this workstream exists
 
@@ -28,12 +28,13 @@ batches as a MemTable and executes one fixed unfiltered aggregate.
 [first_query.rs](../../../rust/spatial-core/examples/first_query.rs) demonstrates it.
 The existing tests cover duplicates, empty inputs, batch independence and a schema
 mismatch. Six passing library tests are recorded in 002c; they were not rerun during
-this planning pass. No filtered query or classification column is implemented.
+this planning pass. That baseline had no filtered query/classification column.
+003b now adds the separate filtered helper and its focused tests/example.
 
 The new learning outcome is precise selection semantics and safe query values,
 not faster execution. The human implements by default; the agent was delegated
-the 003a assessment and otherwise drafts the bundle, explains choices and reviews
-work. There is no deadline or agreed sprint duration.
+the 003a assessment and 003b implementation, and otherwise drafts the bundle,
+explains choices and reviews work. There is no deadline or agreed sprint duration.
 Use this branch for planning, all lessons and final review; no separate planning
 merge or temporary worktree is needed.
 
@@ -49,8 +50,8 @@ merge or temporary worktree is needed.
 
 | ID | Topic | File | Tier | Status |
 |---|---|---|---|---|
-| 003a | Contract, fixture and setup assessment | [003a](003a_contract_and_fixture.md) | A | Assessment complete; human acceptance pending |
-| 003b | Bound filtered query and essential checks | [003b](003b_filtered_query.md) | B | Draft; awaits accepted 003a |
+| 003a | Contract, fixture and setup assessment | [003a](003a_contract_and_fixture.md) | A | Accepted 2026-12-09 |
+| 003b | Bound filtered query and essential checks | [003b](003b_filtered_query.md) | B | Implemented; 15 tests/checks pass; human acceptance pending |
 | 003c | Verification, demonstration and handoff | [003c](003c_verification_and_handoff.md) | B | Draft; awaits accepted 003b |
 
 Tier A reflects the new public request/schema contract. The implementation remains
@@ -74,7 +75,7 @@ assigned by this bundle.
 | Lesson 003b ready | Accepted implementation and essential checks, with actual evidence and human acceptance; full sprint review still pending. |
 | Lesson 003c ready | Demonstration and verification reviewed; human explicitly accepts Sprint 003 with limitations recorded. |
 
-None of these labels is granted by this draft. Lesson acceptance does not grant
+“Lesson 003a ready” was granted on 2026-12-09; 003b/003c labels remain pending. Lesson acceptance does not grant
 commits, pushes, integration, or implementation of a dependent lesson automatically.
 If a human attempt is waived and implementation delegated, provide the teaching
 companion required by [task documents](../../../.rules/task_documents.mdc); create
@@ -82,11 +83,13 @@ and narrowly allowlist it when that lesson executes, not as an empty placeholder
 
 ## Known gaps and next review action
 
-The assessed API, schema and error choices in 003a await human acceptance. The installed
-DataFusion 56.0.0 source documents `DataFrame::with_param_values`; the planned
-seven-parameter query and UInt8 binding have not been executed. 003a source
-assessment supports typed binding; runtime compatibility is checked in 003b
-without new dependencies.
+003a was accepted by the human's 2026-12-09 instruction to implement 003b.
+See the [003b retrospective](003b_filtered_query.md#lesson-003b-retrospective-phase-3--review)
+and [003b walkthrough](003b_walkthrough.md) for the current implementation and
+actual verification. Fifteen library tests, both examples, scoped Clippy and
+rustfmt pass. The initial Xcode license blocker was resolved by the human; a
+metadata assertion was corrected to match the contract. The known nonfatal
+macOS unwind-table warning remains. No dependencies changed.
 
 Planning evidence: current source, manifest, example, prior handoff, roadmap and
 backlog inspected at the context revision above. Planning checks on 2026-12-03 verified local document targets, required lesson
@@ -97,9 +100,9 @@ The existing nonfatal macOS linker warning remains a prior limitation, not a
 newly observed result. [Backlog](../backlog.md) verification-tooling trigger is
 addressed by reusing Cargo/rustfmt/Clippy; CI remains separately deferred.
 
-**Next action:** Review the [003a assessment and retrospective](003a_contract_and_fixture.md#lesson-003a-retrospective-phase-3--review)
-and [teaching walkthrough](003a_walkthrough.md), then explicitly accept or request
-revisions. The seeded Rust generator is designed in 003a only, per the human's
-2026-12-09 choice; its later implementation needs a separate assignment and direct
-dependency agreement. No generator or filtered-query code has been implemented.
-003b/003c remain unexecuted and not delegated.
+**Next action:** Review the implemented 003b and its evidence for explicit
+acceptance before 003c. The
+[003a teaching walkthrough](003a_walkthrough.md) preserves the assessment explanation.
+The seeded Rust generator remains design only; proposed sequencing is a separately
+assigned task after Sprint 003 closeout and before external-reader work.
+003c and generator implementation are not delegated by the 003b request.

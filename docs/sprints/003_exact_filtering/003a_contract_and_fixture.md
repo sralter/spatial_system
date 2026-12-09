@@ -1,17 +1,17 @@
 # Lesson 003a — Agree on the filtered-query contract
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-09T14:28:15Z
+Last updated: 2026-12-09T17:03:52Z
 
 > **Sprint:** 003 · **Workstream:** [Bundle](README.md) · **Tier:** A
-> **Phase:** 3 — assessment complete; human review pending · **Handoff:** “Lesson 003a ready” — not granted
+> **Phase:** 3 — accepted · **Handoff:** “Lesson 003a ready” — granted 2026-12-09
 
 **Requires:** Accepted Sprint 002 and human review of this draft assignment.
 **Blocks:** 003b implementation until explicit human acceptance.
 **Parent record:** [Bundle overview](README.md); [parent roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Architecture](../../../.rules/architecture.mdc), [secure SQL](../../../.rules/secure_sql.mdc), [testing](../../../.rules/testing.mdc).
 **Working branch / merge target:** `feature/003-exact-filtering` → `main`; retain throughout this bundle.
-**Ownership:** Human delegated 003a assessment on 2026-12-09 and explicitly chose generator design only. Agent completed the assessment and teaching companion; human owns final contract/resource acceptance. No 003b or generator implementation delegated.
+**Ownership:** Human delegated 003a assessment on 2026-12-09 and explicitly chose generator design only. Agent completed the assessment and teaching companion; human owns final contract/resource acceptance. Human subsequently accepted 003a and delegated 003b on 2026-12-09; generator implementation remains deferred.
 
 ## Objective
 
@@ -35,6 +35,9 @@ Settling those meanings first makes later reader/pruning comparisons trustworthy
 
 ## Context walkthrough — what exists
 
+The following inventory describes the 003a assessment baseline; subsequent
+implementation is recorded in [003b](003b_filtered_query.md).
+
 | Location | Inspected responsibility / expected change |
 |---|---|
 | `rust/spatial-core/src/query.rs` | Existing unfiltered helper and query tests; proposed filtered API, request validation and focused tests belong here. |
@@ -49,7 +52,7 @@ recheck focused references before implementation.
 
 ## Approach and alternatives
 
-### Assessed contract — pending human acceptance
+### Assessed contract — accepted 2026-12-09
 
 | Concern | Proposal |
 |---|---|
@@ -83,7 +86,7 @@ setup if it improves readability; no generic query runner is required.
 
 ## Sketches
 
-Assessed interface for 003b (not implemented):
+Assessed interface for 003b (not implemented during 003a; subsequently added in 003b):
 
 ```rust
 pub struct Bounds3D {
@@ -272,12 +275,13 @@ sanitizer or performance claims.
 ## Assumptions
 
 Accepted direction: in-memory exact filtering next, engine-first, human-owned
-implementation. Everything labeled proposed above awaits this lesson's review.
+implementation. The contract/resource envelope was subsequently accepted on
+2026-12-09; the proposed generator implementation remains deferred.
 Generated rows are original non-sensitive code literals; no legacy dataset used.
 
 **Label:** **Lesson 003a ready** — reviewed contract, feasibility assessment and
 resource plan explicitly accepted, with unresolved concerns closed or scoped.
-**Status / next action:** Assessment complete; human reviews the contract, generator design and retained resource envelope. No ready label or acceptance granted; 003b remains blocked on explicit acceptance.
+**Status / next action:** Accepted on 2026-12-09 by the human’s instruction to proceed to 003b after reading the task. Agent implementation of 003b is delegated; generator design remains deferred for implementation.
 
 ## Lesson 003a retrospective (Phase 3 — review)
 
@@ -322,7 +326,18 @@ an unrelated bundle artifact remains ignored. `git diff --check` passed.
 
 Contract, affected callers, binding feasibility, independent arithmetic and resource
 preflight are assessed. Generator implementation is deferred by explicit choice.
-Human acceptance of the contract/resource envelope and understanding are **pending**;
-the agent does not grant “Lesson 003a ready.” After acceptance and a separate 003b
-implementation request, follow the scoped offline commands above. No commits,
-pushes, merge or dependent implementation is authorized by this checkpoint.
+At the original 003a handoff, human acceptance was pending and “Lesson 003a
+ready” was not granted. The subsequent acceptance below supersedes that status
+and authorizes 003b under the scoped offline commands above. No commits, pushes
+or merge were authorized by either checkpoint.
+
+
+### Human acceptance — 2026-12-09
+
+The human reviewed the task and instructed: “Please implement 003b, I've read
+through the task and please proceed to implementation.” This accepts the 003a
+checkpoint and delegates 003b under its assessed contract/resource envelope.
+The preceding pending-review evidence describes the original 003a handoff;
+this acceptance supersedes its pending status. “Lesson 003a ready” is granted.
+The generator is still design only; suggested sequencing is a separate bounded
+implementation task after Sprint 003 filtering closeout, subject to assignment.

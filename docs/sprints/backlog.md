@@ -1,7 +1,7 @@
 # Project follow-ups
 
 Created: 2026-11-10T15:55:25Z
-Last updated: 2026-12-09T14:28:15Z
+Last updated: 2026-12-09T17:03:52Z
 
 Deferred items from the project-rules review. Check the revisit triggers when
 scoping new work; entries are not implementation authorization or scheduled jobs.
@@ -38,7 +38,8 @@ Create the section or archive when needed, retaining resolutions and links.
 | Sprint 1 closeout and engine sequence | Complete; Sprint 1 and Sprint 002 explicitly accepted | Scope the next bounded sprint | Accepted [Sprint 1](spatial_edge_platform_sprint_1_v0.0.1.md) established the engine-first sequence; [Sprint 002](002_first_datafusion_query/README.md) now delivers the first in-memory SQL integration. Later milestones remain proposals requiring scoped assignments. |
 | Legacy benchmark runtime footprint | Deferred by accepted checkpoint 1B; retain artifacts | Before reuse, modification, deletion, adoption, or when disk pressure requires a decision | Perform a focused read-only inventory of affected environments, caches, data, and evidence; agree on subsequent changes. No current footprint measurement, cleanup, package adoption, or benchmark rerun was performed. Tracked-data review remains separate. |
 | Sprint 002 package and setup | Complete; Sprint 002 explicitly accepted by human on 2026-12-03 | Separate branch-integration instruction or Sprint 003 scoping | [Accepted closeout](002_first_datafusion_query/README.md#final-acceptance--2026-12-03) records the revision, six passing tests, working example, teaching companions, and retained linker/platform/storage limitations. No merge or future implementation is implied by acceptance. |
-| Sprint 003 exact filtering | 003a assessment complete; human acceptance pending | Accepted Sprint 002; human requested 003 definition | Review [003a contract and fixture](003_exact_filtering/003a_contract_and_fixture.md) and the [ordered bundle](003_exact_filtering/README.md). 003a includes a seeded Rust generator design only, by explicit human choice; no runtime implementation or lesson acceptance yet. Retain one branch through execution and review. |
+| Sprint 003 exact filtering | 003a accepted; 003b checks passed, human review pending | Accepted Sprint 002; human requested 003 definition | Review [003b implementation evidence](003_exact_filtering/003b_filtered_query.md) and the [ordered bundle](003_exact_filtering/README.md). 003a accepted on 2026-12-09; [003b](003_exact_filtering/003b_filtered_query.md) implementation is complete with 15 tests, both examples and scoped checks passing; human acceptance remains pending. Retain one branch through execution and review. |
+| Seeded Rust point-cloud generator | Design only; implementation deferred | After Sprint 003 filtering closeout, before external-reader work (proposed sequence) | Scope a separate bounded implementation task using the [003a design](003_exact_filtering/003a_contract_and_fixture.md#seeded-generator-design-future-implementation). Agree on direct RNG dependencies and resource limits; no generator implementation authorized by 003b. |
 | Future language directories | Deferred | Before adding project Python or Swift source | Review the existing python/ and swift/ ignore rules and agree on the component layout before exposing intended source files to Git. |
 | Logging framework and scrubber | Deferred | When diagnostic needs justify implementation | Scope the logging framework and automatic scrubber, including synthetic privacy checks. Define a separate access boundary if protected values must be inaccessible to the application. |
 

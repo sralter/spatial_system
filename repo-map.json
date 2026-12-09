@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "9a83bbd0e9ad83a49dbcee87fbc07bbe52091f5d7d1a0c5631b243dbf89c4bc3",
+  "fingerprint": "d587a2776db0b525095ce6e2972d149adcd5df4dad2feebdbefaa70bc27b94b4",
   "directories": {
     ".": [
       ".gitignore",
@@ -61,6 +61,7 @@
       "003a_contract_and_fixture.md",
       "003a_walkthrough.md",
       "003b_filtered_query.md",
+      "003b_walkthrough.md",
       "003c_verification_and_handoff.md",
       "README.md"
     ],
@@ -72,6 +73,7 @@
       "README.md"
     ],
     "rust/spatial-core/examples": [
+      "filtered_query.rs",
       "first_query.rs"
     ],
     "rust/spatial-core/src": [
@@ -95,6 +97,12 @@
     ]
   },
   "symbols": {
+    "rust/spatial-core/examples/filtered_query.rs": [
+      [
+        "main",
+        9
+      ]
+    ],
     "rust/spatial-core/examples/first_query.rs": [
       [
         "main",
@@ -148,39 +156,87 @@
     "rust/spatial-core/src/query.rs": [
       [
         "query_points",
-        21
+        22
+      ],
+      [
+        "query_filtered_points",
+        59
       ],
       [
         "tests.schema",
-        42
+        126
       ],
       [
         "tests.batch",
-        50
+        134
       ],
       [
         "tests.assert_result",
-        61
+        145
       ],
       [
         "tests.preserves_duplicates_in_aggregate",
-        101
+        191
       ],
       [
         "tests.empty_table_has_zero_count_and_null_mean",
-        107
+        197
       ],
       [
         "tests.empty_batch_has_zero_count_and_null_mean",
-        113
+        203
       ],
       [
         "tests.aggregate_is_independent_of_batch_boundaries",
-        119
+        209
       ],
       [
         "tests.mismatched_batch_schema_is_an_error",
-        127
+        217
+      ],
+      [
+        "tests.filtered_schema",
+        262
+      ],
+      [
+        "tests.filtered_batch",
+        272
+      ],
+      [
+        "tests.filtered_fixture_preserves_duplicates_and_batch_independence",
+        287
+      ],
+      [
+        "tests.filtered_individual_faces_edges_corners_and_outside",
+        303
+      ],
+      [
+        "tests.filtered_asymmetric_bounds_bind_each_axis_in_order",
+        319
+      ],
+      [
+        "tests.filtered_degenerate_bounds_and_second_class",
+        333
+      ],
+      [
+        "tests.filtered_empty_inputs_and_selections",
+        371
+      ],
+      [
+        "tests.filtered_rejects_invalid_bounds_even_without_batches",
+        393
+      ],
+      [
+        "tests.filtered_rejects_incompatible_declared_schemas_without_batches",
+        419
+      ],
+      [
+        "tests.filtered_accepts_unconstrained_schema_and_field_metadata",
+        452
+      ],
+      [
+        "tests.filtered_propagates_batch_schema_mismatch",
+        472
       ]
     ],
     "tools/repo_map.py": [
