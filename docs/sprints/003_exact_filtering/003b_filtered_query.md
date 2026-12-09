@@ -1,7 +1,7 @@
 # Lesson 003b — Implement the bounded filtered aggregate
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-03T21:42:11Z
+Last updated: 2026-12-09T14:28:15Z
 
 > **Sprint:** 003 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — draft assignment · **Handoff:** “Lesson 003b ready” — not granted
@@ -40,8 +40,10 @@ must follow accepted 003a findings. No new crate, dependency or runtime owner.
 
 ## Approach and alternatives
 
-Use the accepted bound SQL or typed-expression choice. Validate bounds and the
-declared schema before executing the query, even when no batches are supplied.
+003a assessment selects fixed SQL with typed positional binding and entry-point
+bounds/schema validation; use that choice once accepted. The seeded generator
+is design only and is not a prerequisite or implementation assignment here.
+Validate bounds and the declared schema before executing the query, even when no batches are supplied.
 Keep the schema-preserving empty-table setup. Propagate engine errors and keep
 classification/axis types explicit. Do not manually loop over points to implement
 the production filter or compute expected results through the engine under test.

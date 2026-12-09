@@ -1,10 +1,10 @@
 # Sprint 003 — Exact spatial and classification filtering
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-03T21:42:11Z
+Last updated: 2026-12-09T14:28:15Z
 
 > **Sprint:** 003 · **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 1 — draft assignment · **Status:** Human review pending; implementation not started
+> **Phase:** 003a assessment complete · **Status:** Human acceptance pending; runtime implementation not started
 > **Working branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 
 ## North star
@@ -31,8 +31,9 @@ mismatch. Six passing library tests are recorded in 002c; they were not rerun du
 this planning pass. No filtered query or classification column is implemented.
 
 The new learning outcome is precise selection semantics and safe query values,
-not faster execution. The human implements by default; the agent drafts the bundle,
-explains choices and reviews work. There is no deadline or agreed sprint duration.
+not faster execution. The human implements by default; the agent was delegated
+the 003a assessment and otherwise drafts the bundle, explains choices and reviews
+work. There is no deadline or agreed sprint duration.
 Use this branch for planning, all lessons and final review; no separate planning
 merge or temporary worktree is needed.
 
@@ -48,7 +49,7 @@ merge or temporary worktree is needed.
 
 | ID | Topic | File | Tier | Status |
 |---|---|---|---|---|
-| 003a | Contract, fixture and setup assessment | [003a](003a_contract_and_fixture.md) | A | Draft; human review pending |
+| 003a | Contract, fixture and setup assessment | [003a](003a_contract_and_fixture.md) | A | Assessment complete; human acceptance pending |
 | 003b | Bound filtered query and essential checks | [003b](003b_filtered_query.md) | B | Draft; awaits accepted 003a |
 | 003c | Verification, demonstration and handoff | [003c](003c_verification_and_handoff.md) | B | Draft; awaits accepted 003b |
 
@@ -81,10 +82,11 @@ and narrowly allowlist it when that lesson executes, not as an empty placeholder
 
 ## Known gaps and next review action
 
-All API, schema and error choices in 003a are proposals for review. The installed
+The assessed API, schema and error choices in 003a await human acceptance. The installed
 DataFusion 56.0.0 source documents `DataFrame::with_param_values`; the planned
-seven-parameter query and UInt8 binding have not been executed. Resolve any
-compatibility issue during 003a source assessment, without installing dependencies.
+seven-parameter query and UInt8 binding have not been executed. 003a source
+assessment supports typed binding; runtime compatibility is checked in 003b
+without new dependencies.
 
 Planning evidence: current source, manifest, example, prior handoff, roadmap and
 backlog inspected at the context revision above. Planning checks on 2026-12-03 verified local document targets, required lesson
@@ -95,6 +97,9 @@ The existing nonfatal macOS linker warning remains a prior limitation, not a
 newly observed result. [Backlog](../backlog.md) verification-tooling trigger is
 addressed by reusing Cargo/rustfmt/Clippy; CI remains separately deferred.
 
-**Next action:** Human reviews the full draft, especially 003a's finite closed
-bounds, UInt8 classification, strict schema and separate filtered entry point.
-Then conduct the 003a assessment and record explicit acceptance before 003b.
+**Next action:** Review the [003a assessment and retrospective](003a_contract_and_fixture.md#lesson-003a-retrospective-phase-3--review)
+and [teaching walkthrough](003a_walkthrough.md), then explicitly accept or request
+revisions. The seeded Rust generator is designed in 003a only, per the human's
+2026-12-09 choice; its later implementation needs a separate assignment and direct
+dependency agreement. No generator or filtered-query code has been implemented.
+003b/003c remain unexecuted and not delegated.

@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "b914df01b5a190355065ea8b60a45836af83bf4c0c8b619a19ec524a76f37435",
+  "fingerprint": "9a83bbd0e9ad83a49dbcee87fbc07bbe52091f5d7d1a0c5631b243dbf89c4bc3",
   "directories": {
     ".": [
       ".gitignore",
@@ -59,6 +59,7 @@
     ],
     "docs/sprints/003_exact_filtering": [
       "003a_contract_and_fixture.md",
+      "003a_walkthrough.md",
       "003b_filtered_query.md",
       "003c_verification_and_handoff.md",
       "README.md"
