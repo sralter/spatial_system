@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+# Freeze the implementation used by the version-1 synthetic corpus.
+rand_chacha = "=0.9.0"
 datafusion = { version = "56.0.0", default-features = false, features = ["sql"] }
 
 [dev-dependencies]

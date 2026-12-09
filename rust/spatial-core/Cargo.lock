@@ -2113,6 +2113,7 @@ name = "spatial-core"
 version = "0.1.0"
 dependencies = [
  "datafusion",
+ "rand_chacha",
  "tokio",
 ]
 

@@ -1,7 +1,7 @@
 # Lesson 003a — Agree on the filtered-query contract
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-09T17:18:01Z
+Last updated: 2026-12-09T19:04:22Z
 
 > **Sprint:** 003 · **Workstream:** [Bundle](README.md) · **Tier:** A
 > **Phase:** 3 — accepted · **Handoff:** “Lesson 003a ready” — granted 2026-12-09
@@ -174,7 +174,8 @@ That record is authoritative for its versioned algorithm/seed/row mapping,
 proposed module/API, dependencies, verification and limitations. The
 [backlog](../backlog.md) tracks its separate implementation assignment.
 The accepted 003a filtering contract and independent boundary fixture above are
-unchanged; no generator code is included in Sprint 003.
+unchanged. The generator was design only at this assessment; the human later
+extended the bundle with [003d](003d_seeded_fixture_generator.md) to implement it.
 
 ## Subtasks (Phase 2 checklist)
 

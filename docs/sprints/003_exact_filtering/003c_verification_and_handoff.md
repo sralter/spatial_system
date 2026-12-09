@@ -1,10 +1,10 @@
 # Lesson 003c — Verify and explain exact selection
 
 Created: 2026-12-03T21:42:11Z
-Last updated: 2026-12-09T17:18:01Z
+Last updated: 2026-12-09T19:04:22Z
 
 > **Sprint:** 003 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — verification complete; final human acceptance pending · **Handoff:** “Lesson 003c ready” — not granted
+> **Phase:** 3 — accepted filtering handoff; bundle extended with 003d · **Handoff:** “Lesson 003c ready” — granted 2026-12-09
 
 **Requires:** Explicit human acceptance of [003b](003b_filtered_query.md).
 **Blocks:** Sprint 003 acceptance and dependent Sprint 004 implementation.
@@ -84,10 +84,10 @@ The original draft was unexecuted; actual execution and remaining review are rec
 
 **Label:** **Lesson 003c ready** — final verification/demonstration reviewed and
 human explicitly accepts Sprint 003, with remaining limitations recorded.
-**Status / next action:** Verification/demonstration complete; final Sprint 003
-human acceptance pending. Review this record and [003c walkthrough](003c_walkthrough.md).
-After acceptance, integration and the next implementation task need separate
-instructions. The generator design is persisted in [ADR 0002](../../decisions/0002-seeded-point-cloud-fixture-generator.md).
+**Status / next action:** Filtering handoff accepted; the human extended Sprint
+003 with [003d](003d_seeded_fixture_generator.md). The original
+[003c walkthrough](003c_walkthrough.md) preserves verification vintage. Expanded
+bundle acceptance awaits 003d review. The generator design is persisted in [ADR 0002](../../decisions/0002-seeded-point-cloud-fixture-generator.md).
 
 ## Lesson 003c retrospective (Phase 3 — review)
 
@@ -192,3 +192,18 @@ explicitly accepts Sprint 003 or identifies a bounded concern. Until then,
 “Lesson 003c ready” and final sprint acceptance remain pending. No commit, push,
 merge, generator implementation or Sprint 004 execution is authorized by this
 checkpoint.
+
+
+### Acceptance and scope amendment — 2026-12-09
+
+The human reported pushing the changes, stated they were ready to close out 003,
+and requested generator implementation now as 003d within this bundle. This
+accepts the completed filtering handoff and its stated limitations. “Lesson 003c
+ready” is granted for that reviewed filtering scope. The original rubric/pending
+status above records the earlier handoff, superseded by this acceptance.
+
+Sprint 003 is extended, rather than marked finally closed: [003d](003d_seeded_fixture_generator.md)
+now covers the generator and becomes the final implementation/review checkpoint.
+This changes the original sequencing/exclusion and final-ready label scope; it
+assigns no reader work, automatic commit, push or merge. No remote push was
+performed or independently verified by the agent.

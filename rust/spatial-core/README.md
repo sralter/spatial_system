@@ -1,13 +1,13 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-09T17:18:01Z
+Last updated: 2026-12-09T19:04:22Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
 records the unfiltered baseline. [Sprint 003](../../docs/sprints/003_exact_filtering/README.md)
-adds inclusive spatial/classification filtering. 003b is human-accepted; 003c
-verification passes and final Sprint 003 acceptance is pending.
+adds inclusive spatial/classification filtering and the seeded generator. 003a–003c
+are human-accepted; 003d implementation and expanded-bundle acceptance are pending review.
 
 ## Query contract
 
@@ -51,6 +51,45 @@ and null mean. Library errors propagate without printing or creating a runtime.
 See [003a](../../docs/sprints/003_exact_filtering/003a_contract_and_fixture.md)
 for the accepted contract and independent boundary fixture.
 
+## Seeded point-cloud generator
+
+`spatial_core::tools::point_cloud::{PointCloudGenerator, GENERATOR_VERSION}`
+generates the filtered query's four-field Arrow schema directly in memory.
+
+```rust
+use spatial_core::tools::point_cloud::PointCloudGenerator;
+
+let mut generator = PointCloudGenerator::new(42, 1_000); // seed, total rows
+let schema = generator.schema();
+while let Some(batch) = generator.next_batch(128)? {
+    // Pass each batch to a consumer. No fixture files are created.
+}
+```
+
+This is a usage fragment inside a function returning a compatible Result, not a
+standalone program. `schema()` works even for zero rows or after exhaustion.
+`next_batch` produces at most the requested rows and returns None when exhausted;
+zero batch size returns a Plan error, including for empty/exhausted generators.
+Reported column-reserve failures return ResourcesExhausted without consuming the
+sequence. Callers own count/batch memory budgets; OS overcommit/process OOM is
+not made recoverable by fallible reservation. Keeping all batches for MemTable
+still requires memory proportional to total rows.
+
+Version `chacha8-grid-v1` uses pinned rand_chacha 0.9.0, with the u64 seed's eight
+little-endian bytes followed by 24 zeros, and default stream/position zero.
+Four u32 draws per row map to X/Y/Z, then class. Coordinates are finite quarter-
+metre Float64 values from -1024 through 1023.75; class is an arbitrary non-null
+UInt8 code. There is no geographic CRS or LiDAR simulation. Retain the generator
+version, algorithm/dependency version, seed and row count to reconstruct ordered
+values. Batch size changes grouping, not those values. File-encoding identity
+and cross-language equivalence are not promised.
+
+The [003d task and walkthrough](../../docs/sprints/003_exact_filtering/003d_seeded_fixture_generator.md)
+record independent golden prefixes, batch/prefix stability, empty/error cases and
+real filtered-query integration. [ADR 0002](../../docs/decisions/0002-seeded-point-cloud-fixture-generator.md)
+is the durable version/mapping decision. Existing hand-authored boundary cases
+remain independent correctness inputs; random clouds do not guarantee boundaries.
+
 ## Run and verify
 
 From the repository root, after the accepted setup has been installed:
@@ -58,9 +97,10 @@ From the repository root, after the accepted setup has been installed:
 ```sh
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example first_query --locked --offline --jobs 2
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example filtered_query --locked --offline --jobs 2
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example generated_query --locked --offline --jobs 2
 cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --locked --offline --jobs 2
-cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example first_query --example filtered_query --locked --offline --jobs 2 -- -D warnings
-rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs
+cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example first_query --example filtered_query --example generated_query --locked --offline --jobs 2 -- -D warnings
+rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs rust/spatial-core/examples/generated_query.rs rust/spatial-core/src/lib.rs rust/spatial-core/src/tools/mod.rs rust/spatial-core/src/tools/point_cloud.rs
 ```
 
 `first_query` constructs four hand-authored XYZ rows in code:
@@ -75,6 +115,14 @@ point_count=4 mean_z=2
 
 ```text
 point_count=11 mean_z=1
+```
+
+`generated_query` regenerates seed 0's first four rows in two batches; only the
+second row matches class 30 and X `[500,600]`, Y `[-600,-500]`, Z `[0,100]`:
+
+```text
+generator=chacha8-grid-v1 seed=0 point_count=4
+point_count=1 mean_z=71
 ```
 
 Tests also cover a schema-preserving empty table both with no batches and with one
@@ -109,6 +157,8 @@ Start with the [002b code walkthrough](../../docs/sprints/002_first_datafusion_q
 then read the [002c verification walkthrough](../../docs/sprints/002_first_datafusion_query/002c_walkthrough.md).
 Continue with the [003b walkthrough](../../docs/sprints/003_exact_filtering/003b_walkthrough.md)
 and [003c evidence walkthrough](../../docs/sprints/003_exact_filtering/003c_walkthrough.md).
+The [003d walkthrough](../../docs/sprints/003_exact_filtering/003d_walkthrough.md)
+explains stateful generation, independent vectors and resource behavior.
 The task retrospectives record executed commands, environment, revision context,
 and results. The documented commands may compile missing/stale artifacts; after
 setup is cached, the shown `--offline` flag prevents network access and makes
@@ -135,10 +185,12 @@ budgets and stop conditions in [002a](../../docs/sprints/002_first_datafusion_qu
 No datasets, file readers, generic SQL submission,
 services, bindings, or performance/scaling claims are part of this integration.
 All synthetic data is constructed in memory; no fixture/data files are generated.
-The reusable seeded Rust fixture generator is proposed in
-[ADR 0002](../../docs/decisions/0002-seeded-point-cloud-fixture-generator.md)
-and deferred to a separately assigned task after filtering closeout. Current
-hand-authored boundary rows remain independent correctness inputs.
+003d adds a direct, version-pinned rand_chacha dependency already present in the
+cached graph; its rand_core traits are imported through the crate's re-export.
+The lockfile adds only this package's direct edge, without changing resolved
+versions. Normal std feature unification required rebuilding some existing
+transitive artifacts; actual costs are in the 003d retrospective. No new tool,
+Python environment, source dataset or file output is needed.
 
 The verified development test/example links on this Mac emit a nonfatal
 `__eh_frame` compact-unwind size warning. Linking and execution succeed; unwind

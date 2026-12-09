@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "682fa5f0dd9c6f85e3069ffab0a6d7298592666285b41120b1d99c1c9780594a",
+  "fingerprint": "6505ee782f390017c71bb9df72b84f5189b15510d4a5372c986a9769482213fd",
   "directories": {
     ".": [
       ".gitignore",
@@ -65,6 +65,8 @@
       "003b_walkthrough.md",
       "003c_verification_and_handoff.md",
       "003c_walkthrough.md",
+      "003d_seeded_fixture_generator.md",
+      "003d_walkthrough.md",
       "README.md"
     ],
     "rust": [
@@ -76,7 +78,8 @@
     ],
     "rust/spatial-core/examples": [
       "filtered_query.rs",
-      "first_query.rs"
+      "first_query.rs",
+      "generated_query.rs"
     ],
     "rust/spatial-core/src": [
       "lib.rs",
@@ -87,6 +90,10 @@
       "unit1_consolidation.rs",
       "unit1_notes.rs",
       "unit2_notes.rs"
+    ],
+    "rust/spatial-core/src/tools": [
+      "mod.rs",
+      "point_cloud.rs"
     ],
     "tools": [
       "README.md",
@@ -109,6 +116,12 @@
       [
         "main",
         9
+      ]
+    ],
+    "rust/spatial-core/examples/generated_query.rs": [
+      [
+        "main",
+        6
       ]
     ],
     "rust/spatial-core/src/bin/first_rust_script.rs": [
@@ -148,11 +161,11 @@
     "rust/spatial-core/src/lib.rs": [
       [
         "add",
-        3
+        4
       ],
       [
         "tests.it_works",
-        12
+        13
       ]
     ],
     "rust/spatial-core/src/query.rs": [
@@ -239,6 +252,49 @@
       [
         "tests.filtered_propagates_batch_schema_mismatch",
         472
+      ]
+    ],
+    "rust/spatial-core/src/tools/mod.rs": [],
+    "rust/spatial-core/src/tools/point_cloud.rs": [
+      [
+        "PointCloudGenerator.new",
+        35
+      ],
+      [
+        "PointCloudGenerator.schema",
+        51
+      ],
+      [
+        "PointCloudGenerator.next_batch",
+        62
+      ],
+      [
+        "tests.rows",
+        113
+      ],
+      [
+        "tests.golden_prefixes_match_independent_chacha8_vectors",
+        147
+      ],
+      [
+        "tests.sequence_is_repeatable_batch_independent_and_prefix_stable",
+        163
+      ],
+      [
+        "tests.schema_values_and_grid_follow_the_contract",
+        187
+      ],
+      [
+        "tests.zero_size_empty_partial_and_exhausted_requests_are_explicit",
+        217
+      ],
+      [
+        "tests.failed_capacity_request_does_not_advance_sequence",
+        246
+      ],
+      [
+        "tests.generated_batches_work_with_real_filtered_query",
+        259
       ]
     ],
     "tools/repo_map.py": [

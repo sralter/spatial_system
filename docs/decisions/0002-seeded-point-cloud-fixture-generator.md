@@ -1,11 +1,13 @@
 # ADR 0002 — Versioned, seeded Rust point-cloud fixture generator
 
 Created: 2026-12-09T17:13:36Z
-Last updated: 2026-12-09T17:18:01Z
+Last updated: 2026-12-09T19:04:22Z
 
-**Status:** Proposed — persisted design; implementation not assigned.
+**Status:** Accepted direction — assigned to Sprint 003d on 2026-12-09; implementation review pending.
 **Context revision:** `b775b2d47de11fbd67ec38383a2f01aff9d4fd97`.
-**Implementation revision:** Not applicable; no generator code exists.
+**Implementation revision:** Pending; 003d code changes are uncommitted on context revision
+`2529f3f6d53d94416884d48bc9c806ffdd75d2bd`. The original context revision above
+identifies the design assessment, not the later implementation.
 
 ## Context and provenance
 
@@ -13,29 +15,29 @@ The human requested repeatable synthetic point clouds without storing fixture
 files, chose design only during 003a on 2026-12-09, and then explicitly requested
 that the design be persisted during 003c. The original design was recorded in
 [003a](../sprints/003_exact_filtering/003a_contract_and_fixture.md#seeded-generator-design-future-implementation).
-This record carries that proposal forward as its authoritative home; persistence
-does not authorize implementation or finalize the public API/dependency choices.
-The context revision contains the implemented filtering baseline, not this new
-uncommitted decision record or future generator implementation.
+This record carries the design forward as its authoritative home. Persistence
+alone did not authorize implementation; the subsequent 003d assignment below
+does. The original context revision identifies the filtering baseline inspected
+while forming the design; the later 003d context and uncommitted implementation
+are distinguished above.
 
 The implemented [Spatial Core](../../rust/spatial-core/README.md) consumes trusted
 in-memory Arrow batches. Its small hand-authored boundary fixture already rebuilds
-from code without dataset files. A generator would provide additional varied inputs
+from code without dataset files. The generator provides additional varied inputs
 for later components, while preserving independently reasoned boundary tests.
 
-## Proposed decision and rationale
+## Decision and rationale
 
 Prefer Rust for this first generator because consumers already accept Arrow
 batches in Rust. This avoids a second runtime, serialization and a Python/Arrow
 boundary. No comparative speed benchmark was run; this is an integration choice,
 not a claim that Python is always slower.
 
-Proposed home: `rust/spatial-core/src/tools/point_cloud.rs`, exported through
+Implementation home: `rust/spatial-core/src/tools/point_cloud.rs`, exported through
 `src/tools/mod.rs` and `pub mod tools` in `src/lib.rs`. This is reusable library
 code in the existing package, separate from repository-maintenance `tools/`.
-Do not create these modules until implementation is assigned. Other Rust
-components could import `spatial_core::tools::point_cloud`; cross-language access
-is not part of this proposal.
+003d implements these modules; other Rust components can import `spatial_core::tools::point_cloud`; cross-language access
+is outside this decision.
 
 ## Version-1 data and lifecycle contract
 
@@ -43,8 +45,12 @@ Construct a generator with `seed: u64` and `point_count: usize`. Expose its sche
 independently of whether it has rows. Produce Arrow batches on explicit requests
 of a positive batch size, returning no further batch after exhaustion. Reject a
 zero batch size explicitly, including when empty/exhausted. Keep one RNG state
-across requests; do not reset it per batch. Exact public method names and error
-representation are settled in the implementation assignment.
+across requests; do not reset it per batch. 003d selects `PointCloudGenerator::new(seed, point_count)`, `schema(&self)` and
+`next_batch(&mut self, batch_size) -> Result<Option<RecordBatch>>` under the
+existing package’s `tools::point_cloud` module. Zero size is a DataFusion Plan
+error, exhaustion is None, and column reserve failures are ResourcesExhausted
+before random words/remaining rows are consumed. Human review of this concrete
+implementation remains pending.
 
 Emit exactly four non-null fields, in order: `x`, `y`, `z` as Float64, followed
 by `classification` as UInt8. Coordinates represent synthetic Cartesian metres,
@@ -83,17 +89,17 @@ RNG, runtime, file writes, CLI, configurable terrain model or concurrency layer.
 5. Exercise the generator's Arrow output against the accepted query API, while
    keeping the hand-derived boundary/asymmetric fixtures as the correctness oracle.
 
-No generator checks have run. Existing filtering tests establish neither RNG
-correctness nor generator reproducibility.
+Original design status: no generator checks had run. Actual generator execution
+evidence now belongs to the [003d retrospective](../sprints/003_exact_filtering/003d_seeded_fixture_generator.md#lesson-003d-retrospective-phase-3--review);
+filtering tests alone remain insufficient to establish RNG mapping correctness.
 
 ## Dependencies, resource assumptions and consequences
 
 `rand_chacha` 0.9.0 and `rand_core` 0.9.5 occur transitively in Cargo.lock and
-were present in the inspected local cache during 003a. They are not declared
-as direct Spatial Core dependencies. Future implementation must declare needed
-direct dependencies/imports and agree on the exception to Sprint 003's
-no-new-dependencies scope. Recheck versions/cache availability then; no manifest,
-lockfile, package, environment or system-tool change is made by this record.
+were present in the inspected local cache during 003a. They were not declared
+as direct Spatial Core dependencies at design time. 003d declares the required
+direct dependency under its explicit bundle-scope amendment below. No version
+upgrade, new environment or system-tool change is included.
 
 Generation requires O(N) work and O(B) memory for a batch of B rows (bounded by
 remaining rows). Accumulating returned batches for the existing MemTable still
@@ -133,10 +139,33 @@ Installed primary source inspected in 003a:
 and [seed/word implementation](/Users/sra/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rand_chacha-0.9.0/src/chacha.rs:99).
 These are source evidence, not executed generator results.
 
-The [backlog](../sprints/backlog.md) tracks the next bounded action: after Sprint
-003 final acceptance, scope generator implementation before external-reader work
-(proposed sequencing). Confirm this contract, exact API/dependencies, golden-vector
-basis and resource limits in that assignment. Do not reserve a sprint number,
-create placeholder modules or begin implementation merely because this record
-exists. Record human acceptance here when obtained; record the implementation
-revision when one exists.
+Original proposed sequencing was a separate assignment after filtering closeout.
+The human superseded it with the 003d extension below. The
+[backlog](../sprints/backlog.md) now tracks implementation/review of that task;
+no placeholder packages or later reader work are implied.
+
+## Assignment amendment — 2026-12-09
+
+The human accepted the 003c filtering handoff and requested implementing this
+generator now as 003d in the same bundle. That instruction accepts this design
+direction and supersedes the proposed after-closeout/separate-task sequencing
+above. The [003d task](../sprints/003_exact_filtering/003d_seeded_fixture_generator.md)
+owns execution/results and final bundle review. Original design context and
+uncertainty above remain historical evidence where labeled.
+
+003d declares only direct `rand_chacha = "=0.9.0"` (normal default std support),
+using its public `rand_core` trait re-export; no separate direct rand/rand_core
+package is needed. The exact pin freezes the implementation behind version 1.
+Offline resolution added only the root lockfile edge; existing resolved versions
+were retained. Source/license compatibility was inspected, without an independent
+security audit or performance claim. Allocation requests remain caller-budgeted;
+fallible reserve handles reported capacity/allocation errors but cannot guarantee
+recovery from OS overcommit/process OOM. No global allocation cap or file output
+is introduced.
+
+Independent prefix basis: ChaCha8, 256-bit key, zero IV, block 1 in TC1 (zero key)
+and TC2 (key byte 0 = 1) of
+[Strombergson's published test-vector draft](https://datatracker.ietf.org/doc/html/draft-strombergson-chacha-test-vectors-00#section-3).
+This is an expired informational draft used as reference data, not an IETF standard.
+The point prefixes were calculated separately from its little-endian words with
+integer division and quarter-metre arithmetic, not obtained from the generator.

@@ -2,19 +2,27 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-09T17:18:01Z
+Last updated: 2026-12-09T19:04:22Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-09
 
+- Extended Sprint 003 with [003d](docs/sprints/003_exact_filtering/003d_seeded_fixture_generator.md)
+  at the human's request after accepting the filtering handoff. Added a reusable
+  versioned Rust point-cloud generator with seed/count identity, batch-independent
+  Arrow output, independent reference-prefix tests and a generated-query example.
+  All 21 library tests, three examples and scoped Clippy/formatting pass. The only
+  dependency change is direct pinned rand_chacha already in the cached graph;
+  expanded-bundle human review remains pending and no dataset files are stored.
+
 - Completed agent-side [003c verification/handoff](docs/sprints/003_exact_filtering/003c_verification_and_handoff.md):
   current-source review found no missing criteria requiring code changes; 15 tests,
   both documented examples and scoped Clippy/formatting pass. 003b is human-accepted;
-  final Sprint 003 acceptance remains pending. Preserved the seeded generator
+  filtering handoff subsequently accepted when the human added 003d. Preserved the seeded generator
   design in proposed [ADR 0002](docs/decisions/0002-seeded-point-cloud-fixture-generator.md)
-  with a linked backlog follow-up; generator implementation remains unassigned.
+  with a linked backlog follow-up; its subsequent 003d implementation is recorded above.
 
 - Added inclusive XYZ-box and UInt8 classification filtering to Spatial Core's
   fixed count/mean query, with explicit request/schema errors and typed SQL values.

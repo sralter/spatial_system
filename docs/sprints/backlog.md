@@ -1,7 +1,7 @@
 # Project follow-ups
 
 Created: 2026-11-10T15:55:25Z
-Last updated: 2026-12-09T17:18:01Z
+Last updated: 2026-12-09T19:04:22Z
 
 Deferred items from the project-rules review. Check the revisit triggers when
 scoping new work; entries are not implementation authorization or scheduled jobs.
@@ -38,8 +38,8 @@ Create the section or archive when needed, retaining resolutions and links.
 | Sprint 1 closeout and engine sequence | Complete; Sprint 1 and Sprint 002 explicitly accepted | Scope the next bounded sprint | Accepted [Sprint 1](spatial_edge_platform_sprint_1_v0.0.1.md) established the engine-first sequence; [Sprint 002](002_first_datafusion_query/README.md) now delivers the first in-memory SQL integration. Later milestones remain proposals requiring scoped assignments. |
 | Legacy benchmark runtime footprint | Deferred by accepted checkpoint 1B; retain artifacts | Before reuse, modification, deletion, adoption, or when disk pressure requires a decision | Perform a focused read-only inventory of affected environments, caches, data, and evidence; agree on subsequent changes. No current footprint measurement, cleanup, package adoption, or benchmark rerun was performed. Tracked-data review remains separate. |
 | Sprint 002 package and setup | Complete; Sprint 002 explicitly accepted by human on 2026-12-03 | Separate branch-integration instruction or Sprint 003 scoping | [Accepted closeout](002_first_datafusion_query/README.md#final-acceptance--2026-12-03) records the revision, six passing tests, working example, teaching companions, and retained linker/platform/storage limitations. No merge or future implementation is implied by acceptance. |
-| Sprint 003 exact filtering | 003a/003b accepted; 003c verified, final sprint acceptance pending | Accepted Sprint 002; human requested 003 definition | Review the [003c closeout](003_exact_filtering/003c_verification_and_handoff.md): 15 tests, both examples and scoped checks pass; no Rust changes needed during handoff. 003a/003b accepted on 2026-12-09; final Sprint 003 acceptance remains pending. Retain one branch through execution and review. |
-| Seeded Rust point-cloud generator | Proposed ADR 0002 persisted; implementation unassigned | After Sprint 003 filtering closeout, before external-reader work (proposed sequence) | Scope a separate bounded implementation task using [ADR 0002](../decisions/0002-seeded-point-cloud-fixture-generator.md). Agree on direct RNG dependencies and resource limits; no generator implementation authorized by design persistence or 003c. |
+| Sprint 003 exact filtering and synthetic inputs | 003a–003c accepted; bundle extended with 003d, review pending | Human requested generator now as 003d on 2026-12-09 | Review [003d generator implementation/evidence](003_exact_filtering/003d_seeded_fixture_generator.md) before final expanded-bundle acceptance. Filtering handoff remains accepted; retain one branch through review. |
+| Seeded Rust point-cloud generator | Implemented and verified in 003d; human review pending | Assigned as the final task of Sprint 003 | [ADR 0002](../decisions/0002-seeded-point-cloud-fixture-generator.md) owns the versioned design; [003d](003_exact_filtering/003d_seeded_fixture_generator.md) owns execution and acceptance. This supersedes the proposed separate-task sequencing. |
 | Future language directories | Deferred | Before adding project Python or Swift source | Review the existing python/ and swift/ ignore rules and agree on the component layout before exposing intended source files to Git. |
 | Logging framework and scrubber | Deferred | When diagnostic needs justify implementation | Scope the logging framework and automatic scrubber, including synthetic privacy checks. Define a separate access boundary if protected values must be inaccessible to the application. |
 
