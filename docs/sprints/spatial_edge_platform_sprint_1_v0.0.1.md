@@ -2,11 +2,11 @@
 
 Created: Unknown (original local creation time was not recorded; first tracked on 2026-10-30T22:02:19Z)
 
-Last updated: 2026-12-09T22:29:36Z
+Last updated: 2026-12-09T22:50:49Z
 
 **Status:** Closed with explicit human acceptance on 2026-12-02; historical-tooling inventory deferred.
 
-**Current assignment:** Sprint 003 is human-accepted. The human approved and delegated [004a](004_local_reader/004a_reader_and_fixture_contract.md) on `feature/004-local-reader`; its source assessment and teaching companion are complete, with contract/setup acceptance pending. No reader dependency, fixture or adapter is installed or implemented. Later lessons and the [005](005_local_source_sql/README.md), [006](006_selective_copc/README.md) and [007](007_engine_checkpoint/README.md) drafts remain gated.
+**Current assignment:** The human accepted 004a and delegated [004b](004_local_reader/004b_bounded_arrow_reader.md) on `feature/004-local-reader`. The bounded LAS-to-Arrow reader is implemented and all 30 library tests pass; 004b human review remains pending. 004c metadata/path/demo verification, final Sprint 004 acceptance and the 005–007 drafts remain gated.
 
 **First project objective:** A Rust point-cloud SQL query engine using Apache DataFusion.
 
@@ -33,8 +33,10 @@ What exists and what does not:
 
 - At the research-closeout baseline the package contained Cargo’s `add` scaffold.
   Accepted Sprint 002/003 now deliver in-memory SQL aggregates, inclusive XYZ/class
-  filtering and a seeded Arrow generator. A local file reader/provider, spatial
-  pruning, point-summary API and later operating modes remain unimplemented.
+  filtering and a seeded Arrow generator. 004b adds a bounded LAS reader with
+  in-memory decoding tests; its human review and 004c file/metadata handoff remain
+  pending. A SQL file provider, spatial pruning, point-summary API and later
+  operating modes remain unimplemented.
 - The [ecosystem review](../research/1-point-cloud-rust-ecosystem-review.md),
   [query landscape](../research/point-cloud-query-landscape.md), and
   [retrospective](../research/sprint-1-retrospective.md) preserve earlier work.

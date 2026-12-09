@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "c176ccd6c31ed5168d9c115a198a0778c4e1e586f1f58c19d73d89671c3a73b9",
+  "fingerprint": "ce46078f01ab07e83840554433b57ed4856d6f95be3e03d471a178971cf62b21",
   "directories": {
     ".": [
       ".gitignore",
@@ -73,6 +73,7 @@
       "004a_reader_and_fixture_contract.md",
       "004a_walkthrough.md",
       "004b_bounded_arrow_reader.md",
+      "004b_walkthrough.md",
       "004c_reader_verification_and_handoff.md",
       "README.md"
     ],
@@ -109,7 +110,8 @@
     ],
     "rust/spatial-core/src": [
       "lib.rs",
-      "query.rs"
+      "query.rs",
+      "reader.rs"
     ],
     "rust/spatial-core/src/bin": [
       "first_rust_script.rs",
@@ -187,11 +189,11 @@
     "rust/spatial-core/src/lib.rs": [
       [
         "add",
-        4
+        5
       ],
       [
         "tests.it_works",
-        13
+        14
       ]
     ],
     "rust/spatial-core/src/query.rs": [
@@ -278,6 +280,84 @@
       [
         "tests.filtered_propagates_batch_schema_mismatch",
         472
+      ]
+    ],
+    "rust/spatial-core/src/reader.rs": [
+      [
+        "LocalPointReader.open",
+        55
+      ],
+      [
+        "LocalPointReader.from_read",
+        66
+      ],
+      [
+        "LocalPointReader.schema",
+        158
+      ],
+      [
+        "LocalPointReader.metadata",
+        163
+      ],
+      [
+        "LocalPointReader.next_batch",
+        175
+      ],
+      [
+        "external",
+        240
+      ],
+      [
+        "tests.fixture",
+        258
+      ],
+      [
+        "tests.from_bytes",
+        292
+      ],
+      [
+        "tests.rewrite_header",
+        296
+      ],
+      [
+        "tests.rows",
+        305
+      ],
+      [
+        "tests.exact_rows_schema_metadata_and_batch_boundaries",
+        338
+      ],
+      [
+        "tests.earlier_batch_and_cloned_metadata_survive_reader_progress_and_drop",
+        373
+      ],
+      [
+        "tests.invalid_requests_do_not_advance_and_remain_invalid_at_eof",
+        387
+      ],
+      [
+        "tests.valid_empty_retains_schema_but_empty_bytes_are_an_error",
+        411
+      ],
+      [
+        "tests.classification_preserves_all_bytes_including_overlap_code",
+        435
+      ],
+      [
+        "tests.truncated_block_is_not_a_successful_prefix_and_failure_is_terminal",
+        458
+      ],
+      [
+        "tests.invalid_transforms_are_rejected_before_decoding",
+        496
+      ],
+      [
+        "tests.finite_transform_can_overflow_a_row_and_poison_the_reader",
+        514
+      ],
+      [
+        "tests.preflight_rejects_unsupported_format_size_and_overflow",
+        526
       ]
     ],
     "rust/spatial-core/src/tools/mod.rs": [],

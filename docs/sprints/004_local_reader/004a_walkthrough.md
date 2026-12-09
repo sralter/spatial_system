@@ -1,14 +1,16 @@
 # Lesson 004a walkthrough — Reading a file without changing its meaning
 
 Created: 2026-12-09T22:29:36Z
-Last updated: 2026-12-09T22:29:36Z
+Last updated: 2026-12-09T22:48:07Z
 
 This companion explains the agent-delegated assessment in
 [004a](004a_reader_and_fixture_contract.md#source-assessment-and-proposed-implementation-contract--2026-12-09).
 Verification vintage: 2026-12-09, source baseline
 `531cd30796fad09fb8de53dc14b2099ff9bc4996` plus this assessment's documentation changes
 on `feature/004-local-reader`. No adapter, fixture or new dependency was built.
-The contract and setup await human acceptance; this narrative does not grant it.
+The human accepted this contract and setup on 2026-12-09 and separately assigned
+004b. This narrative retains the assessment-time evidence; later runtime evidence
+lives in [004b](004b_bounded_arrow_reader.md).
 
 ## The problem and the outcome
 

@@ -6,7 +6,7 @@ alwaysApply: false
 # Coding conventions
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-09T22:58:30Z
 
 ## Purpose and applicability
 
@@ -77,6 +77,10 @@ Agree on new tooling when a component needs it, following
 ## Rust
 
 - Follow idiomatic Rust naming, visibility, and module conventions.
+- Keep production modules focused on coherent responsibilities, without a fixed
+  line-count limit. Use the child-file unit-test layout in
+  [testing.mdc](testing.mdc#rust) to keep substantial test suites separate from
+  production code.
 - Keep implementation details private unless callers need them.
 - Make ownership and borrowing understandable; introduce cloning or shared
   ownership for a reason rather than to bypass an unexplained design problem.

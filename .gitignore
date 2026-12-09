@@ -33,6 +33,7 @@ docs/research/open_source_repositories
 !/docs/sprints/004_local_reader/004a_reader_and_fixture_contract.md
 !/docs/sprints/004_local_reader/004a_walkthrough.md
 !/docs/sprints/004_local_reader/004b_bounded_arrow_reader.md
+!/docs/sprints/004_local_reader/004b_walkthrough.md
 !/docs/sprints/004_local_reader/004c_reader_verification_and_handoff.md
 !/docs/sprints/004_local_reader/README.md
 !/docs/sprints/005_local_source_sql/

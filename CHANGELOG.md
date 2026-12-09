@@ -2,12 +2,23 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-09T22:58:30Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-09
+
+- Adopted child files for substantial Rust unit-test suites, such as
+  `src/reader.rs` with `src/reader/tests.rs`, under the
+  [testing rule](.rules/testing.mdc#rust). Production modules remain organized by
+  responsibility; this rule update does not relocate existing tests.
+
+- Added the bounded LAS 1.4 format-6 reader after human acceptance of 004a's
+  contract/setup. [004b](docs/sprints/004_local_reader/004b_bounded_arrow_reader.md)
+  preserves native coordinates, class bytes and owned Arrow output, with explicit
+  EOF/failure state. All 30 library tests and scoped library Clippy/formatting pass;
+  004b human acceptance and 004c metadata/path/local-demo verification remain pending.
 
 - Human accepted expanded Sprint 003, including the seeded generator. Drafted
   [004](docs/sprints/004_local_reader/README.md),

@@ -1,10 +1,10 @@
 # Sprint 004 — One local point-cloud reader
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T22:29:36Z
+Last updated: 2026-12-09T22:50:49Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — 004a assessment review · **Status:** 004a agent-delegated and assessed; human acceptance pending
+> **Phase:** 3 — 004b review · **Status:** 004a accepted; 004b implemented and checked; human acceptance pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Working execution branch:** `feature/004-local-reader`
 
@@ -75,24 +75,25 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 004a | [Reader, fixture and coordinate contract](004a_reader_and_fixture_contract.md) | A | Assessment complete; contract/setup acceptance pending |
-| 004b | [Owned bounded Arrow decoding](004b_bounded_arrow_reader.md) | B | Draft; human review pending |
+| 004a | [Reader, fixture and coordinate contract](004a_reader_and_fixture_contract.md) | A | Human-accepted 2026-12-09 |
+| 004b | [Owned bounded Arrow decoding](004b_bounded_arrow_reader.md) | B | Implemented; 30 library tests pass; acceptance pending |
 | 004c | [Metadata, errors and local-file handoff](004c_reader_verification_and_handoff.md) | B | Draft; human review pending |
 
-004a now recommends las-rs 0.11.2 without default/compression features, bounded
-`PointData` column reads, and a raw-header preflight. Its detailed support,
-metadata/error matrix and setup proposal supersede the exploratory table below;
-no runtime capability or dependency installation is claimed.
+004a is accepted. 004b now delivers las-rs 0.11.2 without compression features,
+bounded `PointData` column reads and a raw-header preflight. Its
+[implementation evidence](004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review)
+and [teaching walkthrough](004b_walkthrough.md) record 30 passing library tests,
+limits and actual setup costs. 004c metadata/path/demo verification remains pending.
 
-## Proposed decisions and unresolved gates
+## Accepted reader decisions and remaining gates
 
-| Decision | Draft recommendation / entry gate |
+| Decision | Accepted boundary / remaining evidence |
 |---|---|
-| Decoder/format | Evaluate released las-rs for uncompressed LAS 1.4 format 6; settle exact release/features and support in 004a. No parser implementation. |
+| Decoder/format | las-rs 0.11.2 without default/compression features, LAS 1.4 format 6; no custom parser. |
 | Source | Original five-record encoded fixture <= 1 MiB; in-memory/task-owned temp unit data, unique ignored raw run for optional local demo. No survey download. |
 | Coordinates | Decode once; preserve scale/offset and honest known/unknown CRS/units. A fixture recipe's declared metre frame is distinct from in-file evidence. |
-| Batch/API | One synchronous reader, owned four-field Arrow output; proposed supported requests 1..=1024 rows, finalized in 004a. Reject zero/over-budget requests explicitly. |
-| Errors | Distinguish clean EOF, unsupported source, corrupt/decode failure and invalid request; decide terminal post-error lifecycle before coding. |
+| Batch/API | One synchronous reader, owned four-field Arrow output; supported requests 1..=1024 rows, implemented in 004b. Reject zero/over-budget requests explicitly. |
+| Errors | Distinguish clean EOF, unsupported source, corrupt/decode failure and invalid request; terminal post-read failure implemented in 004b. |
 
 The five-row arithmetic and fixture recipe have one home in
 [004a](004a_reader_and_fixture_contract.md#sketches-and-independent-fixture-arithmetic).
@@ -106,10 +107,10 @@ pointers and must be pinned/rechecked before use.
 
 ## Resource and verification envelope
 
-This planning pass authorizes documentation only: no installation, file generation,
-external dataset access/download, compilation, benchmark or source implementation.
-At the first lesson's kickoff, record actual selected versions/features/licenses,
-cache/target locations, free disk, expected downloads/build cost and unknowns.
+The original drafting pass was documentation only. The human subsequently
+accepted 004a's concrete setup and delegated 004b implementation, dependency fetch
+and verification. Actual versions/features, cache/target locations, disk observations
+and setup costs are recorded in 004b; this does not authorize 004c or other work.
 Retain the prior proposed starting allowance of 12 GiB free, two build jobs,
 stop below 3 GiB observed free, and ceilings of 6 GiB additional target growth
 and 2 GiB cache expansion unless a separately agreed need changes them. Available
@@ -151,20 +152,12 @@ Agent assistance must not quietly become a completed human assignment.
 Each lesson's ready label requires its stated evidence and explicit human
 acceptance. The final lesson ready label also requires Sprint 004 acceptance:
 one local reader has independent row/metadata/error evidence and a reproducible
-small demonstration, with its support and validation limits understood. Future implementation is still a separate instruction. All labels are
-currently ungranted. Only 004a source assessment is complete; no reader runtime
-experiment or human understanding is asserted.
+small demonstration, with its support and validation limits understood. Future implementation is still a separate instruction. 004a's ready label was granted by human acceptance on 2026-12-09. 004b and 004c
+labels remain ungranted; passing tests do not establish human acceptance.
 
 ## Next review action
 
-Review the completed [004a assessment](004a_reader_and_fixture_contract.md#source-assessment-and-proposed-implementation-contract--2026-12-09)
-and [teaching walkthrough](004a_walkthrough.md). Accept or revise its concrete
-contract/setup before separately assigning 004b. The existing execution branch
-was confirmed based on current `main` at kickoff; no commit or integration occurred.
-
-The planning-only resource prohibition above described the drafting pass. 004a
-now authorizes source assessment and documentation, with no dependency installation,
-fixture generation or compilation. Its proposed tighter setup ceiling awaits review.
-For later bundles, first accept the actual prerequisite sprint and recheck this
-draft against its delivered code. This is the human attempt's preparation material,
-not an agent-only work order or a claim that the future system already exists.
+Review [004b's reader and evidence](004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review)
+and [teaching walkthrough](004b_walkthrough.md). Human acceptance gates a separate
+004c assignment for metadata/path cases and a reproducible local-file demonstration.
+No Sprint 004 final acceptance, dependent SQL work, commit or integration is implied.

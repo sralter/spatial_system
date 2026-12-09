@@ -1,15 +1,42 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-09T22:50:49Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
 records the unfiltered baseline. [Sprint 003](../../docs/sprints/003_exact_filtering/README.md)
 adds inclusive spatial/classification filtering and the seeded generator. 003a–003c
 and 003d are human-accepted as the completed Sprint 003.
-[Draft Sprint 004](../../docs/sprints/004_local_reader/README.md) starts the proposed
-local-reader sequence; no reader/provider/pruning capability is implemented yet.
+[Sprint 004](../../docs/sprints/004_local_reader/README.md) adds a bounded LAS reader
+in 004b, with implementation checked and human review pending. Public file-path
+verification and the local demo remain in 004c; SQL provider/pruning are not delivered.
+
+## Local reader contract
+
+`spatial_core::reader::LocalPointReader::open(path)` opens an existing regular
+local file read-only. Supported input is at most 1 MiB, uncompressed LAS 1.4 point
+format 6 with standard header/30-byte records and no extra bytes or EVLRs.
+`schema()` returns non-null Float64 x/y/z and UInt8 classification;
+`next_batch(B)` returns owned batches for B in 1..=1024, then stable `None` at
+declared EOF. Duplicates/file order and every classification byte are preserved.
+
+`metadata()` retains the source path, raw version/format/count, original scales/
+offsets and opaque regular CRS VLRs. Coordinates are already decoded once in
+native X/Y/Z order. Units and CRS axis semantics remain unknown; the reader does
+not infer metres, reproject, filter or invoke SQL. Keep its source immutable.
+
+Invalid batch sizes return Plan without progress; unsupported sources return
+NotImplemented; I/O/decoder errors preserve their causes as External. Invalid
+transforms/decoded values return Execution. Any consumption-related error discards
+the requested batch and permanently fails the reader; reopen for a new scan.
+The interface is synchronous and creates no runtime.
+
+[004b's evidence](../../docs/sprints/004_local_reader/004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review)
+and [walkthrough](../../docs/sprints/004_local_reader/004b_walkthrough.md) record the
+nine in-memory reader tests (30 total library tests), limits and actual setup
+costs. 004c still owns broader metadata/file-path checks and explicit local-file
+examples. No retained dataset file or demonstration run exists yet.
 
 ## Query contract
 
@@ -102,7 +129,7 @@ cargo run --manifest-path rust/spatial-core/Cargo.toml --example filtered_query 
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example generated_query --locked --offline --jobs 2
 cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --locked --offline --jobs 2
 cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example first_query --example filtered_query --example generated_query --locked --offline --jobs 2 -- -D warnings
-rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs rust/spatial-core/examples/generated_query.rs rust/spatial-core/src/lib.rs rust/spatial-core/src/tools/mod.rs rust/spatial-core/src/tools/point_cloud.rs
+rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs rust/spatial-core/examples/generated_query.rs rust/spatial-core/src/lib.rs rust/spatial-core/src/reader.rs rust/spatial-core/src/tools/mod.rs rust/spatial-core/src/tools/point_cloud.rs
 ```
 
 `first_query` constructs four hand-authored XYZ rows in code:
@@ -184,15 +211,19 @@ runtimes use two workers and query planning requests one target partition.
 
 Start setup with at least 12 GiB free disk space, retaining the agreed cache/build
 budgets and stop conditions in [002a](../../docs/sprints/002_first_datafusion_query/002a_contract_and_setup.md).
-No datasets, file readers, generic SQL submission,
-services, bindings, or performance/scaling claims are part of this integration.
-All synthetic data is constructed in memory; no fixture/data files are generated.
+No source datasets, generic SQL submission, services, bindings or performance/
+scaling claims are part of this integration. Synthetic test data is constructed
+in memory, including encoded LAS fixtures; no fixture/data files are generated.
 003d adds a direct, version-pinned rand_chacha dependency already present in the
 cached graph; its rand_core traits are imported through the crate's re-export.
 The lockfile adds only this package's direct edge, without changing resolved
 versions. Normal std feature unification required rebuilding some existing
 transitive artifacts; actual costs are in the 003d retrospective. No new tool,
 Python environment, source dataset or file output is needed.
+
+004b adds pinned las 0.11.2 without default/compression features. The lockfile adds
+las and byteorder 1.5.1, with existing chrono JS/WASM feature edges and no unrelated
+version updates. Its approved fetch reused the existing cache and target.
 
 The verified development test/example links on this Mac emit a nonfatal
 `__eh_frame` compact-unwind size warning. Linking and execution succeed; unwind

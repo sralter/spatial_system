@@ -6,7 +6,7 @@ alwaysApply: false
 # Testing
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-09T22:58:30Z
 
 ## Purpose and applicability
 
@@ -91,8 +91,25 @@ assume that calling data synthetic or using it locally establishes that approval
 ## Rust
 
 Use Cargo's established test workflow for the affected package or workspace.
-Place focused unit tests with the relevant module and integration tests at the
-appropriate public boundary.
+
+For new or substantially revised modules, prefer unit tests in a child module
+file: production code in `src/reader.rs`, for example, and its unit tests in
+`src/reader/tests.rs`. Declare the child at the bottom of the production module:
+
+```rust
+#[cfg(test)]
+mod tests;
+```
+
+The child file may use `use super::*;` to access the parent module's private
+items. These remain unit tests; moving them does not require making helpers
+public. Tiny scaffold tests may remain inline. Apply this preference within
+agreed work rather than migrating unrelated existing modules automatically.
+
+Use the package's top-level `tests/` directory for integration tests that exercise
+the public API as separate crates. Choose that boundary for the behavior being
+verified, not merely to shorten a source file. Include child test files in scoped
+formatting and update affected navigation or teaching references when moving tests.
 
 Test expected errors as well as successful results where relevant.
 Compilation alone does not establish algorithmic or geospatial correctness.

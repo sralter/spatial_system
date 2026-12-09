@@ -1,7 +1,7 @@
 # Project follow-ups
 
 Created: 2026-11-10T15:55:25Z
-Last updated: 2026-12-09T22:29:36Z
+Last updated: 2026-12-09T22:50:49Z
 
 Deferred items from the project-rules review. Check the revisit triggers when
 scoping new work; entries are not implementation authorization or scheduled jobs.
@@ -40,7 +40,7 @@ Create the section or archive when needed, retaining resolutions and links.
 | Sprint 002 package and setup | Complete; Sprint 002 explicitly accepted by human on 2026-12-03 | Separate branch-integration instruction or Sprint 003 scoping | [Accepted closeout](002_first_datafusion_query/README.md#final-acceptance--2026-12-03) records the revision, six passing tests, working example, teaching companions, and retained linker/platform/storage limitations. No merge or future implementation is implied by acceptance. |
 | Sprint 003 exact filtering and synthetic inputs | Complete; human accepted expanded Sprint 003 on 2026-12-09 | Review/integration instruction or next sprint kickoff | [Accepted 003 closeout](003_exact_filtering/README.md#final-acceptance--2026-12-09) retains 21-test/three-example evidence and limits. No merge or future implementation implied. |
 | Seeded Rust point-cloud generator | Complete; human accepted 003d with Sprint 003 | New consumer, corpus version change or file-encoding requirement | [ADR 0002](../decisions/0002-seeded-point-cloud-fixture-generator.md) owns the accepted versioned design; [003d](003_exact_filtering/003d_seeded_fixture_generator.md) records implementation and acceptance. File encoding/COPC generation is not delivered by Arrow generation. |
-| Sprint 004 local reader | 004a assessment complete; contract/setup acceptance pending | Human accepts assessed 004a contract and separately assigns 004b | [004a assessment](004_local_reader/004a_reader_and_fixture_contract.md#source-assessment-and-proposed-implementation-contract--2026-12-09) recommends las-rs 0.11.2 and a bounded plain-LAS contract. No installation, adapter or fixture yet. |
+| Sprint 004 local reader | 004a accepted; 004b implemented/checked, human review pending | Human accepts 004b and separately assigns 004c | [004b evidence](004_local_reader/004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review): bounded plain-LAS reader, 30 library tests pass, no retained dataset. Metadata/path/local-demo handoff remains 004c. |
 | Sprint 005 local-source SQL | Conditional draft; not started | Accepted actual Sprint 004 reader | [005 bundle](005_local_source_sql/README.md): provider/Send/execution assessment, capped full scan, fixed aggregate, reference handoff. Revalidate against delivered 004. |
 | Sprint 006 selective COPC | Conditional draft; not started | Accepted actual Sprint 005 full-scan reference | [006 bundle](006_selective_copc/README.md): valid COPC reader/fixture gate, conservative candidates and residual equivalence. No decoder/index/fixture acquired. |
 | Sprint 007 engine checkpoint | Conditional draft; not started | Accepted actual Sprint 006 | [007 bundle](007_engine_checkpoint/README.md): workload/metric protocol, bounded observations, interpretation/extraction assessment. No benchmark or migration authorized. |

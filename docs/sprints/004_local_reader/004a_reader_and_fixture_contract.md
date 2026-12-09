@@ -1,10 +1,10 @@
 # Lesson 004a — Choose the decoder, fixture and coordinate contract
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T22:29:36Z
+Last updated: 2026-12-09T22:48:07Z
 
 > **Sprint:** 004 · **Workstream:** [Bundle](README.md) · **Tier:** A
-> **Phase:** 3 — assessment complete; human review pending · **Handoff:** “Lesson 004a ready” — not granted
+> **Phase:** 3 — human-accepted · **Handoff:** “Lesson 004a ready” — granted 2026-12-09
 
 **Requires:** Accepted Sprint 003 and review of this draft.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -179,7 +179,7 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 ## Source assessment and proposed implementation contract — 2026-12-09
 
 This section supersedes the exploratory recommendations above. It is the agent's
-completed 004a assessment, **pending human acceptance**. The human approved the
+completed 004a assessment, **accepted by the human on 2026-12-09**. The human approved the
 assignment's shape and delegated 004a on 2026-12-09; that authorizes this assessment,
 not 004b, installation, fixture generation or bundle acceptance.
 
@@ -363,7 +363,7 @@ retry an offline miss online. No new system tools or global configuration change
 
 ## Lesson 004a retrospective (Phase 3 — review)
 
-**Assessment complete; human acceptance pending.** No human implementation attempt
+**Assessment complete; human-accepted on 2026-12-09.** No human implementation attempt
 was claimed. Agent assessed tagged source and current project interfaces, finalized
 a proposed contract/setup and revised downstream preparation. The teaching
 companion is [004a walkthrough](004a_walkthrough.md).
@@ -373,7 +373,7 @@ companion is [004a walkthrough](004a_walkthrough.md).
 | Concrete source/features/costs | v0.11.2 manifest/license/APIs inspected; cache/disk/toolchain measured; bounded missing-package setup proposed, not accepted yet |
 | Coordinate/class/metadata meaning | Existing five-row arithmetic independently rechecked; class-byte accessor avoids wrapper normalization; metadata/support/error matrix recorded |
 | Implementable batching/ownership | Actual bounded slab and column APIs inspected; owned Arrow contract and terminal errors designed, not compiled |
-| Setup and next step accepted | Pending human review; “Lesson 004a ready” remains ungranted; 004b unassigned |
+| Setup and next step accepted | Human explicitly approved 004a and separately delegated 004b on 2026-12-09; “Lesson 004a ready” granted |
 
 Verification on 2026-12-09 at baseline `531cd30796fad09fb8de53dc14b2099ff9bc4996`
 with only the described documentation changes: `git status --short --branch`,
@@ -393,5 +393,7 @@ local retry returned no matching reviewed memory. No uploads occurred.
 No Cargo build/test, dependency resolution/fetch, fixture generation, benchmark or
 adapter implementation ran. Source inspection does not prove runtime correctness,
 minimum compiler compatibility, complete format conformance, or future Send/SQL
-integration. The remaining action is human acceptance of this contract and setup,
-then a separate 004b implementation instruction under the co-authoring checkpoint.
+integration. These were the assessment limits at its checkpoint. The human subsequently
+accepted 004a, including the concrete contract/setup, and separately assigned 004b
+on 2026-12-09. See [004b execution](004b_bounded_arrow_reader.md) for setup and runtime
+evidence; it does not retroactively change the assessment evidence above.
