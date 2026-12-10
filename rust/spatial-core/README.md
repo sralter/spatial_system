@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-09T22:50:49Z
+Last updated: 2026-12-10T16:23:08Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -9,8 +9,9 @@ records the unfiltered baseline. [Sprint 003](../../docs/sprints/003_exact_filte
 adds inclusive spatial/classification filtering and the seeded generator. 003a–003c
 and 003d are human-accepted as the completed Sprint 003.
 [Sprint 004](../../docs/sprints/004_local_reader/README.md) adds a bounded LAS reader
-in 004b, with implementation checked and human review pending. Public file-path
-verification and the local demo remain in 004c; SQL provider/pruning are not delivered.
+in human-accepted 004b. 004c adds checked metadata/path behavior and explicit local
+examples; result/final Sprint 004 acceptance remains pending. SQL provider/pruning
+are not delivered.
 
 ## Local reader contract
 
@@ -34,9 +35,37 @@ The interface is synchronous and creates no runtime.
 
 [004b's evidence](../../docs/sprints/004_local_reader/004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review)
 and [walkthrough](../../docs/sprints/004_local_reader/004b_walkthrough.md) record the
-nine in-memory reader tests (30 total library tests), limits and actual setup
-costs. 004c still owns broader metadata/file-path checks and explicit local-file
-examples. No retained dataset file or demonstration run exists yet.
+original nine reader tests (30 total library tests at 004b), limits and setup
+costs. [004c](../../docs/sprints/004_local_reader/004c_reader_verification_and_handoff.md)
+adds four metadata/path/support tests and two reading-example tests: 34 library
+plus 2 example tests pass. Reader unit tests live in `src/reader/tests.rs`.
+A retained ignored local demo now exists with source/working-copy provenance.
+
+### Local fixture demonstration
+
+Choose an unused run directory; the writer refuses existing ones. These commands
+build/run the two examples offline and create a small ignored local fixture:
+
+```sh
+reader_run_dir=data/raw/synthetic_reader/v1/my-first-run
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_reader_fixture --locked --offline --jobs 2 -- "$reader_run_dir"
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example read_points --locked --offline --jobs 2 -- "$reader_run_dir/fixture.las"
+```
+
+The writer reports its externally declared synthetic metre frame. The reader
+reports native coordinates with unknown in-file units, batch lengths 2/2/1 and
+`complete rows=5`. Opening never generates data. Failed scans emit a diagnostic
+on stderr, exit nonzero and omit the completion summary. Retain the finalized
+source unchanged; choose another run directory for another generation. The writer
+uses a `.partial` name until explicit finalization/flush succeeds.
+
+The [004c retrospective](../../docs/sprints/004_local_reader/004c_reader_verification_and_handoff.md#executed-checks-and-provenance)
+records the actual run, hash, overwrite refusal and truncated-working-copy result.
+For library plus reader-example tests, use:
+
+```sh
+cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --example read_points --locked --offline --jobs 2
+```
 
 ## Query contract
 
@@ -129,7 +158,7 @@ cargo run --manifest-path rust/spatial-core/Cargo.toml --example filtered_query 
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example generated_query --locked --offline --jobs 2
 cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --locked --offline --jobs 2
 cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example first_query --example filtered_query --example generated_query --locked --offline --jobs 2 -- -D warnings
-rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs rust/spatial-core/examples/generated_query.rs rust/spatial-core/src/lib.rs rust/spatial-core/src/reader.rs rust/spatial-core/src/tools/mod.rs rust/spatial-core/src/tools/point_cloud.rs
+rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs rust/spatial-core/examples/generated_query.rs rust/spatial-core/src/lib.rs rust/spatial-core/src/reader.rs rust/spatial-core/src/reader/tests.rs rust/spatial-core/src/tools/mod.rs rust/spatial-core/src/tools/point_cloud.rs
 ```
 
 `first_query` constructs four hand-authored XYZ rows in code:
@@ -213,7 +242,8 @@ Start setup with at least 12 GiB free disk space, retaining the agreed cache/bui
 budgets and stop conditions in [002a](../../docs/sprints/002_first_datafusion_query/002a_contract_and_setup.md).
 No source datasets, generic SQL submission, services, bindings or performance/
 scaling claims are part of this integration. Synthetic test data is constructed
-in memory, including encoded LAS fixtures; no fixture/data files are generated.
+in memory, including encoded LAS unit fixtures. 004c also explicitly generates
+an ignored retained local source and truncated working copy for its demonstration.
 003d adds a direct, version-pinned rand_chacha dependency already present in the
 cached graph; its rand_core traits are imported through the crate's re-export.
 The lockfile adds only this package's direct edge, without changing resolved

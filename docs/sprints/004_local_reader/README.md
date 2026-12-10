@@ -1,10 +1,10 @@
 # Sprint 004 — One local point-cloud reader
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T22:50:49Z
+Last updated: 2026-12-10T16:23:08Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — 004b review · **Status:** 004a accepted; 004b implemented and checked; human acceptance pending
+> **Phase:** 3 — final result review · **Status:** 004a/004b accepted; 004c implemented and checked; final Sprint 004 acceptance pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Working execution branch:** `feature/004-local-reader`
 
@@ -76,14 +76,16 @@ supporting component instead of silently expanding a lesson.
 | ID | Topic | Tier | Status |
 |---|---|---|---|
 | 004a | [Reader, fixture and coordinate contract](004a_reader_and_fixture_contract.md) | A | Human-accepted 2026-12-09 |
-| 004b | [Owned bounded Arrow decoding](004b_bounded_arrow_reader.md) | B | Implemented; 30 library tests pass; acceptance pending |
-| 004c | [Metadata, errors and local-file handoff](004c_reader_verification_and_handoff.md) | B | Draft; human review pending |
+| 004b | [Owned bounded Arrow decoding](004b_bounded_arrow_reader.md) | B | Human-accepted 2026-12-10 |
+| 004c | [Metadata, errors and local-file handoff](004c_reader_verification_and_handoff.md) | B | Checked: 34 library + 2 example tests pass; result/final acceptance pending |
 
-004a is accepted. 004b now delivers las-rs 0.11.2 without compression features,
-bounded `PointData` column reads and a raw-header preflight. Its
-[implementation evidence](004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review)
-and [teaching walkthrough](004b_walkthrough.md) record 30 passing library tests,
-limits and actual setup costs. 004c metadata/path/demo verification remains pending.
+004a and 004b are accepted. The reader delivers las-rs 0.11.2 bounded column
+reads, preserved metadata and a raw-header preflight.
+[004c evidence](004c_reader_verification_and_handoff.md#lesson-004c-retrospective-phase-3--review)
+and its [walkthrough](004c_walkthrough.md) add metadata/path/error checks and
+an explicit local fixture writer/reader demonstration: 2/2/1 batches, unchanged
+source and honest truncated-scan failure. Reader unit tests now live in
+`src/reader/tests.rs`. No SQL provider, EPSG conversion or temporal slicing is added.
 
 ## Accepted reader decisions and remaining gates
 
@@ -110,7 +112,9 @@ pointers and must be pinned/rechecked before use.
 The original drafting pass was documentation only. The human subsequently
 accepted 004a's concrete setup and delegated 004b implementation, dependency fetch
 and verification. Actual versions/features, cache/target locations, disk observations
-and setup costs are recorded in 004b; this does not authorize 004c or other work.
+and setup costs are recorded in 004b. The human subsequently accepted 004b and
+approved/delegated 004c on 2026-12-10. Its executed costs/evidence are recorded
+in 004c; no later implementation is authorized.
 Retain the prior proposed starting allowance of 12 GiB free, two build jobs,
 stop below 3 GiB observed free, and ceilings of 6 GiB additional target growth
 and 2 GiB cache expansion unless a separately agreed need changes them. Available
@@ -152,12 +156,14 @@ Agent assistance must not quietly become a completed human assignment.
 Each lesson's ready label requires its stated evidence and explicit human
 acceptance. The final lesson ready label also requires Sprint 004 acceptance:
 one local reader has independent row/metadata/error evidence and a reproducible
-small demonstration, with its support and validation limits understood. Future implementation is still a separate instruction. 004a's ready label was granted by human acceptance on 2026-12-09. 004b and 004c
-labels remain ungranted; passing tests do not establish human acceptance.
+small demonstration, with its support and validation limits understood. Future implementation is still a separate instruction. 004a's ready label was granted by human acceptance on 2026-12-09. 004b's label was granted on 2026-12-10. 004c and final Sprint 004 labels remain
+ungranted; passing checks and assignment approval do not establish acceptance
+of the completed result.
 
 ## Next review action
 
-Review [004b's reader and evidence](004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review)
-and [teaching walkthrough](004b_walkthrough.md). Human acceptance gates a separate
-004c assignment for metadata/path cases and a reproducible local-file demonstration.
-No Sprint 004 final acceptance, dependent SQL work, commit or integration is implied.
+Review [004c's implementation/evidence](004c_reader_verification_and_handoff.md#lesson-004c-retrospective-phase-3--review)
+and [teaching walkthrough](004c_walkthrough.md), then explicitly accept the result
+and final Sprint 004 handoff. A separate 005a assignment and branch/integration
+instructions are still required for SQL work. EPSG/ST_* and survey-time extensions
+are deferred in the [backlog](../backlog.md#deferred-spatial-sql-source-check--2026-12-10).

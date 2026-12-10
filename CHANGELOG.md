@@ -2,10 +2,20 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-09T22:58:30Z
+Last updated: 2026-12-10T16:23:08Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-10
+
+- Completed [004c](docs/sprints/004_local_reader/004c_reader_verification_and_handoff.md)
+  after human acceptance of 004b: checked opaque CRS metadata, public file paths
+  and unsupported-source failures; added explicit safe fixture-writing/reading
+  examples and moved reader unit tests into `reader/tests.rs`. All 34 library and
+  two reader-example tests pass, with a working local 2/2/1 demo and honest truncated
+  scan failure. Final result/Sprint 004 acceptance remains pending. CRS/ST_* reuse
+  and survey-aware time slicing are deferred in the backlog; no dependencies added.
 
 ## 2026-12-09
 

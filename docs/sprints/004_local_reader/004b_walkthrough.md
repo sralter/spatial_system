@@ -1,7 +1,7 @@
 # Lesson 004b walkthrough — From LAS records to owned Arrow columns
 
 Created: 2026-12-09T22:49:16Z
-Last updated: 2026-12-09T22:49:16Z
+Last updated: 2026-12-10T16:23:08Z
 
 This explains the agent-delegated implementation in
 [004b](004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review).
@@ -10,8 +10,8 @@ and assigned 004b on 2026-12-09. Source baseline:
 `1458a79049302671fa125fcc0b37d84e6d4a6dd9` plus this task's uncommitted code,
 manifest/lockfile and documentation changes on `feature/004-local-reader`.
 Verification vintage is 2026-12-09 on macOS ARM64 with Rust/Cargo 1.98.1.
-All 30 library tests and scoped library Clippy passed. Human acceptance of 004b
-is pending; delivering this explanation does not establish understanding.
+All 30 library tests and scoped library Clippy passed. The human accepted 004b on 2026-12-10 and assigned 004c. The evidence below retains
+its 004b baseline; [004c](004c_reader_verification_and_handoff.md) records later checks.
 
 ## What changed and where it belongs
 
@@ -22,7 +22,8 @@ file interpretation an explicit boundary before future SQL integration.
 
 | File | Responsibility |
 |---|---|
-| [reader.rs](../../../rust/spatial-core/src/reader.rs) | Public metadata/reader contract, private preflight, bounded conversion and nine tests |
+| [reader.rs](../../../rust/spatial-core/src/reader.rs) | Public metadata/reader contract, private preflight and bounded conversion |
+| [reader/tests.rs](../../../rust/spatial-core/src/reader/tests.rs) | Original nine tests, relocated during 004c; later cases have 004c evidence |
 | [lib.rs](../../../rust/spatial-core/src/lib.rs) | Exports `spatial_core::reader` |
 | [Cargo.toml](../../../rust/spatial-core/Cargo.toml) / [Cargo.lock](../../../rust/spatial-core/Cargo.lock) | Pins las 0.11.2 without compression features; resolves las/byteorder and existing feature edges |
 | [point_cloud.rs](../../../rust/spatial-core/src/tools/point_cloud.rs) | Existing generator; its owned array and fallible reservation style is reused |

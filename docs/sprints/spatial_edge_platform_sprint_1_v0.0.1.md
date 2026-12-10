@@ -2,11 +2,11 @@
 
 Created: Unknown (original local creation time was not recorded; first tracked on 2026-10-30T22:02:19Z)
 
-Last updated: 2026-12-09T22:50:49Z
+Last updated: 2026-12-10T16:23:08Z
 
 **Status:** Closed with explicit human acceptance on 2026-12-02; historical-tooling inventory deferred.
 
-**Current assignment:** The human accepted 004a and delegated [004b](004_local_reader/004b_bounded_arrow_reader.md) on `feature/004-local-reader`. The bounded LAS-to-Arrow reader is implemented and all 30 library tests pass; 004b human review remains pending. 004c metadata/path/demo verification, final Sprint 004 acceptance and the 005–007 drafts remain gated.
+**Current assignment:** 004a/004b are human-accepted. The human approved/delegated [004c](004_local_reader/004c_reader_verification_and_handoff.md); its metadata/path checks, explicit local-file demo and teaching companion are complete. All 34 library and two reader-example tests pass; completed 004c/final Sprint 004 acceptance remains pending. EPSG/ST_* and survey-time requests are deferred in the backlog. No dependent implementation is assigned.
 
 **First project objective:** A Rust point-cloud SQL query engine using Apache DataFusion.
 
@@ -34,8 +34,8 @@ What exists and what does not:
 - At the research-closeout baseline the package contained Cargo’s `add` scaffold.
   Accepted Sprint 002/003 now deliver in-memory SQL aggregates, inclusive XYZ/class
   filtering and a seeded Arrow generator. 004b adds a bounded LAS reader with
-  in-memory decoding tests; its human review and 004c file/metadata handoff remain
-  pending. A SQL file provider, spatial pruning, point-summary API and later
+  in-memory decoding tests; 004c adds checked file/metadata handoff and an explicit
+  local demo, with final human acceptance pending. A SQL file provider, spatial pruning, point-summary API and later
   operating modes remain unimplemented.
 - The [ecosystem review](../research/1-point-cloud-rust-ecosystem-review.md),
   [query landscape](../research/point-cloud-query-landscape.md), and

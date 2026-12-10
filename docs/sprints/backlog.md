@@ -1,7 +1,7 @@
 # Project follow-ups
 
 Created: 2026-11-10T15:55:25Z
-Last updated: 2026-12-09T22:50:49Z
+Last updated: 2026-12-10T16:23:08Z
 
 Deferred items from the project-rules review. Check the revisit triggers when
 scoping new work; entries are not implementation authorization or scheduled jobs.
@@ -40,12 +40,35 @@ Create the section or archive when needed, retaining resolutions and links.
 | Sprint 002 package and setup | Complete; Sprint 002 explicitly accepted by human on 2026-12-03 | Separate branch-integration instruction or Sprint 003 scoping | [Accepted closeout](002_first_datafusion_query/README.md#final-acceptance--2026-12-03) records the revision, six passing tests, working example, teaching companions, and retained linker/platform/storage limitations. No merge or future implementation is implied by acceptance. |
 | Sprint 003 exact filtering and synthetic inputs | Complete; human accepted expanded Sprint 003 on 2026-12-09 | Review/integration instruction or next sprint kickoff | [Accepted 003 closeout](003_exact_filtering/README.md#final-acceptance--2026-12-09) retains 21-test/three-example evidence and limits. No merge or future implementation implied. |
 | Seeded Rust point-cloud generator | Complete; human accepted 003d with Sprint 003 | New consumer, corpus version change or file-encoding requirement | [ADR 0002](../decisions/0002-seeded-point-cloud-fixture-generator.md) owns the accepted versioned design; [003d](003_exact_filtering/003d_seeded_fixture_generator.md) records implementation and acceptance. File encoding/COPC generation is not delivered by Arrow generation. |
-| Sprint 004 local reader | 004a accepted; 004b implemented/checked, human review pending | Human accepts 004b and separately assigns 004c | [004b evidence](004_local_reader/004b_bounded_arrow_reader.md#lesson-004b-retrospective-phase-3--review): bounded plain-LAS reader, 30 library tests pass, no retained dataset. Metadata/path/local-demo handoff remains 004c. |
+| Sprint 004 local reader | 004a/004b accepted; 004c implementation/checks complete, result/final acceptance pending | Human reviews/accepts completed 004c and final Sprint 004 | [004c evidence](004_local_reader/004c_reader_verification_and_handoff.md#lesson-004c-retrospective-phase-3--review): 34 library + 2 example tests pass, explicit local demo with ignored retained raw/working evidence. No dependent implementation or integration implied. |
 | Sprint 005 local-source SQL | Conditional draft; not started | Accepted actual Sprint 004 reader | [005 bundle](005_local_source_sql/README.md): provider/Send/execution assessment, capped full scan, fixed aggregate, reference handoff. Revalidate against delivered 004. |
 | Sprint 006 selective COPC | Conditional draft; not started | Accepted actual Sprint 005 full-scan reference | [006 bundle](006_selective_copc/README.md): valid COPC reader/fixture gate, conservative candidates and residual equivalence. No decoder/index/fixture acquired. |
 | Sprint 007 engine checkpoint | Conditional draft; not started | Accepted actual Sprint 006 | [007 bundle](007_engine_checkpoint/README.md): workload/metric protocol, bounded observations, interpretation/extraction assessment. No benchmark or migration authorized. |
+| CRS transformations and spatial SQL functions | Deferred at human request on 2026-12-10 | Before extending native-coordinate SQL with EPSG conversion or ST_* operations | Scope a small function/CRS contract and evaluate existing Rust/DataFusion spatial machinery, especially SedonaDB, before custom UDFs. Check 2D/3D and vertical-datum semantics, unknown CRS/units, axis order, native dependencies, version compatibility and costs. See the source assessment below; no installation or integration authorized. |
+| Survey-aware temporal slicing | Deferred at human request on 2026-12-10 | Before selecting newest/oldest/closest-to-X surveys from overlapping acquisitions | First define survey identity and the selection unit (whole survey, location/tile or individual point), time provenance and GPS-week/adjusted-standard-GPS interpretation, ties, missing times and overlap policy. Current four-column reader omits GPS time/source IDs; a scoped schema/metadata evolution and independent multi-survey fixture are prerequisites. No temporal filtering or indexing authorized. |
 | Future language directories | Deferred | Before adding project Python or Swift source | Review the existing python/ and swift/ ignore rules and agree on the component layout before exposing intended source files to Git. |
 | Logging framework and scrubber | Deferred | When diagnostic needs justify implementation | Scope the logging framework and automatic scrubber, including synthetic privacy checks. Define a separate access boundary if protected values must be inaccessible to the application. |
+
+## Deferred spatial SQL source check — 2026-12-10
+
+The human asked whether an existing Rust SQL equivalent to PostGIS's ST_* suite
+could be reused. [Apache SedonaDB](https://github.com/apache/sedona-db) is a Rust
+engine built on Arrow/DataFusion. Its [SQL reference](https://sedona.apache.org/sedonadb/latest/reference/sql/)
+lists spatial predicates, measurements, construction and aggregation functions,
+and [ST_Transform](https://sedona.apache.org/sedonadb/latest/reference/sql/st_transform/)
+accepts source/target CRS definitions, including EPSG identifiers. This is a
+candidate for reuse assessment, not a selection or a claim of complete PostGIS
+API/semantics coverage.
+
+The [workspace manifest view inspected](https://github.com/apache/sedona-db/blob/main/Cargo.toml)
+declares DataFusion 54.1.0 and GEOS/PROJ wrapper components; this project uses
+DataFusion 56.0.0. Recheck a pinned release and its actual dependency graph before
+any adoption. A Rust engine need not implement every spatial operation in pure
+Rust. The bounded check read primary documentation/manifest only: no SedonaDB
+installation, compilation, performance trial or interoperability test occurred.
+Future assessment must settle required functions, geometry representation, XYZ/
+vertical behavior and CRS correctness rather than assuming matching function
+names imply compatibility. This does not expand Sprint 004 or supersede ADR 0001.
 
 ## Repository intelligence evaluation
 

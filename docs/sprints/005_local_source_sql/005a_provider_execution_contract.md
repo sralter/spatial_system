@@ -1,7 +1,7 @@
 # Lesson 005a — Choose the full-scan provider and execution boundary
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-10T16:23:08Z
 
 > **Sprint:** 005 · **Workstream:** [Bundle](README.md) · **Tier:** A
 > **Phase:** 1 — draft assignment · **Handoff:** “Lesson 005a ready” — not granted
@@ -36,7 +36,10 @@ Read `query_points` and `query_filtered_points` in
 request/schema validation, table setup, fixed typed SQL, collection. The first,
 third and result contract should remain authoritative when the table source changes.
 Then read the accepted Sprint 004 adapter and its actual metadata/error types.
-Those future APIs are a prerequisite; the paths in this draft are not delivered code.
+The [004c handoff](../004_local_reader/004c_reader_verification_and_handoff.md#outcome-and-source-of-truth-handoff)
+now records actual `LocalPointReader` APIs, native-coordinate metadata and error
+limits. Its result/final Sprint 004 acceptance is pending; this draft remains
+unassigned. Revalidate the actual reader at 005a kickoff.
 
 Inspect the **installed 56.0.0** source at kickoff, not a current-main tutorial.
 At the planning context, `datafusion-catalog/src/table.rs` re-exports the provider

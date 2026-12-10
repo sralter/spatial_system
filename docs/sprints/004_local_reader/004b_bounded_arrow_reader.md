@@ -1,10 +1,10 @@
 # Lesson 004b — Decode owned Arrow batches without losing rows
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T22:50:49Z
+Last updated: 2026-12-10T16:23:08Z
 
 > **Sprint:** 004 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implementation checked; human review pending · **Handoff:** “Lesson 004b ready” — not granted
+> **Phase:** 3 — human-accepted · **Handoff:** “Lesson 004b ready” — granted 2026-12-10
 
 **Requires:** Explicit human acceptance of 004a.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -12,7 +12,7 @@ Last updated: 2026-12-09T22:50:49Z
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
 **Working branch / target:** `feature/004-local-reader` → `main`.
-**Ownership:** Human accepted 004a and explicitly delegated 004b on 2026-12-09. Agent implements this bounded reader/test task and teaching companion; human reviews the result. 004c remains unassigned.
+**Ownership:** Human accepted 004a and explicitly delegated 004b on 2026-12-09. Agent implements this bounded reader/test task and teaching companion; human reviews the result. 004c was separately assigned on 2026-12-10.
 
 ## Objective
 
@@ -151,7 +151,7 @@ background workers, parallel decoding, full-file caching and performance tuning.
 The preparation above originated against revision
 `d05055fdd96f62f936abc415759061b62d869af6`. 004a is now human-accepted and this
 implementation was verified against baseline `1458a79049302671fa125fcc0b37d84e6d4a6dd9`
-plus the changes recorded below. Human acceptance of 004b remains pending. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
+plus the changes recorded below. The human accepted 004b on 2026-12-10. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
 apply; resolve missing prerequisites before dependent code. Optional questions and
 hints are assistance, not a compulsory solo attempt or examination.
 
@@ -161,7 +161,7 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 004b retrospective (Phase 3 — review)
 
-**Implementation and checks complete; human acceptance pending.** The human
+**Implementation and checks complete; human-accepted on 2026-12-10.** The human
 accepted 004a's contract/setup and delegated only 004b on 2026-12-09. The agent
 implemented the reader, dependency setup, nine focused tests and
 [teaching walkthrough](004b_walkthrough.md); no human attempt is claimed.
@@ -251,7 +251,8 @@ and formatting, not geospatial behavior. No commit, push or merge was performed.
 
 ### Gaps and next review
 
-004b is ready for human review, not yet accepted. 004c remains unassigned and owns
+The human accepted 004b and separately approved/assigned 004c on 2026-12-10.
+The checks above retain their original baseline and vintage. 004c owns
 CRS VLR byte-preservation/unsupported-shape/path coverage and the explicit local
 fixture writer/reader examples. The in-memory tests created no dataset files or
 retained run. Allocator failure was not fault-injected; no process memory guarantee
@@ -259,3 +260,12 @@ is claimed. Other platforms, minimum Rust version, arbitrary hostile inputs,
 complete LAS conformance, real datasets, compression/COPC, SQL integration and
 performance/scaling remain unverified or out of scope. Same-library writer/reader
 exercise against hand-derived rows does not independently certify LAS encoding.
+
+### Acceptance and successor — 2026-12-10
+
+The human explicitly approved 004b's completed work and assigned 004c. That grants
+“Lesson 004b ready”; it does not accept the later result or authorize integration.
+004c moves the existing unit suite to [reader/tests.rs](../../../rust/spatial-core/src/reader/tests.rs)
+under the newly approved child-file convention; original 004b test evidence and
+commands above are historical. See [004c](004c_reader_verification_and_handoff.md)
+for additional metadata/path/example checks and the reader handoff.

@@ -1,18 +1,18 @@
 # Lesson 004c — Verify metadata, failures and one local-file demonstration
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T22:50:49Z
+Last updated: 2026-12-10T16:23:08Z
 
 > **Sprint:** 004 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment · **Handoff:** “Lesson 004c ready” — not granted
+> **Phase:** 3 — implementation checked; result review pending · **Handoff:** “Lesson 004c ready” — not granted
 
 **Requires:** Explicit human acceptance of 004b.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
 **Parent record:** [Bundle overview](README.md); [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
-**Planned implementation branch / target:** `feature/004-local-reader` → `main`, created only at kickoff after prerequisite integration is separately authorized/completed.
-**Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
+**Working branch / target:** `feature/004-local-reader` → `main`.
+**Ownership:** Human accepted 004b and approved/delegated 004c on 2026-12-10. Agent implements the agreed boundary checks, examples and teaching companion; human reviews the completed result and final Sprint 004 handoff.
 
 ## Objective
 
@@ -54,7 +54,7 @@ iterators copied into owned Arrow arrays. Preserve every class byte, including 1
 without higher-level `Point` normalization. The matrix fixes metadata/error/state
 behavior and request range 1..=1024. It supersedes exploratory point-loop sketches.
 004b is implemented with nine reader tests and 30 library tests passing; its
-human acceptance is pending. No implementation of 004c is assigned here. Reuse
+human acceptance was granted on 2026-12-10. 004c is now explicitly delegated. Reuse
 the [004b coverage map](004b_bounded_arrow_reader.md#outcome-and-acceptance-evidence)
 before adding missing cases.
 
@@ -150,10 +150,10 @@ CI setup, benchmark tooling and cleanup of retained or historical files.
 
 ## Assumptions and handoff
 
-This lesson is a draft against context revision `d05055fdd96f62f936abc415759061b62d869af6`; upstream/API and
-preceding-sprint decisions must be rechecked at its entry gate. It claims no
-implementation, dependency installation, dataset generation, experiment or human
-acceptance. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
+The preparation originated against revision
+`d05055fdd96f62f936abc415759061b62d869af6`. 004b is human-accepted; current execution
+uses baseline `1057a4c2020bf56e06c336a8d24ddbe68ea30cdb` plus the scoped changes
+recorded below. Approval of this assignment does not accept its later result. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
 apply; resolve missing prerequisites before dependent code. Optional questions and
 hints are assistance, not a compulsory solo attempt or examination.
 
@@ -163,4 +163,117 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 004c retrospective (Phase 3 — review)
 
-**Not started.**
+**Implementation and checks complete; result and Sprint 004 acceptance pending.**
+The human accepted 004b and approved/delegated this assignment on 2026-12-10.
+Approval of the assignment was not acceptance of the resulting implementation.
+The agent implemented the scoped checks/examples and
+[teaching walkthrough](004c_walkthrough.md); no human attempt is claimed.
+
+### Outcome and source-of-truth handoff
+
+| Boundary | Delivered behavior / evidence |
+|---|---|
+| Decoder / support | Existing las 0.11.2, no default/compression features; local regular source <=1 MiB, LAS 1.4 format 6, standard header/30-byte records, no extra bytes/EVLRs/COPC. No manifest or lockfile changes. |
+| Rows / batches | Owned non-null Float64 x/y/z + UInt8 class; 1..=1024 requested rows; native coordinates decoded once, duplicates/order/all class bytes preserved. Original 004b oracle and lifecycle tests reused. |
+| Metadata | Original scales/offsets/count/version/format and supplied path; all regular LASF_Projection VLR identifiers/payloads cloned opaquely, including embedded NUL/non-text bytes and multiple records. Absent CRS stays absent; units/CRS axis semantics remain unknown. |
+| Errors / EOF | Invalid size is Plan without progress; unsupported sources NotImplemented; malformed/I/O/decoder errors External with cause; invalid numeric interpretation Execution. A failed read discards its batch and permanently fails; declared clean EOF remains None. |
+| Source ownership | Library opens read-only. Public-path test and demo compare original bytes before/after; fixture writer owns a newly created run and uses create-new partial output, explicit finalization/flush, then completion rename. |
+| Local demonstration | Version-1 synthetic five-row fixture, 2/2/1 batches, complete rows=5; existing-run creation refused; truncated working copy exits 1 after two batches with no completion summary. |
+| Limits | Caller keeps source immutable; path/mtime alone is not a snapshot. No full LAS conformance, semantic CRS validation, EPSG conversion, temporal filtering, complete corruption detection or arbitrary hostile-input guarantee. |
+
+Production reader behavior did not need correction: only its unit-test module
+location changed. Existing tests moved unchanged to `src/reader/tests.rs` before
+four focused tests were added. The example is a separate crate root, so it uses
+an explicit `#[path = "read_points/tests.rs"]` for its child tests. No helpers were
+made public to support the move.
+
+| Acceptance criterion | Actual check |
+|---|---|
+| Coordinates / metadata retain meaning | Existing exact five-row/schema/scale/class tests; new `crs_records_are_owned_opaque_and_do_not_change_coordinates` checks multiple opaque records survive reader drop and leave rows unchanged |
+| Unsupported / invalid inputs stay errors | New `unsupported_versions_features_and_offsets_fail_at_open` checks old raw version, compressed flag, format 7, extra bytes, header/point offsets, EVLR declaration and COPC VLR; existing malformed/empty/overflow/transform tests retained |
+| Public path behavior | New `local_open_preserves_identity_and_never_changes_source` and `local_missing_directory_oversized_and_malformed_sources_stay_errors` check successful path identity/read-only behavior, NotFound cause, directory/size/header rejection |
+| Honest completion | Two `read_points` example tests check successful 0/5-row summaries, 2/2/1 batch lengths and read-time truncation after prior successful batches without a completion summary; actual CLI demo checks nonzero failure status |
+| Reproducibility / no overwrite | New explicit writer/reader examples, ignored unique raw/working run, immutable source SHA256/byte comparisons, repeated writer invocation refused |
+| Ready for downstream assessment | 34 library tests + 2 reader-example tests pass; scoped Clippy/format pass; actual APIs/limits handed off here. Human final acceptance still required before Sprint 005. |
+
+### Executed checks and provenance
+
+Date: 2026-12-10. Branch `feature/004-local-reader`; baseline
+`1057a4c2020bf56e06c336a8d24ddbe68ea30cdb`, clean at entry. Verified state is that
+baseline plus the test relocation/additions, two examples, child example tests and
+documentation changes in this task. Environment: macOS ARM64, rustc 1.98.1
+`48a229cea`, Cargo 1.98.1 `797e8a9bc`, existing target/registry, two build jobs.
+
+```sh
+cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --example read_points --locked --offline --jobs 2
+cargo build --manifest-path rust/spatial-core/Cargo.toml --example write_reader_fixture --example read_points --locked --offline --jobs 2
+cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example read_points --example write_reader_fixture --locked --offline --jobs 2 -- -D warnings
+rustfmt --check --edition 2024 --config skip_children=true rust/spatial-core/src/reader.rs rust/spatial-core/src/reader/tests.rs rust/spatial-core/examples/read_points.rs rust/spatial-core/examples/read_points/tests.rs rust/spatial-core/examples/write_reader_fixture.rs
+```
+
+Initial formatting/test attempts failed on an extra closing delimiter in a new
+path assertion, then on the example crate's test-module lookup. The delimiter was
+fixed and the explicit child path added; assertions were not weakened. Final test
+result: **34 library tests passed** (0 failures, 0.13 s execution) and **2 example
+tests passed** (0 failures). Example build passed (2.51 s reported); scoped Clippy
+passed with warnings denied (15.59 s reported). These command observations are not
+benchmarks. The successful library-test link retained the existing nonfatal macOS
+`__eh_frame` compact-unwind size warning. No dependency download/install, networked
+Cargo command or unrelated example/binary suite ran.
+
+The retained run used these actual commands (from repository root):
+
+```sh
+cargo run --manifest-path rust/spatial-core/Cargo.toml --locked --offline --jobs 2 --example write_reader_fixture -- data/raw/synthetic_reader/v1/20261210T162300Z-0aae8c34
+cargo run --manifest-path rust/spatial-core/Cargo.toml --locked --offline --jobs 2 --example read_points -- data/raw/synthetic_reader/v1/20261210T162300Z-0aae8c34/fixture.las
+```
+
+Observed batch lengths: **2, 2, 1**, then `complete rows=5`. The writer identifies
+its recipe as `synthetic_reader_v1`, externally declared Cartesian metres with no
+geographic CRS. The reader reports native XYZ and unknown in-file units, not a
+guessed CRS. Raw fixture is 525 bytes; SHA256
+`caf667b71c55d22e3a11d0459733b644f6d9520859f2b6a102e897921d23e28c`.
+Its ignored adjacent `manifest.json` records safe recipe/provenance and checks.
+The explicit writer recipe lives in `examples/write_reader_fixture.rs`; the
+[004a table](004a_reader_and_fixture_contract.md#sketches-and-independent-fixture-arithmetic)
+remains the independent numeric oracle. Writer header defaults may change byte
+identity between runs; coordinate correctness does not require identical hashes.
+
+An assert-based Python verification invoked the same writer a second time at the
+existing run: exit 1, no success output, original bytes unchanged. It made only a
+new **524-byte working copy**, missing its last byte, at
+`data/working/synthetic_reader/v1/20261210T162300Z-0aae8c34/truncated.las` and ran the
+same read example against it: exit 1, two 2-row batches, diagnostic on stderr and
+no completion summary. Source bytes/hash were compared again afterward. No raw
+source was edited or removed. Temp unit-test files are owned/disposable and cleaned
+on drop; retained raw/working evidence remains ignored and local.
+
+| Storage (`du -sk`, KiB) | Before | After | Growth |
+|---|---:|---:|---:|
+| Existing package target | 6,011,264 | 6,074,832 | 63,568 (about 62.1 MiB) |
+| Existing Cargo registry | 213,452 | 213,452 | 0 |
+
+Free disk (`df -h .`) remained 158 GiB, rounded. Costs are below the accepted cache/
+target ceilings and free-space stop condition; no new environment or cleanup.
+Repository-map freshness, local document targets, ignored retained artifacts,
+scoped formatting and `git diff --check` were checked at final handoff. No commit,
+push or merge was performed. Local Beacon recall returned no matching memory;
+no uploads occurred.
+
+### Gaps and next
+
+Human review of 004c's completed work and final Sprint 004 acceptance remain
+pending. Same-library writer/reader plus hand-derived values checks our adapter,
+not independent LAS-format certification. Unsupported/inconsistent headers can
+still have library-specific interpretation limits; EOF follows declared counts,
+not a complete structural audit. No allocator/disk-write fault injection,
+concurrent-source snapshot, minimum-Rust/other-platform check, real dataset,
+compression/COPC, SQL provider or performance claim is delivered.
+
+The human's new requests for EPSG/ST_* support and survey-aware newest/oldest/
+closest-time selection are [deferred backlog items](../backlog.md#deferred-spatial-sql-source-check--2026-12-10),
+not additions to this implementation. Primary SedonaDB source/docs were checked
+only to identify a reuse candidate; no integration was selected or installed.
+After final Sprint 004 acceptance, a separately assigned 005a must assess actual
+reader/metadata/Send and bounded SQL materialization. Its prerequisites are not
+silently granted by this handoff.
