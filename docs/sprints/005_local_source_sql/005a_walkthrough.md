@@ -1,7 +1,7 @@
 # Lesson 005a walkthrough — Connecting a reader to SQL without hiding its limits
 
 Created: 2026-12-11T15:24:16Z
-Last updated: 2026-12-11T15:24:16Z
+Last updated: 2026-12-11T16:45:26Z
 
 This companion explains the completed [005a assessment](005a_provider_execution_contract.md#execution-assessment--2026-12-11).
 The human delegated the assessment after reading/approving the assignment; there
@@ -245,7 +245,9 @@ map. Future Cargo test/Clippy commands compile and write to the existing target;
 the assessment's test plan lists their scope and disk ceilings. No dataset download,
 container installation or performance trial is needed for this contract review.
 
-The completed assessment awaits human result acceptance, including its finalized
-ceilings and limitations. Then 005b needs a separate implementation instruction.
+The human read and accepted this assessment/walkthrough on 2026-12-11, including
+its finalized contract, and separately approved/delegated 005b. The new
+[005b walkthrough](005b_walkthrough.md) follows the implemented provider; this
+005a companion retains the assessment-stage source/verification context.
 The new terminal SQL/container idea remains a backlog item and does not expand
 this provider assignment.

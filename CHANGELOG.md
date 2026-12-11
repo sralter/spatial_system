@@ -2,12 +2,20 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-11T15:22:58Z
+Last updated: 2026-12-11T16:45:26Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-11
+
+- Implemented [005b's local point-cloud TableProvider](docs/sprints/005_local_source_sql/005b_full_scan_table_provider.md)
+  after explicit 005a acceptance. It caps eager scans at 10,000 rows/1 MiB accounted
+  arrays and delegates projection/execution to DataFusion, with explicit source
+  change/decode failures and no filter pushdown. All 48 library tests pass,
+  including 14 provider checks; result acceptance remains pending. No new
+  dependencies, streaming or remote/client interface. A teaching companion and
+  engine compatibility follow-ups distinguish this reference from production use.
 
 - Human accepted [Sprint 004](docs/sprints/004_local_reader/README.md#final-acceptance--2026-12-11)
   and authorized local integration, followed by the Sprint 005 branch. Completed

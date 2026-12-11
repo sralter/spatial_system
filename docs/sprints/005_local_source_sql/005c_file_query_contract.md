@@ -1,7 +1,7 @@
 # Lesson 005c — Run the fixed aggregate over the registered source
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-11T15:22:58Z
+Last updated: 2026-12-11T16:45:26Z
 
 > **Sprint:** 005 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — draft assignment · **Handoff:** “Lesson 005c ready” — not granted
@@ -15,8 +15,9 @@ Last updated: 2026-12-11T15:22:58Z
 **Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
 
 The completed [005a assessment](005a_provider_execution_contract.md#execution-assessment--2026-12-11)
-now specifies the proposed concrete execution/metadata/budget contract. Its result
-acceptance remains pending; consult it before assigning this dependent lesson.
+specifies the concrete execution/metadata/budget contract human-accepted on
+2026-12-11. [005b](005b_full_scan_table_provider.md) now implements the provider;
+its result acceptance remains pending. This dependent lesson remains unassigned.
 
 ## Objective
 

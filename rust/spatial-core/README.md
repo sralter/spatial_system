@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-10T16:23:08Z
+Last updated: 2026-12-11T16:45:26Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -10,8 +10,10 @@ adds inclusive spatial/classification filtering and the seeded generator. 003aâ€
 and 003d are human-accepted as the completed Sprint 003.
 [Sprint 004](../../docs/sprints/004_local_reader/README.md) adds a bounded LAS reader
 in human-accepted 004b. 004c adds checked metadata/path behavior and explicit local
-examples; result/final Sprint 004 acceptance remains pending. SQL provider/pruning
-are not delivered.
+examples; final Sprint 004 was human-accepted on 2026-12-11.
+[Sprint 005](../../docs/sprints/005_local_source_sql/README.md) now adds the checked
+005b local TableProvider; its result review is pending. Pruning and the fixed
+file-backed application query wrapper are not delivered.
 
 ## Local reader contract
 
@@ -61,11 +63,40 @@ uses a `.partial` name until explicit finalization/flush succeeds.
 
 The [004c retrospective](../../docs/sprints/004_local_reader/004c_reader_verification_and_handoff.md#executed-checks-and-provenance)
 records the actual run, hash, overwrite refusal and truncated-working-copy result.
-For library plus reader-example tests, use:
+For library plus reader-example tests, use the serial test flag to avoid the
+[known example temporary-name collision](../../docs/sprints/004_local_reader/004c_reader_verification_and_handoff.md#human-acceptance-and-integration--2026-12-11):
 
 ```sh
-cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --example read_points --locked --offline --jobs 2
+cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --example read_points --locked --offline --jobs 2 -- --test-threads=1
 ```
+
+## Local SQL table provider
+
+`spatial_core::source::LocalPointTable::open(path)` validates an explicitly
+immutable tiny source using the reader contract above and retains its schema,
+coordinate metadata and file length/mtime. Share it through an `Arc` and register
+it with a caller-owned DataFusion SessionContext via `register_table`. The caller
+owns the runtime and execution interface. `metadata()` keeps native-coordinate
+meaning visible; no CRS or units are invented.
+
+Each polled scan opens a fresh reader and loads all accepted declared rows during
+physical planning. It checks at most 10,000 actual rows and 1 MiB summed Arrow
+array accounting before retention, then delegates one MemTable partition and its
+projection machinery. All filter pushdown is Unsupported; DataFusion applies exact
+residuals. Scan limits do not authorize early raw-row truncation. Source/read/cap
+errors and detected changes return failure rather than a successful prefix.
+
+This eager reference blocks the planning worker. Its array cap excludes transient
+batches, decoder/metadata/container overhead, engine intermediates and concurrent
+scans. Length/mtime plus metadata checks detect some changes, not atomic snapshots;
+keep the source immutable. It is not production streaming or a hard memory limit.
+
+[005b evidence](../../docs/sprints/005_local_source_sql/005b_full_scan_table_provider.md#lesson-005b-retrospective-phase-3--review)
+and [walkthrough](../../docs/sprints/005_local_source_sql/005b_walkthrough.md) record
+48 passing library tests, including 14 provider tests for SQL composition,
+projection/empty/repeat/error/budget behavior. No public arbitrary-SQL service,
+Postgres/Flight SQL endpoint or new dependency was added. The fixed native-source
+query entry/example remains 005c after human acceptance of 005b.
 
 ## Query contract
 

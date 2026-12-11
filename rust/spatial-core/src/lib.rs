@@ -1,5 +1,6 @@
 pub mod query;
 pub mod reader;
+pub mod source;
 pub mod tools;
 
 pub fn add(left: u64, right: u64) -> u64 {

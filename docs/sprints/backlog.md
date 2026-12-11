@@ -1,7 +1,7 @@
 # Project follow-ups
 
 Created: 2026-11-10T15:55:25Z
-Last updated: 2026-12-11T15:21:11Z
+Last updated: 2026-12-11T16:45:26Z
 
 Deferred items from the project-rules review. Check the revisit triggers when
 scoping new work; entries are not implementation authorization or scheduled jobs.
@@ -41,15 +41,36 @@ Create the section or archive when needed, retaining resolutions and links.
 | Sprint 003 exact filtering and synthetic inputs | Complete; human accepted expanded Sprint 003 on 2026-12-09 | Review/integration instruction or next sprint kickoff | [Accepted 003 closeout](003_exact_filtering/README.md#final-acceptance--2026-12-09) retains 21-test/three-example evidence and limits. No merge or future implementation implied. |
 | Seeded Rust point-cloud generator | Complete; human accepted 003d with Sprint 003 | New consumer, corpus version change or file-encoding requirement | [ADR 0002](../decisions/0002-seeded-point-cloud-fixture-generator.md) owns the accepted versioned design; [003d](003_exact_filtering/003d_seeded_fixture_generator.md) records implementation and acceptance. File encoding/COPC generation is not delivered by Arrow generation. |
 | Sprint 004 local reader | Complete; human accepted 004c/final bundle 2026-12-11; integrated into local main | New source/format need or validation gap | [Final acceptance](004_local_reader/README.md#final-acceptance--2026-12-11) records integration and recheck: 34 library tests pass; 2 example tests pass serially, with the parallel helper issue tracked below. Reader limits remain. |
-| Sprint 005 local-source SQL | 005a assessment completed; human result review pending | Accept 005a before assigning 005b | [005a contract](005_local_source_sql/005a_provider_execution_contract.md#execution-assessment--2026-12-11) revalidates accepted 004 and installed APIs. One capped eager scan followed by MemTable; provider code is not yet implemented. |
+| Sprint 005 local-source SQL | 005a human-accepted 2026-12-11; 005b implemented/checked, result review pending | Accept 005b before assigning 005c | [005b evidence](005_local_source_sql/005b_full_scan_table_provider.md#lesson-005b-retrospective-phase-3--review): capped fresh full scan then MemTable; 48 library tests pass. Native file-query wrapper remains 005c; no dependent execution authorized. |
 | Sprint 006 selective COPC | Conditional draft; not started | Accepted actual Sprint 005 full-scan reference | [006 bundle](006_selective_copc/README.md): valid COPC reader/fixture gate, conservative candidates and residual equivalence. No decoder/index/fixture acquired. |
 | Sprint 007 engine checkpoint | Conditional draft; not started | Accepted actual Sprint 006 | [007 bundle](007_engine_checkpoint/README.md): workload/metric protocol, bounded observations, interpretation/extraction assessment. No benchmark or migration authorized. |
 | CRS transformations and spatial SQL functions | Deferred at human request on 2026-12-10 | Before extending native-coordinate SQL with EPSG conversion or ST_* operations | Scope a small function/CRS contract and evaluate existing Rust/DataFusion spatial machinery, especially SedonaDB, before custom UDFs. Check 2D/3D and vertical-datum semantics, unknown CRS/units, axis order, native dependencies, version compatibility and costs. See the source assessment below; no installation or integration authorized. |
 | Survey-aware temporal slicing | Deferred at human request on 2026-12-10 | Before selecting newest/oldest/closest-to-X surveys from overlapping acquisitions | First define survey identity and the selection unit (whole survey, location/tile or individual point), time provenance and GPS-week/adjusted-standard-GPS interpretation, ties, missing times and overlap policy. Current four-column reader omits GPS time/source IDs; a scoped schema/metadata evolution and independent multi-survey fixture are prerequisites. No temporal filtering or indexing authorized. |
 | Terminal SQL and container workflow | Deferred at human request 2026-12-11 | After the accepted local-source SQL reference, before adding an interactive engine interface | Scope an easy VSCode integrated-terminal SQL workflow with pgcli-like completion, highlighting, history and readable results. Evaluate reuse of DataFusion CLI machinery versus a PostgreSQL wire endpoint for actual pgcli compatibility; do not assume DataFusion speaks the PostgreSQL protocol. Evaluate Docker and Apple container/Containerization for packaging and local execution, including source mounts/read-only access, metadata visibility, resource limits, lifecycle and host/platform support. Start with one bounded CLI/packaging assessment; no shell, server, protocol or container implementation authorized. See source pointers below. |
+| Engine compatibility and execution readiness | Deferred following human engine-practice/Zax question 2026-12-11 | Before expanding the eager reference to large sources or calling the engine complete | Assess deferred execution/streaming with blocking I/O off runtime workers, cancellation/backpressure, per-query and concurrent memory/spill budgets, and reproducible source identity. Define the supported DataFusion dialect/types/nulls/order/errors, namespaces/discovery/EXPLAIN, regression query corpus and chosen client/protocol tests. Evaluate SQLLogicTest reuse when the public SQL surface is scoped; do not add a framework now. See checkpoint below; no redesign/server/compatibility claim authorized by this entry. |
 | Reader example temporary names | Deferred; observed pre-integration 2026-12-11 | Before relying on parallel example tests or next touching their helper | Replace timestamp-only names in `examples/read_points/tests.rs` with collision-safe task-owned temporary creation. Parallel runs hit `AlreadyExists`; both tests pass serially. Preserve create-new/no-overwrite behavior and source cleanup ownership. See [004c addendum](004_local_reader/004c_reader_verification_and_handoff.md#human-acceptance-and-integration--2026-12-11). |
 | Future language directories | Deferred | Before adding project Python or Swift source | Review the existing python/ and swift/ ignore rules and agree on the component layout before exposing intended source files to Git. |
 | Logging framework and scrubber | Deferred | When diagnostic needs justify implementation | Scope the logging framework and automatic scrubber, including synthetic privacy checks. Define a separate access boundary if protected values must be inaccessible to the application. |
+
+## Engine compatibility checkpoint — 2026-12-11
+
+The human asked whether development follows normal SQL-engine practices and can
+lead to familiar behavior such as Zax. The bounded primary-source check and
+project assessment are recorded in the [005b walkthrough](005_local_source_sql/005b_walkthrough.md#how-this-fits-standard-sql-engine-practice).
+The DataFusion provider/Arrow/relational reuse direction is sound. This is not a
+promise of identical dialect/version behavior or client support. Zax SQL is also
+DataFusion-backed but has its own source mapping, streaming and tested interfaces.
+
+005b deliberately retains the accepted tiny eager loader as a correctness
+reference. DataFusion's production guidance places row I/O in execution streams;
+planning-time loading must be replaced before scaling this design. Keep that gate
+visible alongside selective COPC work, rather than describing pruning alone as
+production readiness. Client compatibility requires testing connection/session,
+catalog/type discovery, parameter binding, result/null/error handling and
+cancellation for the selected clients; a PostgreSQL wire endpoint alone is not
+proof. Existing terminal/container follow-up remains the home for CLI/packaging.
+No new installation, production architecture revision or external runtime trial
+was performed during this source check.
 
 ## Deferred terminal/container source pointers — 2026-12-11
 

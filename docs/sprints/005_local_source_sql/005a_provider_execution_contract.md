@@ -1,10 +1,10 @@
 # Lesson 005a — Choose the full-scan provider and execution boundary
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-11T15:25:03Z
+Last updated: 2026-12-11T16:45:26Z
 
 > **Sprint:** 005 · **Workstream:** [Bundle](README.md) · **Tier:** A
-> **Phase:** 3 — assessment completed; human result review pending · **Handoff:** “Lesson 005a ready” — not granted
+> **Phase:** 3 — human-accepted 2026-12-11 · **Handoff:** “Lesson 005a ready” — granted
 
 **Requires:** Accepted Sprint 004 and review of this assignment — satisfied 2026-12-11.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -314,7 +314,7 @@ the decisions and ownership model. No provider or file-backed query is delivered
 | Execution/resource policy | Synchronous eager scan, 10,000 rows/1 MiB accounted arrays, one partition, transient/global memory gaps explicit. |
 | Metadata/query reuse | Native coordinates, source stamp limits, explicit provider query input and private fixed-query extraction specified. |
 | Setup/test plan | Existing dependencies/features only; independent fixture cases and scoped offline checks defined. |
-| Human result acceptance | Pending; assignment approval is recorded, but does not accept these newly finalized decisions or authorize 005b. |
+| Human result acceptance | Explicitly accepted 2026-12-11 after reading the walkthrough; human separately approved/delegated 005b. |
 
 ### Verification and limits
 
@@ -333,5 +333,8 @@ the instructed approved local database retry; uploads stayed off.
 
 Online primary Rust Send/Arc docs support the teaching concepts; online docs.rs
 56.0.0 pages were unavailable, so exact API claims use installed 56.0.0 source.
-Review the completed contract/ceilings and walkthrough. Stop here; 005b still
-requires explicit acceptance of this result and its own implementation instruction.
+The human subsequently read the walkthrough and explicitly accepted completed
+005a on 2026-12-11, then approved/delegated 005b. This grants the 005a ready label
+and its dependency gate. See [005b](005b_full_scan_table_provider.md) for the actual
+implementation and compiler/runtime evidence; original assessment evidence above
+remains source-based.

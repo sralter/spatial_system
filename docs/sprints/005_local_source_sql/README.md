@@ -1,10 +1,10 @@
 # Sprint 005 — SQL over one local point-cloud source
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-11T15:22:58Z
+Last updated: 2026-12-11T16:45:26Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — 005a assessment review · **Status:** 005a assessment completed; result acceptance pending; 005b–005d not started
+> **Phase:** 3 — 005b result review · **Status:** 005a human-accepted; 005b implemented/checked; 005c–005d not started
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Working execution branch:** `feature/005-local-source-sql`, created from locally integrated `main` at `04fa82b082b971536ca150969be84767ac663603` on 2026-12-11
 
@@ -76,8 +76,8 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 005a | [Provider/Send/execution assessment](005a_provider_execution_contract.md) | A | Assessment completed; human result acceptance pending |
-| 005b | [Capped full-scan TableProvider](005b_full_scan_table_provider.md) | B | Draft; human review pending |
+| 005a | [Provider/Send/execution assessment](005a_provider_execution_contract.md) | A | Human-accepted 2026-12-11 |
+| 005b | [Capped full-scan TableProvider](005b_full_scan_table_provider.md) | B | Implemented; 48 library tests pass; human result acceptance pending |
 | 005c | [Fixed file-backed aggregate](005c_file_query_contract.md) | B | Draft; human review pending |
 | 005d | [Full-scan reference review](005d_provider_verification_and_handoff.md) | B | Draft; human review pending |
 
@@ -85,7 +85,7 @@ supporting component instead of silently expanding a lesson.
 
 | Decision | Draft recommendation / entry gate |
 |---|---|
-| Physical execution | 005a selects synchronous eager fixture-scoped load during scan planning, then MemTable; one partition. Completed result awaits human review. |
+| Physical execution | Accepted in 005a; implemented in 005b: synchronous eager fixture-scoped load during scan planning, then MemTable; one partition. 005b result review pending. |
 | Limits | 005a selects <=10,000 actual rows and <=1,048,576 summed Arrow array bytes; check before retention. Transient/engine/global memory is outside this accounting. No silent truncation. |
 | Pushdown | Unsupported for all filters; exact residuals remain with DataFusion. Ignore unsafe early scan limit. |
 | Projection | Delegate established Arrow projection/order/zero-column row-count semantics. Test count-only and reordered projection. |
@@ -104,9 +104,11 @@ pointers and must be pinned/rechecked before use.
 
 ## Resource and verification envelope
 
-The original planning pass was documentation only. The human delegated 005a
-on 2026-12-11; its completed source-based assessment adds no production code,
-dependencies or datasets. Its detailed setup and test plan is recorded in
+The original planning pass was documentation only. On 2026-12-11 the human
+accepted 005a and approved/delegated 005b. The provider is now implemented and
+checked with no dependency changes; its execution/cost evidence is in
+[005b](005b_full_scan_table_provider.md#lesson-005b-retrospective-phase-3--review).
+The accepted setup and test plan is recorded in
 [005a](005a_provider_execution_contract.md#execution-assessment--2026-12-11).
 At the first lesson's kickoff, record actual selected versions/features/licenses,
 cache/target locations, free disk, expected downloads/build cost and unknowns.
@@ -151,14 +153,16 @@ Agent assistance must not quietly become a completed human assignment.
 Each lesson's ready label requires its stated evidence and explicit human
 acceptance. The final lesson ready label also requires Sprint 005 acceptance:
 the full-scan result, projection/error behavior, native metadata meaning and
-materialization limits are accepted as the reference for the next optimization. Future implementation is still a separate instruction. All labels are
-currently ungranted; no execution/experiment or human understanding is asserted.
+materialization limits are accepted as the reference for the next optimization. Future implementation is still a separate instruction. The 005a label was
+granted on explicit human acceptance 2026-12-11. The remaining labels are
+ungranted; passing 005b checks does not establish human acceptance.
 
 ## Next review action
 
-Review the [completed 005a assessment](005a_provider_execution_contract.md#execution-assessment--2026-12-11)
-and [teaching walkthrough](005a_walkthrough.md), especially its capped memory
-accounting, non-Send decoder lifetime, blocking scan stage and source-identity
-limits. Human result acceptance and a separate 005b instruction are still needed.
+Review the [completed 005b provider/evidence](005b_full_scan_table_provider.md#lesson-005b-retrospective-phase-3--review)
+and [teaching walkthrough](005b_walkthrough.md), including its engine-practice
+assessment. Human result acceptance and a separate 005c instruction are still
+needed. The [005a assessment and companion](005a_provider_execution_contract.md)
+were accepted on 2026-12-11.
 The requested terminal SQL/Docker/Apple container workflow is deferred in the
 [backlog](../backlog.md#deferred-terminalcontainer-source-pointers--2026-12-11).

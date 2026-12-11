@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "e0f4c02f1df49ef37daee2212ee8af722668d687bd4f3ef3b37df715a21988e0",
+  "fingerprint": "bcac40fb8ab07f13c76381e29c1e6fd738bb24fc34a685da24fc53d1b332a54d",
   "directories": {
     ".": [
       ".gitignore",
@@ -82,6 +82,7 @@
       "005a_provider_execution_contract.md",
       "005a_walkthrough.md",
       "005b_full_scan_table_provider.md",
+      "005b_walkthrough.md",
       "005c_file_query_contract.md",
       "005d_provider_verification_and_handoff.md",
       "README.md"
@@ -118,7 +119,8 @@
     "rust/spatial-core/src": [
       "lib.rs",
       "query.rs",
-      "reader.rs"
+      "reader.rs",
+      "source.rs"
     ],
     "rust/spatial-core/src/bin": [
       "first_rust_script.rs",
@@ -127,6 +129,9 @@
       "unit2_notes.rs"
     ],
     "rust/spatial-core/src/reader": [
+      "tests.rs"
+    ],
+    "rust/spatial-core/src/source": [
       "tests.rs"
     ],
     "rust/spatial-core/src/tools": [
@@ -249,11 +254,11 @@
     "rust/spatial-core/src/lib.rs": [
       [
         "add",
-        5
+        6
       ],
       [
         "tests.it_works",
-        14
+        15
       ]
     ],
     "rust/spatial-core/src/query.rs": [
@@ -448,6 +453,122 @@
       [
         "local_missing_directory_oversized_and_malformed_sources_stay_errors",
         422
+      ]
+    ],
+    "rust/spatial-core/src/source.rs": [
+      [
+        "SourceStamp.read",
+        29
+      ],
+      [
+        "LocalPointTable as fmt::Debug.fmt",
+        60
+      ],
+      [
+        "LocalPointTable.open",
+        72
+      ],
+      [
+        "LocalPointTable.metadata",
+        88
+      ],
+      [
+        "LocalPointTable.check_stamp",
+        92
+      ],
+      [
+        "LocalPointTable.load_batches",
+        101
+      ],
+      [
+        "LocalPointTable as TableProvider.schema",
+        152
+      ],
+      [
+        "LocalPointTable as TableProvider.table_type",
+        156
+      ],
+      [
+        "LocalPointTable as TableProvider.scan",
+        161
+      ]
+    ],
+    "rust/spatial-core/src/source/tests.rs": [
+      [
+        "Source.new",
+        25
+      ],
+      [
+        "Source as Drop.drop",
+        52
+      ],
+      [
+        "fixture",
+        58
+      ],
+      [
+        "context",
+        99
+      ],
+      [
+        "values",
+        103
+      ],
+      [
+        "full_load_preserves_rows_batches_metadata_and_source",
+        120
+      ],
+      [
+        "delegated_projection_plan_outlives_provider_and_source",
+        175
+      ],
+      [
+        "zero_column_projection_preserves_five_rows_and_invalid_projection_errors",
+        194
+      ],
+      [
+        "real_sql_repeats_count_and_residual_filter_with_limit",
+        217
+      ],
+      [
+        "grouping_and_join_keep_sql_duplicate_semantics",
+        251
+      ],
+      [
+        "engine_discovery_and_explain_preserve_the_provider_contract",
+        311
+      ],
+      [
+        "zero_point_table_keeps_typed_schema_and_empty_partition",
+        360
+      ],
+      [
+        "every_filter_is_unsupported",
+        397
+      ],
+      [
+        "actual_row_and_array_byte_ceilings_reject_prefix_and_allow_equality",
+        414
+      ],
+      [
+        "production_row_ceiling_cannot_be_bypassed_by_projection_or_limit",
+        446
+      ],
+      [
+        "truncated_source_never_produces_a_successful_plan_or_prefix",
+        457
+      ],
+      [
+        "changed_or_removed_source_is_an_error_before_scan",
+        477
+      ],
+      [
+        "same_stamp_does_not_hide_changed_coordinate_metadata",
+        500
+      ],
+      [
+        "open_preserves_missing_malformed_and_unsupported_failures",
+        523
       ]
     ],
     "rust/spatial-core/src/tools/mod.rs": [],
