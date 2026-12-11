@@ -38,6 +38,8 @@ fn main() {
 
 **Pause and predict:** What value should the example print? What assumption makes multiplying the two lengths a meaningful area calculation? Say your prediction before experimenting; no written answer is required for this reading example.
 
+MY THOUGHTS: I know you don't require a written answer, but my prediction on the assumption is that we assume that both pixel-width-m and pixel-height-m are using the same data type.
+
 ### Values, bindings, and precision
 
 | Rust spelling | Meaning | Familiar bridge or caution |
@@ -183,7 +185,7 @@ Does this compile? Explain what the function body produces and what the signatur
 
 **Student response:**
 
-> Write here.
+> I think this compiles. I don't know if it's a rule that all elements in an operation need to have the same datatype, or maybe have a close-enough data type? Regardless, both width and height are in u32 so it should compile.
 
 ### R2 — Access and ownership
 
@@ -214,11 +216,11 @@ fn main() {
 
 **Student response — A:**
 
-> Write here.
+> This seems a little fishy to me. We're defining a binding based on another binding. I would think we'd need borrowing (`&`) or the `mut` operator here.
 
 **Student response — B:**
 
-> Write here.
+> This seems to answer my suspicions with A. `elevations` is defined with `mut` so we can have reader be defined by a borrowed `elevations` with no issue. I'm not quite sure what you mean by "which use of reader matters", but I think in B, reader is essentially equal to `vec![12.5, 18.2]`.
 
 ### R3 — What does the model guarantee?
 
@@ -233,7 +235,7 @@ What does this improve over an unnamed coordinate tuple? Name two geospatial ass
 
 **Student response:**
 
-> Write here.
+> This is a good question. I think one assumption is order? Like does `x` always have to come first when specifying a `Coordinate`? This formulation improves an unnamed coordinate tuple because Coordinate definitionally has x and y, rather than elements at the [0] and [1] location. A geospatial assumption... hmm... Maybe another geospatial assumption is that the coordinates are within bounds according to the projection.
 
 ## 3. C1 — Small runnable exercise
 
