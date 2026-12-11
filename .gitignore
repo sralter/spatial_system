@@ -2,61 +2,6 @@ sra/
 # Project datasets and generated data remain local.
 /data/
 docs/research/open_source_repositories
-/docs/sprints/*
-!/docs/sprints/spatial_edge_platform_sprint_1_v0.0.1.md
-!/docs/sprints/backlog.md
-# Sprint 002 planning documents only; other bundle artifacts remain local.
-!/docs/sprints/002_first_datafusion_query/
-/docs/sprints/002_first_datafusion_query/*
-!/docs/sprints/002_first_datafusion_query/README.md
-!/docs/sprints/002_first_datafusion_query/002a_contract_and_setup.md
-!/docs/sprints/002_first_datafusion_query/002b_first_query.md
-!/docs/sprints/002_first_datafusion_query/002c_verification_and_handoff.md
-!/docs/sprints/002_first_datafusion_query/002a_walkthrough.md
-!/docs/sprints/002_first_datafusion_query/002b_walkthrough.md
-!/docs/sprints/002_first_datafusion_query/002c_walkthrough.md
-# Sprint 003 assignments and executed teaching companions only; other bundle artifacts remain local.
-!/docs/sprints/003_exact_filtering/
-/docs/sprints/003_exact_filtering/*
-!/docs/sprints/003_exact_filtering/README.md
-!/docs/sprints/003_exact_filtering/003a_contract_and_fixture.md
-!/docs/sprints/003_exact_filtering/003a_walkthrough.md
-!/docs/sprints/003_exact_filtering/003b_filtered_query.md
-!/docs/sprints/003_exact_filtering/003b_walkthrough.md
-!/docs/sprints/003_exact_filtering/003c_verification_and_handoff.md
-!/docs/sprints/003_exact_filtering/003c_walkthrough.md
-!/docs/sprints/003_exact_filtering/003d_seeded_fixture_generator.md
-!/docs/sprints/003_exact_filtering/003d_walkthrough.md
-# Explicitly requested 004–007 human-oriented drafts only.
-!/docs/sprints/004_local_reader/
-/docs/sprints/004_local_reader/*
-!/docs/sprints/004_local_reader/004a_reader_and_fixture_contract.md
-!/docs/sprints/004_local_reader/004a_walkthrough.md
-!/docs/sprints/004_local_reader/004b_bounded_arrow_reader.md
-!/docs/sprints/004_local_reader/004b_walkthrough.md
-!/docs/sprints/004_local_reader/004c_reader_verification_and_handoff.md
-!/docs/sprints/004_local_reader/004c_walkthrough.md
-!/docs/sprints/004_local_reader/README.md
-!/docs/sprints/005_local_source_sql/
-/docs/sprints/005_local_source_sql/*
-!/docs/sprints/005_local_source_sql/005a_provider_execution_contract.md
-!/docs/sprints/005_local_source_sql/005a_walkthrough.md
-!/docs/sprints/005_local_source_sql/005b_full_scan_table_provider.md
-!/docs/sprints/005_local_source_sql/005c_file_query_contract.md
-!/docs/sprints/005_local_source_sql/005d_provider_verification_and_handoff.md
-!/docs/sprints/005_local_source_sql/README.md
-!/docs/sprints/006_selective_copc/
-/docs/sprints/006_selective_copc/*
-!/docs/sprints/006_selective_copc/006a_copc_selection_contract.md
-!/docs/sprints/006_selective_copc/006b_conservative_candidate_scan.md
-!/docs/sprints/006_selective_copc/006c_pruning_verification_and_handoff.md
-!/docs/sprints/006_selective_copc/README.md
-!/docs/sprints/007_engine_checkpoint/
-/docs/sprints/007_engine_checkpoint/*
-!/docs/sprints/007_engine_checkpoint/007a_measurement_contract.md
-!/docs/sprints/007_engine_checkpoint/007b_bounded_measurement_runner.md
-!/docs/sprints/007_engine_checkpoint/007c_engine_review_and_handoff.md
-!/docs/sprints/007_engine_checkpoint/README.md
 # Reproducible configurations are tracked; environments and measurements are local.
 benchmarks/pointcloud/.tools/
 benchmarks/pointcloud/.env/
