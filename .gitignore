@@ -40,6 +40,7 @@ docs/research/open_source_repositories
 !/docs/sprints/005_local_source_sql/
 /docs/sprints/005_local_source_sql/*
 !/docs/sprints/005_local_source_sql/005a_provider_execution_contract.md
+!/docs/sprints/005_local_source_sql/005a_walkthrough.md
 !/docs/sprints/005_local_source_sql/005b_full_scan_table_provider.md
 !/docs/sprints/005_local_source_sql/005c_file_query_contract.md
 !/docs/sprints/005_local_source_sql/005d_provider_verification_and_handoff.md

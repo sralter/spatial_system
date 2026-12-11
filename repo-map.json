@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "fbbf71127f663a918f06629b09cae1ba69c6b5919ddce841fe6014cc27dfbdd9",
+  "fingerprint": "3ddb504ecb7543716f82f92a0b5db742ba9d6a8dcc68aff44e4bb7f4ded34772",
   "directories": {
     ".": [
       ".gitignore",
@@ -80,6 +80,7 @@
     ],
     "docs/sprints/005_local_source_sql": [
       "005a_provider_execution_contract.md",
+      "005a_walkthrough.md",
       "005b_full_scan_table_provider.md",
       "005c_file_query_contract.md",
       "005d_provider_verification_and_handoff.md",

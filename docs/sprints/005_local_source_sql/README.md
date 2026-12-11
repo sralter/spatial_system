@@ -1,12 +1,12 @@
 # Sprint 005 — SQL over one local point-cloud source
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-11T15:22:58Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 1 — human-oriented draft · **Status:** Not started; no implementation delegated
+> **Phase:** 3 — 005a assessment review · **Status:** 005a assessment completed; result acceptance pending; 005b–005d not started
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
-> **Planned execution branch:** `feature/005-local-source-sql`
+> **Working execution branch:** `feature/005-local-source-sql`, created from locally integrated `main` at `04fa82b082b971536ca150969be84767ac663603` on 2026-12-11
 
 ## North star
 
@@ -17,8 +17,8 @@ Sprint 003 on 2026-12-09. The human approved keeping this multi-bundle planning
 pass on the current branch as an exception to the normal one-branch-per-bundle
 workflow. After separately authorized integration makes accepted prerequisites and
 these drafts available on `main`, create the named execution branch from `main`
-at kickoff and retain it for this bundle. No branch creation/commit/merge is
-performed by writing this plan.
+at kickoff and retain it for this bundle. The human subsequently accepted Sprint 004 and explicitly authorized its local
+integration and this new bundle branch on 2026-12-11. Both are complete; no push.
 
 Design references: [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md),
 [architecture](../../../.rules/architecture.mdc),
@@ -76,17 +76,17 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 005a | [Provider/Send/execution assessment](005a_provider_execution_contract.md) | A | Draft; human review pending |
+| 005a | [Provider/Send/execution assessment](005a_provider_execution_contract.md) | A | Assessment completed; human result acceptance pending |
 | 005b | [Capped full-scan TableProvider](005b_full_scan_table_provider.md) | B | Draft; human review pending |
 | 005c | [Fixed file-backed aggregate](005c_file_query_contract.md) | B | Draft; human review pending |
 | 005d | [Full-scan reference review](005d_provider_verification_and_handoff.md) | B | Draft; human review pending |
 
-## Proposed decisions and unresolved gates
+## Assessed decisions and remaining review gates
 
 | Decision | Draft recommendation / entry gate |
 |---|---|
-| Physical execution | Eager fixture-scoped scan loader then delegated MemTable plan; one partition, actual row/byte cap. Finalize in 005a. |
-| Limits | Proposed <=10,000 materialized rows and a concrete byte budget; enforce on actual decoded output, not only source header. No silent truncation. |
+| Physical execution | 005a selects synchronous eager fixture-scoped load during scan planning, then MemTable; one partition. Completed result awaits human review. |
+| Limits | 005a selects <=10,000 actual rows and <=1,048,576 summed Arrow array bytes; check before retention. Transient/engine/global memory is outside this accounting. No silent truncation. |
 | Pushdown | Unsupported for all filters; exact residuals remain with DataFusion. Ignore unsafe early scan limit. |
 | Projection | Delegate established Arrow projection/order/zero-column row-count semantics. Test count-only and reordered projection. |
 | Query API | New explicit local-source entry; share only the fixed SQL/request knowledge genuinely common with current helpers. |
@@ -104,8 +104,10 @@ pointers and must be pinned/rechecked before use.
 
 ## Resource and verification envelope
 
-This planning pass authorizes documentation only: no installation, file generation,
-external dataset access/download, compilation, benchmark or source implementation.
+The original planning pass was documentation only. The human delegated 005a
+on 2026-12-11; its completed source-based assessment adds no production code,
+dependencies or datasets. Its detailed setup and test plan is recorded in
+[005a](005a_provider_execution_contract.md#execution-assessment--2026-12-11).
 At the first lesson's kickoff, record actual selected versions/features/licenses,
 cache/target locations, free disk, expected downloads/build cost and unknowns.
 Retain the prior proposed starting allowance of 12 GiB free, two build jobs,
@@ -154,7 +156,9 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 ## Next review action
 
-Review the first assessment lesson and revise proposed decisions before kickoff.
-For later bundles, first accept the actual prerequisite sprint and recheck this
-draft against its delivered code. This is the human attempt's preparation material,
-not an agent-only work order or a claim that the future system already exists.
+Review the [completed 005a assessment](005a_provider_execution_contract.md#execution-assessment--2026-12-11)
+and [teaching walkthrough](005a_walkthrough.md), especially its capped memory
+accounting, non-Send decoder lifetime, blocking scan stage and source-identity
+limits. Human result acceptance and a separate 005b instruction are still needed.
+The requested terminal SQL/Docker/Apple container workflow is deferred in the
+[backlog](../backlog.md#deferred-terminalcontainer-source-pointers--2026-12-11).

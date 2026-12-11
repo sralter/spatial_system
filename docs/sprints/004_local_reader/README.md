@@ -1,10 +1,10 @@
 # Sprint 004 — One local point-cloud reader
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-10T16:23:08Z
+Last updated: 2026-12-11T15:21:11Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — final result review · **Status:** 004a/004b accepted; 004c implemented and checked; final Sprint 004 acceptance pending
+> **Phase:** 3 — closed · **Status:** All lessons and final Sprint 004 human-accepted 2026-12-11; integrated locally
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Working execution branch:** `feature/004-local-reader`
 
@@ -77,7 +77,7 @@ supporting component instead of silently expanding a lesson.
 |---|---|---|---|
 | 004a | [Reader, fixture and coordinate contract](004a_reader_and_fixture_contract.md) | A | Human-accepted 2026-12-09 |
 | 004b | [Owned bounded Arrow decoding](004b_bounded_arrow_reader.md) | B | Human-accepted 2026-12-10 |
-| 004c | [Metadata, errors and local-file handoff](004c_reader_verification_and_handoff.md) | B | Checked: 34 library + 2 example tests pass; result/final acceptance pending |
+| 004c | [Metadata, errors and local-file handoff](004c_reader_verification_and_handoff.md) | B | Human-accepted 2026-12-11; see final acceptance below |
 
 004a and 004b are accepted. The reader delivers las-rs 0.11.2 bounded column
 reads, preserved metadata and a raw-header preflight.
@@ -156,14 +156,25 @@ Agent assistance must not quietly become a completed human assignment.
 Each lesson's ready label requires its stated evidence and explicit human
 acceptance. The final lesson ready label also requires Sprint 004 acceptance:
 one local reader has independent row/metadata/error evidence and a reproducible
-small demonstration, with its support and validation limits understood. Future implementation is still a separate instruction. 004a's ready label was granted by human acceptance on 2026-12-09. 004b's label was granted on 2026-12-10. 004c and final Sprint 004 labels remain
-ungranted; passing checks and assignment approval do not establish acceptance
-of the completed result.
+small demonstration, with its support and validation limits understood. Future implementation is still a separate instruction. 004a's ready label was granted by human acceptance on 2026-12-09. 004b's label was granted on 2026-12-10. 004c and final Sprint 004 labels were granted by explicit human approval on
+2026-12-11; see final acceptance below.
 
-## Next review action
+## Final acceptance — 2026-12-11
 
-Review [004c's implementation/evidence](004c_reader_verification_and_handoff.md#lesson-004c-retrospective-phase-3--review)
-and [teaching walkthrough](004c_walkthrough.md), then explicitly accept the result
-and final Sprint 004 handoff. A separate 005a assignment and branch/integration
-instructions are still required for SQL work. EPSG/ST_* and survey-time extensions
-are deferred in the [backlog](../backlog.md#deferred-spatial-sql-source-check--2026-12-10).
+The human read the 004c walkthrough, explicitly approved the result and directed
+integration before 005a. This closes 004c and the final Sprint 004 handoff. Local
+`main` was fast-forwarded from `531cd30796fad09fb8de53dc14b2099ff9bc4996` to
+`04fa82b082b971536ca150969be84767ac663603`; no push or branch deletion occurred.
+Acceptance and this integration record are maintained on the successor bundle
+branch, `feature/005-local-source-sql`, created from that integrated `main`.
+
+The pre-integration recheck passed all 34 library tests. Parallel example tests
+hit `AlreadyExists` in the timestamp-based temporary-name helper on two runs;
+both example tests then passed with `--test-threads=1`. This is a test-helper
+limitation, not evidence of a reader decode failure. The existing macOS linker
+unwind-table warning remains. Historical 004c evidence is preserved; see its
+[acceptance addendum](004c_reader_verification_and_handoff.md#human-acceptance-and-integration--2026-12-11).
+
+Next: the human approved/delegated [005a](../005_local_source_sql/005a_provider_execution_contract.md).
+EPSG/ST_*, survey-time selection and terminal/container access remain deferred in
+the [backlog](../backlog.md). No later provider implementation follows automatically.

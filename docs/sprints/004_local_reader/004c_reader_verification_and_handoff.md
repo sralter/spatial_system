@@ -1,10 +1,10 @@
 # Lesson 004c — Verify metadata, failures and one local-file demonstration
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-10T16:23:08Z
+Last updated: 2026-12-11T15:21:11Z
 
 > **Sprint:** 004 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implementation checked; result review pending · **Handoff:** “Lesson 004c ready” — not granted
+> **Phase:** 3 — human-accepted 2026-12-11 · **Handoff:** “Lesson 004c ready” — granted
 
 **Requires:** Explicit human acceptance of 004b.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -262,6 +262,8 @@ no uploads occurred.
 
 ### Gaps and next
 
+Historical checkpoint; superseded for acceptance by the addendum below.
+
 Human review of 004c's completed work and final Sprint 004 acceptance remain
 pending. Same-library writer/reader plus hand-derived values checks our adapter,
 not independent LAS-format certification. Unsupported/inconsistent headers can
@@ -277,3 +279,29 @@ only to identify a reuse candidate; no integration was selected or installed.
 After final Sprint 004 acceptance, a separately assigned 005a must assess actual
 reader/metadata/Send and bounded SQL materialization. Its prerequisites are not
 silently granted by this handoff.
+
+
+### Human acceptance and integration — 2026-12-11
+
+The human confirmed reading the walkthrough and approved completed 004c and the
+004 bundle through the explicit instruction to integrate before 005a. Both ready
+labels are granted. Local `main` was fast-forwarded to
+`04fa82b082b971536ca150969be84767ac663603`, then the successor
+`feature/005-local-source-sql` was created. No push, deletion or new commit.
+
+Recheck on macOS ARM64, Rust/Cargo 1.98.1, accepted revision above; only the
+human's unrelated uncommitted refresher edit was present:
+
+- `cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --example read_points --locked --offline --jobs 2`:
+  34 library tests passed; one example test failed with `AlreadyExists` in
+  `examples/read_points/tests.rs:21`. Repeating with an isolated task-owned TMPDIR
+  again passed the library suite and hit the same helper failure in the other
+  concurrently running example test. Timestamp-only names can collide.
+- `cargo test --manifest-path rust/spatial-core/Cargo.toml --example read_points --locked --offline --jobs 2 -- --test-threads=1`:
+  both example tests passed. No assertions were removed or source changed.
+- Existing linker warning: oversized `__eh_frame` may affect exception unwinding
+  performance. No dependency or tool installation; retained datasets were not read.
+
+The parallel test-helper issue is recorded in the backlog for a bounded fix.
+The supported reader/metadata/format limitations above remain accepted. This
+addendum records the actual new evidence without replacing the original checks.

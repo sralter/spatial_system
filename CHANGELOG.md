@@ -2,10 +2,20 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-10T16:23:08Z
+Last updated: 2026-12-11T15:22:58Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-11
+
+- Human accepted [Sprint 004](docs/sprints/004_local_reader/README.md#final-acceptance--2026-12-11)
+  and authorized local integration, followed by the Sprint 005 branch. Completed
+  [005a's execution assessment](docs/sprints/005_local_source_sql/005a_provider_execution_contract.md#execution-assessment--2026-12-11)
+  and teaching companion: capped eager load, explicit non-Send decoder lifetime,
+  delegated MemTable plan and native metadata/query reuse contract. Result review
+  remains pending; no provider code delivered. Added deferred terminal SQL and
+  Docker/Apple container assessment to the backlog.
 
 ## 2026-12-10
 
