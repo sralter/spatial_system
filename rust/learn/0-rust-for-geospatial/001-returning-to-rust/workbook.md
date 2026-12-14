@@ -251,7 +251,7 @@ Before running, record which lookup should find a value, which should not, and w
 
 **Student prediction:**
 
-> Write here before running.
+> The index of 1 should find a value. Index of 5 will not find a value.
 
 Run these commands from the repository root, `/Users/sra/files/projects/spatial_system`. The starter file compiles but has no behavior until you write your attempt. The executable goes into a temporary directory.
 
@@ -271,7 +271,11 @@ rustfmt --edition 2024 --check rust/learn/0-rust-for-geospatial/001-returning-to
 **Student observations — output or diagnostics, and how they compare with the prediction:**
 
 ```text
-Paste observations here.
+I was struggling to bug-fix the code. 
+The compiler is helpful,
+but I think I need more review/learning on Rust
+to understand how to write good, working Rust code.
+You can see my attempt in refresher.rs. 
 ```
 
 **Student explanation:** What does `.get()` let you express that a panic or a numeric sentinel would not? Does a successful lookup by itself prove that the elevation has a known vertical datum?
