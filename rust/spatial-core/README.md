@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-14T21:31:23Z
+Last updated: 2026-12-14T21:37:49Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -14,7 +14,8 @@ examples; final Sprint 004 was human-accepted on 2026-12-11.
 [Sprint 005](../../docs/sprints/005_local_source_sql/README.md) now adds the checked
 005b local TableProvider, human-accepted on 2026-12-14. 005c adds the checked fixed
 file-backed application query, human-accepted on 2026-12-14. 005d now records
-the checked full-scan reference; its result/final Sprint 005 acceptance is pending.
+the checked full-scan reference; completed 005d/final Sprint 005 were human-accepted
+on 2026-12-14.
 Pruning is not delivered.
 
 ## Local reader contract
@@ -208,7 +209,8 @@ the expected fixed aggregate, unchanged source and nonzero truncated-source exit
 This reference scans accepted declared plain-LAS rows. A later COPC optimization
 needs its own same-source full-scan mode and independent expectations; this
 checkpoint adds no COPC decoder, pruning or production streaming guarantee.
-Human final Sprint 005 acceptance remains pending.
+Human final Sprint 005 acceptance was given on 2026-12-14; see the
+[accepted closeout](../../docs/sprints/005_local_source_sql/README.md#final-acceptance--2026-12-14).
 
 ## Seeded point-cloud generator
 

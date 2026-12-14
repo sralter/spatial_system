@@ -1,10 +1,10 @@
 # Sprint 005 — SQL over one local point-cloud source
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-14T21:31:23Z
+Last updated: 2026-12-14T21:37:49Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — final result review · **Status:** 005a–005c human-accepted; 005d verified; 005d/final Sprint 005 acceptance pending
+> **Phase:** 3 — closed · **Status:** All lessons and final Sprint 005 human-accepted 2026-12-14; integration pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Working execution branch:** `feature/005-local-source-sql`, created from locally integrated `main` at `04fa82b082b971536ca150969be84767ac663603` on 2026-12-11
 
@@ -79,7 +79,7 @@ supporting component instead of silently expanding a lesson.
 | 005a | [Provider/Send/execution assessment](005a_provider_execution_contract.md) | A | Human-accepted 2026-12-11 |
 | 005b | [Capped full-scan TableProvider](005b_full_scan_table_provider.md) | B | Human-accepted 2026-12-14 |
 | 005c | [Fixed file-backed aggregate](005c_file_query_contract.md) | B | Human-accepted 2026-12-14 |
-| 005d | [Full-scan reference review](005d_provider_verification_and_handoff.md) | B | 55 tests and six-example demonstrations checked; result/final acceptance pending |
+| 005d | [Full-scan reference review](005d_provider_verification_and_handoff.md) | B | Human-accepted 2026-12-14; final bundle accepted |
 
 ## Assessed decisions and remaining review gates
 
@@ -155,14 +155,20 @@ acceptance. The final lesson ready label also requires Sprint 005 acceptance:
 the full-scan result, projection/error behavior, native metadata meaning and
 materialization limits are accepted as the reference for the next optimization. Future implementation is still a separate instruction. The 005a label was
 granted on explicit human acceptance 2026-12-11 and 005b/005c on 2026-12-14. The
-005d/final labels remain ungranted; passing checks does not establish human acceptance.
+005d/final labels were granted by explicit human acceptance on 2026-12-14. See final acceptance below.
 
-## Next review action
+## Final acceptance — 2026-12-14
 
-Review the [completed 005d criterion/evidence map](005d_provider_verification_and_handoff.md#lesson-005d-retrospective-phase-3--review)
-and [teaching walkthrough](005d_walkthrough.md), then accept the completed 005d
-result and final Sprint 005 handoff or identify remaining concerns. 005a–005c
-are accepted. Implementation/checks are complete; bundle acceptance and any
-integration/Sprint 006 instruction remain separate.
+The human confirmed reading the 005d walkthrough, explicitly accepted completed
+005d and closed the full Sprint 005 series. Accepted implementation context:
+`13053d3` (implement 005d), with this acceptance-record update still uncommitted.
+[005d evidence](005d_provider_verification_and_handoff.md#lesson-005d-retrospective-phase-3--review)
+retains 52 library + three example passing tests, six-example demonstrations,
+independent fixture arithmetic, source/error checks and all known limits.
+
+The human requested commands to integrate/delete the 005 branch and create/push
+`feature/006-selective-copc` from updated main. These Git actions have not been
+performed by the agent. Commit this closeout record before integration. Preparing
+the 006 branch does not assign 006a or authorize COPC implementation.
 The requested terminal SQL/Docker/Apple container workflow is deferred in the
 [backlog](../backlog.md#deferred-terminalcontainer-source-pointers--2026-12-11).

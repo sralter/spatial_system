@@ -1,10 +1,10 @@
 # Lesson 005d — Explain and verify the complete full-scan path
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-14T21:34:44Z
+Last updated: 2026-12-14T21:37:49Z
 
 > **Sprint:** 005 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — verification completed; human result/final bundle acceptance pending · **Handoff:** “Lesson 005d ready” — not granted
+> **Phase:** 3 — human-accepted 2026-12-14 · **Handoff:** “Lesson 005d ready” — granted; final Sprint 005 accepted
 
 **Requires:** Explicit human acceptance of 005c — satisfied 2026-12-14.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -282,7 +282,14 @@ proof of correct compressed decoding or pruning. Revalidate metadata/numeric
 semantics and execution costs rather than extending the prototype's support by
 assertion. Deferred streaming/client work stays in the backlog.
 
-**Review pending:** Human acceptance of completed 005d and final Sprint 005 is
-still required. The 005d/final labels are not granted by checks or plan approval.
-No Sprint 006 work, integration or later implementation is authorized by this
-handoff. The agent's verification/documentation work is complete for review.
+At the verification checkpoint, human acceptance of completed 005d/final Sprint
+005 was pending; passing checks did not grant either label.
+
+### Human acceptance — 2026-12-14
+
+The human read the 005d walkthrough, explicitly approved the completed result and
+closed Sprint 005. This grants the 005d/final ready labels. Accepted implementation
+context is commit `13053d3`; this acceptance update is uncommitted. All recorded
+limits remain accepted. The human requested Git instructions for integration,
+branch deletion and preparing/publishing the 006 bundle branch; the agent has not
+performed those actions. No 006 lesson implementation is assigned by this request.

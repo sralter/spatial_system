@@ -1,7 +1,7 @@
 # Project follow-ups
 
 Created: 2026-11-10T15:55:25Z
-Last updated: 2026-12-14T21:31:23Z
+Last updated: 2026-12-14T21:37:49Z
 
 Deferred items from the project-rules review. Check the revisit triggers when
 scoping new work; entries are not implementation authorization or scheduled jobs.
@@ -41,7 +41,7 @@ Create the section or archive when needed, retaining resolutions and links.
 | Sprint 003 exact filtering and synthetic inputs | Complete; human accepted expanded Sprint 003 on 2026-12-09 | Review/integration instruction or next sprint kickoff | [Accepted 003 closeout](003_exact_filtering/README.md#final-acceptance--2026-12-09) retains 21-test/three-example evidence and limits. No merge or future implementation implied. |
 | Seeded Rust point-cloud generator | Complete; human accepted 003d with Sprint 003 | New consumer, corpus version change or file-encoding requirement | [ADR 0002](../decisions/0002-seeded-point-cloud-fixture-generator.md) owns the accepted versioned design; [003d](003_exact_filtering/003d_seeded_fixture_generator.md) records implementation and acceptance. File encoding/COPC generation is not delivered by Arrow generation. |
 | Sprint 004 local reader | Complete; human accepted 004c/final bundle 2026-12-11; integrated into local main | New source/format need or validation gap | [Final acceptance](004_local_reader/README.md#final-acceptance--2026-12-11) records integration and recheck: 34 library tests pass; 2 example tests pass serially, with the parallel helper issue tracked below. Reader limits remain. |
-| Sprint 005 local-source SQL | 005a–005c human-accepted; 005d/final result review pending | Human reviews/accepts completed 005d and final Sprint 005 | [005d handoff](005_local_source_sql/005d_provider_verification_and_handoff.md#lesson-005d-retrospective-phase-3--review): criterion/evidence map, structural residual check, zero/null example output, 52 library + 3 example tests pass, six-example demos and truncated failures checked. No integration or Sprint 006 implementation implied. |
+| Sprint 005 local-source SQL | Complete; all lessons/final bundle human-accepted 2026-12-14; integration pending | Human performs requested Git integration/branch preparation | [Accepted closeout](005_local_source_sql/README.md#final-acceptance--2026-12-14) retains 52 library + 3 example tests, six-example demos, independent oracle and source/resource limits. Git commands requested; no integration/branch deletion performed by the agent or Sprint 006 lesson assigned. |
 | Sprint 006 selective COPC | Conditional draft; not started | Accepted actual Sprint 005 full-scan reference | [006 bundle](006_selective_copc/README.md): valid COPC reader/fixture gate, conservative candidates and residual equivalence. No decoder/index/fixture acquired. |
 | Sprint 007 engine checkpoint | Conditional draft; not started | Accepted actual Sprint 006 | [007 bundle](007_engine_checkpoint/README.md): workload/metric protocol, bounded observations, interpretation/extraction assessment. No benchmark or migration authorized. |
 | CRS transformations and spatial SQL functions | Deferred at human request on 2026-12-10 | Before extending native-coordinate SQL with EPSG conversion or ST_* operations | Scope a small function/CRS contract and evaluate existing Rust/DataFusion spatial machinery, especially SedonaDB, before custom UDFs. Check 2D/3D and vertical-datum semantics, unknown CRS/units, axis order, native dependencies, version compatibility and costs. See the source assessment below; no installation or integration authorized. |

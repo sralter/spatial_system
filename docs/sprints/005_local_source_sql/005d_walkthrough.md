@@ -1,12 +1,13 @@
 # Lesson 005d walkthrough — What the full-scan reference proves
 
 Created: 2026-12-14T21:33:39Z
-Last updated: 2026-12-14T21:33:39Z
+Last updated: 2026-12-14T21:37:49Z
 
 The human accepted completed 005c, approved the 005d plan and delegated execution
 on 2026-12-14. There was no solo human implementation attempt. The agent completed
 the reference review, two bounded verification improvements and the scoped runs.
-Completed 005d and final Sprint 005 acceptance remain pending.
+The human subsequently read this walkthrough and accepted completed 005d and
+final Sprint 005 on 2026-12-14; the retrospective records that acceptance.
 
 Verification context: `0a1b71aa7b3a37a713c1208ab6c2a86d6f10acc1` on
 `feature/005-local-source-sql`, initially clean, plus this uncommitted example/
@@ -249,8 +250,7 @@ not establish scalable streaming, responsive cancellation, global memory/spill
 budgets or concurrent-source execution. Those readiness gates remain visible in
 the existing backlog rather than being hidden by the word “bounded.”
 
-005a–005c are accepted. Completed 005d and final Sprint 005 await explicit human
-result acceptance. The next conditional bundle still needs a separately assigned
+005a–005d and final Sprint 005 are human-accepted as of 2026-12-14. The next conditional bundle still needs a separately assigned
 006a assessment: this reader rejects COPC, so a future selective path needs a
 full scan of the same actual COPC source and independent row expectations.
 Plain-LAS agreement cannot certify a new compressed decoder or index traversal.

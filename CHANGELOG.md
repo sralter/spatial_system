@@ -2,12 +2,17 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-14T21:31:23Z
+Last updated: 2026-12-14T21:37:49Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-14
+
+- Human accepted completed 005d and [closed Sprint 005](docs/sprints/005_local_source_sql/README.md#final-acceptance--2026-12-14),
+  retaining the verified full-scan reference and its known limitations. Integration
+  and preparation of the 006 bundle branch remain manual Git steps; no 006 lesson
+  implementation is included.
 
 - Completed [005d's full-scan reference verification](docs/sprints/005_local_source_sql/005d_provider_verification_and_handoff.md)
   after human acceptance of 005c: mapped contracts to evidence, strengthened the
