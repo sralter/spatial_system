@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-11T16:45:26Z
+Last updated: 2026-12-14T21:13:02Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -12,8 +12,8 @@ and 003d are human-accepted as the completed Sprint 003.
 in human-accepted 004b. 004c adds checked metadata/path behavior and explicit local
 examples; final Sprint 004 was human-accepted on 2026-12-11.
 [Sprint 005](../../docs/sprints/005_local_source_sql/README.md) now adds the checked
-005b local TableProvider; its result review is pending. Pruning and the fixed
-file-backed application query wrapper are not delivered.
+005b local TableProvider, human-accepted on 2026-12-14. 005c adds the checked fixed
+file-backed application query; its result review is pending. Pruning is not delivered.
 
 ## Local reader contract
 
@@ -93,10 +93,10 @@ keep the source immutable. It is not production streaming or a hard memory limit
 
 [005b evidence](../../docs/sprints/005_local_source_sql/005b_full_scan_table_provider.md#lesson-005b-retrospective-phase-3--review)
 and [walkthrough](../../docs/sprints/005_local_source_sql/005b_walkthrough.md) record
-48 passing library tests, including 14 provider tests for SQL composition,
+the original 48-test checkpoint, including 14 provider tests for SQL composition,
 projection/empty/repeat/error/budget behavior. No public arbitrary-SQL service,
 Postgres/Flight SQL endpoint or new dependency was added. The fixed native-source
-query entry/example remains 005c after human acceptance of 005b.
+query entry/example is now delivered by 005c below.
 
 ## Query contract
 
@@ -139,6 +139,52 @@ duplicates count separately. No input or no matches yields one row with count ze
 and null mean. Library errors propagate without printing or creating a runtime.
 See [003a](../../docs/sprints/003_exact_filtering/003a_contract_and_fixture.md)
 for the accepted contract and independent boundary fixture.
+
+## Fixed file-backed query
+
+`query::query_filtered_source(Arc<LocalPointTable>, Bounds3D, classification)`
+returns the same point_count/mean_z Arrow schema as the in-memory filtered query.
+It shares finite/ordered bounds validation, four-field schema validation and one
+fixed SQL statement/seven typed bindings with `query_filtered_points`. Existing
+public signatures and synthetic-metre contracts are retained. Query unit tests
+now live in `src/query/tests.rs`, with new file-path cases in
+`src/query/tests/source.rs`; all 52 library tests pass.
+
+For a local source, bounds and mean Z are in that source's **native frame/units**.
+Inspect `source.metadata()` using a retained Arc; unknown units/CRS stay unknown.
+No reprojection, class normalization or repeated scale/offset decoding occurs.
+Invalid bounds fail before scan I/O, although constructing the provider already
+validates the header. Source/decode/change/ceiling errors propagate, rather than
+becoming an empty or partial aggregate. A valid zero-point source or empty
+selection yields one row with count 0 and null mean. Every source scan remains
+an eager, capped full scan; 005c adds neither pruning nor production streaming.
+
+To run the explicit-path demo on a newly generated original fixture, choose an
+unused run name (the writer refuses an existing run):
+
+```sh
+file_query_run=data/raw/synthetic_reader/v1/my-first-file-query
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_reader_fixture --locked --offline --jobs 2 -- "$file_query_run"
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example file_query --locked --offline --jobs 2 -- "$file_query_run/fixture.las"
+```
+
+These commands compile/write build artifacts and create the ignored 525-byte
+fixture. The query does not modify it. The demo has fixed bounds X [1000,1002],
+Y [-2000,-1998], Z [100,102] and class 2; only the source path is configurable.
+The original recipe independently declares a synthetic metre frame, whereas the
+file contains no CRS/units declaration. Expected output:
+
+```text
+scan=full frame=native_xyz units=unknown crs_records=0 classification=2
+point_count=3 mean_z=100.66666666666667
+complete result_rows=1
+```
+
+`result_rows=1` counts the aggregate row, not selected points. Failed queries/invalid
+arguments exit nonzero, emit diagnostics on stderr and omit completion/results.
+[005c evidence](../../docs/sprints/005_local_source_sql/005c_file_query_contract.md#lesson-005c-retrospective-phase-3--review)
+and its [walkthrough](../../docs/sprints/005_local_source_sql/005c_walkthrough.md)
+record the actual demo, independent arithmetic, errors and retained limitations.
 
 ## Seeded point-cloud generator
 
@@ -188,8 +234,8 @@ cargo run --manifest-path rust/spatial-core/Cargo.toml --example first_query --l
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example filtered_query --locked --offline --jobs 2
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example generated_query --locked --offline --jobs 2
 cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --locked --offline --jobs 2
-cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example first_query --example filtered_query --example generated_query --locked --offline --jobs 2 -- -D warnings
-rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs rust/spatial-core/examples/generated_query.rs rust/spatial-core/src/lib.rs rust/spatial-core/src/reader.rs rust/spatial-core/src/reader/tests.rs rust/spatial-core/src/tools/mod.rs rust/spatial-core/src/tools/point_cloud.rs
+cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --example first_query --example filtered_query --example generated_query --example file_query --locked --offline --jobs 2 -- -D warnings
+rustfmt --check --edition 2024 rust/spatial-core/src/query.rs rust/spatial-core/src/query/tests.rs rust/spatial-core/src/query/tests/source.rs rust/spatial-core/examples/file_query.rs rust/spatial-core/examples/first_query.rs rust/spatial-core/examples/filtered_query.rs rust/spatial-core/examples/generated_query.rs rust/spatial-core/src/lib.rs rust/spatial-core/src/reader.rs rust/spatial-core/src/reader/tests.rs rust/spatial-core/src/tools/mod.rs rust/spatial-core/src/tools/point_cloud.rs
 ```
 
 `first_query` constructs four hand-authored XYZ rows in code:

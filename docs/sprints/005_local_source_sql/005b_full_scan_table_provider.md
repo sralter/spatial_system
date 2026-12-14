@@ -1,10 +1,10 @@
 # Lesson 005b — Register a capped full-scan source with DataFusion
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-11T16:48:23Z
+Last updated: 2026-12-14T21:11:45Z
 
 > **Sprint:** 005 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implementation checked; human result review pending · **Handoff:** “Lesson 005b ready” — not granted
+> **Phase:** 3 — human-accepted 2026-12-14 · **Handoff:** “Lesson 005b ready” — granted
 
 **Requires:** Explicit human acceptance of 005a — satisfied 2026-12-11.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -233,7 +233,12 @@ unchanged; its known parallel temporary-name issue remains deferred. Those
 examples were not rerun because they were untouched and provider integration is
 covered by the library suite.
 
-Human result acceptance remains pending; the 005b ready label is not granted.
-Next: review the implementation, evidence and walkthrough. Accept 005b and
-separately assign 005c before implementing the fixed file-backed query wrapper. No
-commit, push, merge or later lesson implementation was performed.
+At the original implementation checkpoint, human result acceptance was pending;
+no commit, push, merge or later lesson implementation was performed in that pass.
+
+### Human acceptance — 2026-12-14
+
+The human explicitly approved completed 005b, approved the 005c assignment, and
+waived their implementation attempt/delegated 005c. This grants the 005b ready
+label and its dependency gate. [005c](005c_file_query_contract.md) records the
+subsequent query implementation; prior 005b evidence above remains historical.

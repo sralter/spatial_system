@@ -1,7 +1,12 @@
 # Lesson 003b walkthrough — Inclusive filtering through DataFusion
 
 Created: 2026-12-09T16:57:55Z
-Last updated: 2026-12-09T17:03:52Z
+Last updated: 2026-12-14T21:11:45Z
+
+Navigation update — 2026-12-14: [005c](../005_local_source_sql/005c_walkthrough.md)
+shares filtered-query internals and moves query unit tests to
+[src/query/tests.rs](../../../rust/spatial-core/src/query/tests.rs).
+The implementation/execution narrative below retains its original lesson context.
 
 The human reviewed the task and delegated implementation on 2026-12-09. This
 companion explains the added code; the [003b retrospective](003b_filtered_query.md#lesson-003b-retrospective-phase-3--review)
@@ -36,7 +41,7 @@ remain separate records and contribute separately to COUNT and AVG.
 
 No new package, runtime library, dependency, query framework or dataset file is
 needed. The seeded generator remains the separate design recorded in
-[003a](003a_contract_and_fixture.md#seeded-generator-design-future-implementation).
+[003a](003a_contract_and_fixture.md#seeded-generator-design--future-implementation).
 
 ## 2. Represent the request and validate it at entry
 

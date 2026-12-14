@@ -1,7 +1,12 @@
 # Lesson 002b walkthrough — From four points to a SQL answer
 
 Created: 2026-12-03T19:05:20Z
-Last updated: 2026-12-03T21:18:22Z
+Last updated: 2026-12-14T21:11:45Z
+
+Navigation update — 2026-12-14: [005c](../005_local_source_sql/005c_walkthrough.md)
+shares filtered-query internals and moves query unit tests to
+[src/query/tests.rs](../../../rust/spatial-core/src/query/tests.rs).
+The implementation/execution narrative below retains its original lesson context.
 
 **Companion to:** [002b assignment and retrospective](002b_first_query.md).
 **Audience:** A programmer learning Rust and building their first query integration.

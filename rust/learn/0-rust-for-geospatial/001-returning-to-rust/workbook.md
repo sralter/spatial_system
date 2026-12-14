@@ -1,9 +1,10 @@
 # Lesson 001 — Returning to Rust
 
 **Created:** October 30, 2026  
-**Last updated:** December 10, 2026
+**Last updated:** December 14, 2026
 
-**Status:** Not started  
+**Status:** Revision needed
+
 **Scope:** Review of Unit 1 and the covered portion of Unit 2  
 **Time:** Approximately 30 minutes  
 **Code:** [refresher.rs](refresher.rs)
@@ -253,7 +254,7 @@ Before running, record which lookup should find a value, which should not, and w
 
 > The index of 1 should find a value. Index of 5 will not find a value.
 
-Run these commands from the repository root, `/Users/sra/files/projects/spatial_system`. The starter file compiles but has no behavior until you write your attempt. The executable goes into a temporary directory.
+Run these commands from the repository root, `/Users/sra/files/projects/spatial_system`. The original starter compiled without behavior; your current attempt needs revision as recorded in section 3A. The executable goes into a temporary directory.
 
 ```sh
 lesson_build_dir=$(mktemp -d /tmp/rust-lesson-001.XXXXXX)
@@ -280,7 +281,147 @@ You can see my attempt in refresher.rs.
 
 **Student explanation:** What does `.get()` let you express that a panic or a numeric sentinel would not? Does a successful lookup by itself prove that the elevation has a known vertical datum?
 
-> Write here.
+> Doing research, I learned that .get() retrieves an item by index, so .get(1) will retrieve the 1th item in the vector. I don't know what a panic or numeric sentinel is. I would think .get() is a pretty safe method of accessing data in a vector. Successful lookup by itself proves nothing related to geography, and certainly nothing about vertical datums.
+
+I will pause here to run this workbook and refresher through the agent so that it can process my answers and add material and responses as needed.
+
+## 3A. Instructor feedback and focused review — December 14, 2026
+
+**Status:** Revision needed. This is a partial review of section 1's area prediction, R1–R3, and C1. G1–G6 have not been attempted or reviewed. Read this section in short passes, then use the revision spaces below; the added review can take a separate sitting.
+
+### Area prediction — types and units answer different questions
+
+Your observation about compatible numeric types addresses whether multiplication is valid Rust. For this calculation, the compiler infers `pixel_height_m` as `f64` and accepts the multiplication. The example prints an area of `24` square meters.
+
+The geospatial assumption is stronger: the values must describe perpendicular sides of a rectangular pixel in compatible linear units, here meters. Two `f64` values could instead represent degrees and meters, or feet and meters, and Rust would still allow their multiplication. Names ending in `_m` communicate intent but do not enforce units. Even projected map area is not automatically true ground area without considering projection distortion. For this introductory example we assume the stated lengths are suitable for a rectangular area calculation.
+
+### R1 — an operation's type is different from the function's result
+
+You correctly noticed that both inputs are `u32`, so their multiplication is type-compatible. However, the function does **not** compile: the trailing semicolon in `width * height;` discards the product. With no value-producing tail expression, the body yields `()`, while `-> u32` requires a `u32` result. The smallest correction is to remove that semicolon. Explicit `return width * height;` is also valid, though unnecessary here.
+
+Think of this as two checks: **can the arithmetic be typed?** and **does the body return the promised type?** In Python, a function that reaches its end without returning produces `None`; the Rust analogy here is a body producing `()` when a number was required.
+
+There is no general “close enough” numeric rule. For ordinary primitive arithmetic, an `i32` variable and an `f64` variable do not automatically combine through numeric promotion. Literals can acquire types from context, which is different from converting an already typed variable. You do not need to learn operator traits to resolve this exercise.
+
+### R2 — mutation, moves, and borrowing are separate
+
+**A:** Your suspicion that access needs examination is useful, but binding one name from another is legal. `let destination = source;` moves this owned `String` into `destination`; it does not duplicate the string's bytes. The later print of `source` is the invalid use. Adding `mut` would not fix it: mutation permission does not restore ownership after a move. An immutable borrow can let another binding read the same string while the owner remains usable; `.clone()` creates independent owned contents when duplication is actually needed.
+
+**B:** This program compiles. `let reader = &elevations;` creates a shared reference, not a copied vector or a frozen snapshot. Creating that shared borrow does not require `mut`. The `mut` on `elevations` is needed for the later `.push()`, which changes the vector.
+
+The use that matters is `println!("{:?}", reader);`: it is the **last use of `reader`**. The borrow can end after that use, before `.push()`. The final print uses the owner, `elevations`, rather than `reader`. If a later statement used `reader` after the push, the shared borrow would span the mutation and conflict with it. A growing vector can relocate its allocation; the access rules prevent references from being used across incompatible changes.
+
+A Python assignment often gives another name access to the same object. Rust asks you to distinguish three intentions: transfer ownership, temporarily borrow access, or explicitly duplicate contents. `mut` answers a separate question: may this binding's value be modified?
+
+### R3 — named fields improve interpretation, not coordinate validation
+
+You correctly identified that `Coordinate` names `x` and `y`, and that valid coordinate ranges depend on spatial context. Tuple field access is `.0` and `.1`; `[0]` and `[1]` are array/vector indexing syntax.
+
+Named fields can be supplied in either textual order: `Coordinate { y: 2.0, x: 1.0 }` still associates the values with their field names. That is different from the **semantic axis order** question: does the data source use longitude/latitude, latitude/longitude, or easting/northing, and did we assign those meanings correctly?
+
+The struct does not enforce a CRS, axis meaning, units, or valid ranges. `Coordinate { x: 9000.0, y: -8127.0 }` is valid Rust because both values fit `f64`. Whether those numbers describe valid coordinates depends on information absent from the type. For your revision, state two unenforced assumptions explicitly and separate field order from axis meaning.
+
+### C1 — read the returned shape before writing the match
+
+Your attempt correctly starts with the three elevations and uses `.get()` followed by `match`. Your prediction that index `1` is present and index `5` is absent is correct. Rust vectors, like Python lists, use **zero-based indexing**: index `0` is the first item and index `1` is the second. For these valid nonnegative index requests, `.get()` handles absence without a bounds panic. Your prediction still needs that explicit panic explanation.
+
+Three terms to make the task concrete:
+
+- A **panic** is a runtime failure that interrupts the normal path of execution. Out-of-bounds `values[index]` can panic. It is different from a compiler error: here the program has not compiled, so it has not reached a runtime panic.
+- A **numeric sentinel** is an ordinary numeric value, such as `-9999`, assigned a special meaning like “missing.” Every consumer must know the convention, and the chosen number might also be a legitimate measurement.
+- **`Option`** represents presence or absence explicitly: `Some(...)` contains a value, and `None` contains none. `.get()` returns this shape rather than inventing a measurement for a missing position.
+
+Your vertical-datum answer is correct: safe collection access does not establish geospatial meaning or metadata.
+
+#### Compiler findings in your submitted file
+
+These line numbers refer to the unchanged [submitted attempt](refresher.rs), preserved below.
+
+| Location | Finding and consequence | What to work on |
+| --- | --- | --- |
+| Line 6, `fn main(index: i32)` | `E0580`: this executable's entry point must take no parameters. A normal Rust function can take arguments; `main` is the special starting point. | Restore `fn main()`. Define the exercise's index values inside its body. No command-line argument parsing or helper function is needed. |
+| Line 11, `.get(index)` | `E0277`: an `i32` cannot index this vector. An element index uses `usize`, an unsigned integer type used for sizes and positions. | Use a `usize` binding or let a literal's type be inferred by `.get()`. Do not add a cast just to hide the mismatch; the task only needs fixed indices `1` and `5`. |
+| Line 14, the `18.2` pattern | `E0308`: the match input is an `Option` containing a reference, not a floating-point measurement. | Match presence/absence first. In the present arm, bind a name to the contained reference and print that name. Handle `None` explicitly. |
+| Line 14, `elevation.index` | `E0609`: a `Vec` has no named field `index`; dot notation does not select the element at a variable's position. | Use the element already obtained from the present match arm. Re-indexing would defeat the purpose of handling the lookup result. |
+
+There is also an **assignment gap**: the submitted program does not yet perform both requested lookups. Once one lookup works, add the other and handle both alternatives explicitly for each.
+
+For **idiom**, `result` does not need `mut` because you never reassign it. The ending semicolon after this printing-only `match` is permitted; it is not the R1 return-value problem. Formatting already passes, so changing whitespace is not the route to resolving these errors.
+
+#### A different example: unpack presence before using the contents
+
+Before compiling this example, predict which message it prints and which branch introduces `name`:
+
+```rust
+fn main() {
+    let station_name: Option<&str> = Some("north");
+
+    match station_name {
+        Some(name) => println!("Station: {}", name),
+        None => println!("Station name is missing"),
+    }
+}
+```
+
+`Some(name)` is a **pattern**: if this alternative is present, it gives its contents the local name `name`. That name is available inside its arm. It is not a call that fetches a value or a test against a particular station name. `None` handles absence. Change the initializer to `None` only after recording a second prediction, then compare the behavior.
+
+In C1, `.get()` supplies the optional value. With elevations represented as `f64`, the result is `Option<&f64>`; the present arm receives a borrowed elevation. `println!` can display that reference directly, so explicit dereferencing is not needed for this task. Borrowing the element does not copy the vector or transfer its ownership.
+
+#### Original C1 attempt — preserved December 14, 2026
+
+This is a verbatim snapshot of the submitted file before revision, not a corrected solution. You may now revise `refresher.rs` while keeping this record of your first approach.
+
+```rust
+// Lesson 001 exercise scratchpad. Read workbook.md before starting.
+// Record predictions in the workbook before compiling or running.
+// Add the C1 exercise inside main. Keep the original attempt when revising.
+// This starter intentionally contains no exercise solution.
+
+fn main(index: i32) {
+    // C1: Write your elevation lookup exercise here.
+
+    let elevation = vec![12.5, 18.2, 9.7];
+
+    let mut result = elevation.get(index);
+
+    match result {
+        18.2 => println!("Elevation at index: {}: {}", index, elevation.index),
+        _ => println!("Error! Requested index ({}) is out of range", index),
+    };
+}
+```
+
+### Revision checkpoint before section 4
+
+Keep your original answers above. Add your revised reasoning here, rather than replacing it. Work on one compiler issue at a time and request another partial review if needed.
+
+1. **R1 revision:** Explain why valid multiplication was insufficient and name the function's required result type and its original body's result type.
+
+   > Write your revision here.
+
+2. **R2 revision:** Explain what invalidates `source` in A, what `mut` permits, and which exact statement ends the shared borrow's needed use in B.
+
+   > Write your revision here.
+
+3. **R3 and area revision:** Name two spatial assumptions the struct does not enforce, explain named-field order versus axis meaning, and distinguish compatible Rust types from compatible spatial units.
+
+   > Write your revision here.
+
+4. **C1 prediction revision — before compiling:** Explain zero-based positions and predict presence/absence and panic behavior for both requested lookups. Explain how `Option` differs from a numeric sentinel.
+
+   > Write your prediction here.
+
+5. **C1 code and observations:** Revise `refresher.rs` yourself; use the section 3 commands from the repository root. Record the actual diagnostics or output after each meaningful change and explain how they compare with your prediction. If compilation fails, stop before trying to run a binary.
+
+   ```text
+   Paste revised observations here.
+   ```
+
+**Stop here for review of these revisions before attempting G1–G6.** No complete C1 implementation or geometry answers have been supplied.
+
+### Checks performed for this partial review
+
+On December 14, 2026, with `rustc 1.98.1` and `rustfmt 1.9.0-stable`, compiled the submitted file using `rustc --edition 2024 <lesson-path>/refresher.rs -o <temporary-dir>/refresher`: compilation failed with `E0580`, `E0277`, `E0308`, and `E0609` as recorded above. No submitted executable was run. `rustfmt --edition 2024 --check <lesson-path>/refresher.rs` passed without modifying it. The station-name teaching example was separately compiled and checked for both present and absent states in temporary files; both behaved as described. This is evidence about the examples, not a completed student revision. No engine checks or performance measurements were needed.
 
 ## 4. G1–G6 — Resume the exact stopping exercise
 
@@ -353,18 +494,18 @@ Ask for review of Lesson 001 when ready. Your answers and code will be reviewed 
 
 ## Instructor review
 
-Pending student attempt. No assessment or completion has been recorded.
-
-Future feedback will be dated and reference R1–R3, C1, and G1–G6. It will distinguish correctness, Rust idiom, and systems/geospatial reasoning as relevant.
+Partial review dated December 14, 2026 is recorded in [section 3A](#3a-instructor-feedback-and-focused-review--december-14-2026), before the unattempted geometry exercise. R1–R3 and C1 require revision; G1–G6 remain unanswered and unreviewed. No lesson completion is recorded.
 
 ## Student revisions after review
 
-Leave original answers intact. Add question IDs and revised reasoning here after feedback.
+Leave original answers intact. For the December 14 partial review, use the labeled revision spaces in section 3A. This section remains available for later feedback.
 
 ## Resume record
 
-**Current next action:** Student begins the refresher and submits an attempt.  
-**Unresolved:** Review recall and code; all six historical geometry predictions await student answers.  
+**Current next action:** Student reads section 3A, adds R1–R3/area revisions, and revises C1 with predictions and observations; request another partial review before section 4.
+
+**Unresolved:** Expression return values; ownership versus mutation and borrowing; named fields versus spatial semantics; zero-based indices and `Option` patterns; a working C1 attempt. All six historical geometry predictions still await student answers.
+
 **Next lesson:** Not generated. After review, continue Unit 2 gradually with structured enum payloads and structs combined with enums.
 
 ## Refresher maintenance — December 10, 2026

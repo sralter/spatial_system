@@ -1,7 +1,7 @@
 # Lesson 005d — Explain and verify the complete full-scan path
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-11T16:45:26Z
+Last updated: 2026-12-14T21:11:45Z
 
 > **Sprint:** 005 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — draft assignment · **Handoff:** “Lesson 005d ready” — not granted
@@ -17,7 +17,9 @@ Last updated: 2026-12-11T16:45:26Z
 The completed [005a assessment](005a_provider_execution_contract.md#execution-assessment--2026-12-11)
 specifies the concrete execution/metadata/budget contract human-accepted on
 2026-12-11. [005b](005b_full_scan_table_provider.md) now implements the provider;
-its result acceptance remains pending. This dependent lesson remains unassigned.
+its result was human-accepted on 2026-12-14.
+[005c](005c_file_query_contract.md) now implements the fixed file-backed query;
+its result acceptance remains pending. This lesson remains unassigned.
 
 ## Objective
 

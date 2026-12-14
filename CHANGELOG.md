@@ -2,10 +2,20 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-11T16:45:26Z
+Last updated: 2026-12-14T21:11:45Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-14
+
+- Added the fixed [005c file-backed query](docs/sprints/005_local_source_sql/005c_file_query_contract.md)
+  after human acceptance of 005b. It shares bounds/schema validation and one typed
+  SQL aggregate with the in-memory route, preserves native metadata and propagates
+  source/budget errors. Added an explicit-path file_query example and moved query
+  unit tests to child files. All 52 library tests, strict Clippy and the four query
+  demonstrations pass; result acceptance remains pending. No new dependencies,
+  pruning, streaming or arbitrary-SQL interface.
 
 ## 2026-12-11
 

@@ -1,10 +1,10 @@
 # Sprint 005 — SQL over one local point-cloud source
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-11T16:45:26Z
+Last updated: 2026-12-14T21:11:45Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 3 — 005b result review · **Status:** 005a human-accepted; 005b implemented/checked; 005c–005d not started
+> **Phase:** 3 — 005c result review · **Status:** 005a/005b human-accepted; 005c implemented/checked; 005d not started
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Working execution branch:** `feature/005-local-source-sql`, created from locally integrated `main` at `04fa82b082b971536ca150969be84767ac663603` on 2026-12-11
 
@@ -77,15 +77,15 @@ supporting component instead of silently expanding a lesson.
 | ID | Topic | Tier | Status |
 |---|---|---|---|
 | 005a | [Provider/Send/execution assessment](005a_provider_execution_contract.md) | A | Human-accepted 2026-12-11 |
-| 005b | [Capped full-scan TableProvider](005b_full_scan_table_provider.md) | B | Implemented; 48 library tests pass; human result acceptance pending |
-| 005c | [Fixed file-backed aggregate](005c_file_query_contract.md) | B | Draft; human review pending |
+| 005b | [Capped full-scan TableProvider](005b_full_scan_table_provider.md) | B | Human-accepted 2026-12-14 |
+| 005c | [Fixed file-backed aggregate](005c_file_query_contract.md) | B | Implemented; 52 library tests and CLI/regression checks pass; human result acceptance pending |
 | 005d | [Full-scan reference review](005d_provider_verification_and_handoff.md) | B | Draft; human review pending |
 
 ## Assessed decisions and remaining review gates
 
 | Decision | Draft recommendation / entry gate |
 |---|---|
-| Physical execution | Accepted in 005a; implemented in 005b: synchronous eager fixture-scoped load during scan planning, then MemTable; one partition. 005b result review pending. |
+| Physical execution | Accepted in 005a; implemented in 005b: synchronous eager fixture-scoped load during scan planning, then MemTable; one partition. 005b human-accepted 2026-12-14. |
 | Limits | 005a selects <=10,000 actual rows and <=1,048,576 summed Arrow array bytes; check before retention. Transient/engine/global memory is outside this accounting. No silent truncation. |
 | Pushdown | Unsupported for all filters; exact residuals remain with DataFusion. Ignore unsafe early scan limit. |
 | Projection | Delegate established Arrow projection/order/zero-column row-count semantics. Test count-only and reordered projection. |
@@ -154,15 +154,14 @@ Each lesson's ready label requires its stated evidence and explicit human
 acceptance. The final lesson ready label also requires Sprint 005 acceptance:
 the full-scan result, projection/error behavior, native metadata meaning and
 materialization limits are accepted as the reference for the next optimization. Future implementation is still a separate instruction. The 005a label was
-granted on explicit human acceptance 2026-12-11. The remaining labels are
-ungranted; passing 005b checks does not establish human acceptance.
+granted on explicit human acceptance 2026-12-11 and 005b on 2026-12-14. The
+remaining labels are ungranted; passing 005c checks does not establish human acceptance.
 
 ## Next review action
 
-Review the [completed 005b provider/evidence](005b_full_scan_table_provider.md#lesson-005b-retrospective-phase-3--review)
-and [teaching walkthrough](005b_walkthrough.md), including its engine-practice
-assessment. Human result acceptance and a separate 005c instruction are still
-needed. The [005a assessment and companion](005a_provider_execution_contract.md)
-were accepted on 2026-12-11.
+Review the [completed 005c query/evidence](005c_file_query_contract.md#lesson-005c-retrospective-phase-3--review)
+and [teaching walkthrough](005c_walkthrough.md). 005b was explicitly accepted
+2026-12-14. Human result acceptance of 005c and a separate 005d instruction are
+still needed; this is not the final bundle closeout.
 The requested terminal SQL/Docker/Apple container workflow is deferred in the
 [backlog](../backlog.md#deferred-terminalcontainer-source-pointers--2026-12-11).

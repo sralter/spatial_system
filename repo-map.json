@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "bcac40fb8ab07f13c76381e29c1e6fd738bb24fc34a685da24fc53d1b332a54d",
+  "fingerprint": "cf7e2f46cafbbcac261f899d7b76eaccc4c30946561582f7b7f72326aa756a9e",
   "directories": {
     ".": [
       ".gitignore",
@@ -84,6 +84,7 @@
       "005b_full_scan_table_provider.md",
       "005b_walkthrough.md",
       "005c_file_query_contract.md",
+      "005c_walkthrough.md",
       "005d_provider_verification_and_handoff.md",
       "README.md"
     ],
@@ -107,6 +108,7 @@
       "README.md"
     ],
     "rust/spatial-core/examples": [
+      "file_query.rs",
       "filtered_query.rs",
       "first_query.rs",
       "generated_query.rs",
@@ -127,6 +129,12 @@
       "unit1_consolidation.rs",
       "unit1_notes.rs",
       "unit2_notes.rs"
+    ],
+    "rust/spatial-core/src/query": [
+      "tests.rs"
+    ],
+    "rust/spatial-core/src/query/tests": [
+      "source.rs"
     ],
     "rust/spatial-core/src/reader": [
       "tests.rs"
@@ -149,6 +157,16 @@
     ]
   },
   "symbols": {
+    "rust/spatial-core/examples/file_query.rs": [
+      [
+        "run",
+        12
+      ],
+      [
+        "main",
+        62
+      ]
+    ],
     "rust/spatial-core/examples/filtered_query.rs": [
       [
         "main",
@@ -264,87 +282,143 @@
     "rust/spatial-core/src/query.rs": [
       [
         "query_points",
-        22
+        24
       ],
       [
         "query_filtered_points",
-        59
+        64
       ],
       [
-        "tests.schema",
-        126
+        "query_filtered_source",
+        89
       ],
       [
-        "tests.batch",
-        134
+        "validate_bounds",
+        99
       ],
       [
-        "tests.assert_result",
-        145
+        "validate_filtered_schema",
+        113
       ],
       [
-        "tests.preserves_duplicates_in_aggregate",
+        "query_filtered_table",
+        137
+      ]
+    ],
+    "rust/spatial-core/src/query/tests.rs": [
+      [
+        "schema",
+        5
+      ],
+      [
+        "batch",
+        13
+      ],
+      [
+        "assert_result",
+        24
+      ],
+      [
+        "assert_result_with_tolerance",
+        28
+      ],
+      [
+        "preserves_duplicates_in_aggregate",
+        79
+      ],
+      [
+        "empty_table_has_zero_count_and_null_mean",
+        85
+      ],
+      [
+        "empty_batch_has_zero_count_and_null_mean",
+        91
+      ],
+      [
+        "aggregate_is_independent_of_batch_boundaries",
+        97
+      ],
+      [
+        "mismatched_batch_schema_is_an_error",
+        105
+      ],
+      [
+        "filtered_schema",
+        150
+      ],
+      [
+        "filtered_batch",
+        160
+      ],
+      [
+        "filtered_fixture_preserves_duplicates_and_batch_independence",
+        175
+      ],
+      [
+        "filtered_individual_faces_edges_corners_and_outside",
         191
       ],
       [
-        "tests.empty_table_has_zero_count_and_null_mean",
-        197
+        "filtered_asymmetric_bounds_bind_each_axis_in_order",
+        207
       ],
       [
-        "tests.empty_batch_has_zero_count_and_null_mean",
-        203
+        "filtered_degenerate_bounds_and_second_class",
+        220
       ],
       [
-        "tests.aggregate_is_independent_of_batch_boundaries",
-        209
+        "filtered_empty_inputs_and_selections",
+        258
       ],
       [
-        "tests.mismatched_batch_schema_is_an_error",
-        217
+        "filtered_rejects_invalid_bounds_even_without_batches",
+        280
       ],
       [
-        "tests.filtered_schema",
-        262
+        "filtered_rejects_incompatible_declared_schemas_without_batches",
+        306
       ],
       [
-        "tests.filtered_batch",
-        272
+        "filtered_accepts_unconstrained_schema_and_field_metadata",
+        339
       ],
       [
-        "tests.filtered_fixture_preserves_duplicates_and_batch_independence",
-        287
+        "filtered_propagates_batch_schema_mismatch",
+        359
+      ]
+    ],
+    "rust/spatial-core/src/query/tests/source.rs": [
+      [
+        "Source.new",
+        25
       ],
       [
-        "tests.filtered_individual_faces_edges_corners_and_outside",
-        303
+        "Source.table",
+        50
       ],
       [
-        "tests.filtered_asymmetric_bounds_bind_each_axis_in_order",
-        319
+        "Source as Drop.drop",
+        56
       ],
       [
-        "tests.filtered_degenerate_bounds_and_second_class",
-        333
+        "fixture",
+        62
       ],
       [
-        "tests.filtered_empty_inputs_and_selections",
-        371
+        "fixture_answers_match_independent_arithmetic_and_in_memory_batches",
+        97
       ],
       [
-        "tests.filtered_rejects_invalid_bounds_even_without_batches",
-        393
+        "source_queries_preserve_empty_inputs_batches_and_class_bytes",
+        158
       ],
       [
-        "tests.filtered_rejects_incompatible_declared_schemas_without_batches",
-        419
+        "invalid_source_bounds_are_rejected_before_scan_io",
+        202
       ],
       [
-        "tests.filtered_accepts_unconstrained_schema_and_field_metadata",
-        452
-      ],
-      [
-        "tests.filtered_propagates_batch_schema_mismatch",
-        472
+        "source_decode_change_and_budget_errors_never_become_empty_answers",
+        233
       ]
     ],
     "rust/spatial-core/src/reader.rs": [

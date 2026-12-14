@@ -1,23 +1,24 @@
 # Lesson 005c — Run the fixed aggregate over the registered source
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-11T16:45:26Z
+Last updated: 2026-12-14T21:15:51Z
 
 > **Sprint:** 005 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment · **Handoff:** “Lesson 005c ready” — not granted
+> **Phase:** 3 — implementation checked; human result review pending · **Handoff:** “Lesson 005c ready” — not granted
 
-**Requires:** Explicit human acceptance of 005b.
+**Requires:** Explicit human acceptance of 005b — satisfied 2026-12-14.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
 **Parent record:** [Bundle overview](README.md); [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
-**Working bundle branch / target:** `feature/005-local-source-sql` → `main`, created from integrated `main` on 2026-12-11. This lesson remains unassigned.
-**Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
+**Working bundle branch / target:** `feature/005-local-source-sql` → `main`, created from integrated `main` on 2026-12-11. Execution baseline: `deb23e29d45348de227ad32c4e042896b01550ad` plus this scoped diff.
+**Ownership:** Human approved completed 005b and the 005c assignment on 2026-12-14, explicitly waived their attempt and delegated implementation. Agent implements the query/demo/tests and teaching companion; human reviews the result.
 
 The completed [005a assessment](005a_provider_execution_contract.md#execution-assessment--2026-12-11)
 specifies the concrete execution/metadata/budget contract human-accepted on
 2026-12-11. [005b](005b_full_scan_table_provider.md) now implements the provider;
-its result acceptance remains pending. This dependent lesson remains unassigned.
+its result was human-accepted on 2026-12-14. Preparation below records the
+assignment; the retrospective records completed execution.
 
 ## Objective
 
@@ -134,10 +135,11 @@ source caching, remote paths, bindings and query-parameter CLI frameworks.
 
 ## Assumptions and handoff
 
-This lesson is a draft against context revision `d05055fdd96f62f936abc415759061b62d869af6`; upstream/API and
-preceding-sprint decisions must be rechecked at its entry gate. It claims no
-implementation, dependency installation, dataset generation, experiment or human
-acceptance. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
+The original assignment was drafted against context revision
+`d05055fdd96f62f936abc415759061b62d869af6`. Execution revalidated the accepted
+reader/provider at `deb23e29d45348de227ad32c4e042896b01550ad`. Actual scoped
+implementation and verification are recorded below; human result acceptance is
+pending. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
 apply; resolve missing prerequisites before dependent code. Optional questions and
 hints are assistance, not a compulsory solo attempt or examination.
 
@@ -147,4 +149,117 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 005c retrospective (Phase 3 — review)
 
-**Not started.**
+### Outcome and ownership
+
+Added `query_filtered_source(Arc<LocalPointTable>, Bounds3D, u8)` and the explicit
+`examples/file_query.rs` demonstration. Existing `query_filtered_points` keeps
+its signature and synthetic-metre contract. Both routes share private bounds/
+schema validation and one fixed typed SQL/binding/collection helper. Bounds are
+validated before scan I/O; construction of the supplied descriptor already did
+header I/O. No provider/decoder/dependency changes or arbitrary-SQL interface.
+
+Existing query tests moved from query.rs to `src/query/tests.rs` under the accepted
+005a design/testing rule. Four new source-path tests live in
+`src/query/tests/source.rs`; original finite exact cases retain zero tolerance.
+Only the tiny 302/3 mean uses the accepted absolute tolerance 1e-12 in native Z
+units. The human explicitly waived their attempt; no human implementation is
+attributed. The [005c walkthrough](005c_walkthrough.md) teaches this change.
+
+### Acceptance evidence
+
+| Criterion | Actual evidence |
+|---|---|
+| Independent source answers | `fixture_answers_match_independent_arithmetic_and_in_memory_batches`: main class-2 box 3 and 302/3; wider box 4 and 100.75; class 3 gives 1 and 102; disjoint/absent class 0/null; duplicate point 2 and 101; exact E boundary 1 and 101. The unfiltered five-row arithmetic 5/101 is checked through existing query_points, not a newly invented unfiltered source API. |
+| Shared API/batching | Every fixture request compared with independent explicit in-memory rows under one/two batch layouts. A 1025-row input crosses the reader's 1024-row batch boundary and agrees with split in-memory input; duplicates remain separate. All existing 48 library tests retained/passing. |
+| Empty/schema/null/class | Valid zero-point file gives one aggregate row, non-null Int64 point_count=0, nullable Float64 mean_z=null. Result names/types/nullability checked by the common assertion. Source class bytes 0 and 255 remain equality values. |
+| Validation/error behavior | All axes/min/max checked with NaN/infinities and reversed bounds after removing the opened source: Plan returned before scan I/O. Valid request then fails on missing source. Truncated source, changed source and actual 10,001-row ceiling errors remain failures, including an absent requested class; no partial/empty-success fallback. |
+| Metadata/source preservation | Original scales/offsets/declared count and absent CRS VLRs remain inspectable through retained Arc; source bytes unchanged. Example labels full/native/unknown units rather than claiming metres from the file. |
+| Application lifecycle | CLI success prints count 3/mean 100.66666666666667 and `complete result_rows=1`. Missing/truncated source and missing/extra arguments exit 1 with diagnostics and no result/completion. Existing three query examples retain accepted outputs. |
+
+### Verification — 2026-12-14
+
+Execution baseline `deb23e29d45348de227ad32c4e042896b01550ad` plus this scoped
+query/example/test/documentation diff. Two unrelated pre-existing coursework edits
+(refresher.rs and workbook.md) were preserved. During execution the human advanced
+HEAD to `eb6200148edb4dcf2617f76c6397ae06d9b3c497` with a coursework-only commit;
+ongoing coursework edits remained outside this implementation. Engine source was
+unchanged by that commit. The final CLI report identifies that later HEAD. macOS ARM64, Rust/Cargo 1.98.1;
+DataFusion 56.0.0, Arrow 60.2.0, las 0.11.2 and dev Tokio 1.54.1 unchanged.
+
+- `cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --locked --offline --jobs 2`:
+  **52 passed**, including four new source-query tests and all 48 prior tests;
+  Cargo reported 10.88 s compilation and 0.12 s test execution.
+- `cargo clippy --manifest-path rust/spatial-core/Cargo.toml --lib --tests --example file_query --locked --offline --jobs 2 -- -D warnings`:
+  passed (4.03 s reported). Changed-file rustfmt check passed with
+  `--edition 2024 --config skip_children=true` on query.rs, query/tests.rs,
+  query/tests/source.rs and examples/file_query.rs.
+- Ran `cargo run --manifest-path rust/spatial-core/Cargo.toml --example <name> --locked --offline --jobs 2`
+  for `write_reader_fixture`, `file_query`, `first_query`, `filtered_query` and
+  `generated_query`; file-based examples add `-- <explicit path>`.
+  First-query output 4/2; filtered-query 11/1; seeded-generator 1/71, matching
+  accepted 003d evidence. CLI error cases described above were also executed.
+
+A temporary smoke-check script initially expected an incorrect generated-query
+mean of 62.75. The program exited 0 with the correct accepted output 71; the
+script assertion failed. The expected value was corrected against the existing
+[003d evidence](../003_exact_filtering/003d_seeded_fixture_generator.md#lesson-003d-retrospective-phase-3--review),
+without changing production code or weakening an assertion, and the bounded
+smoke checks were rerun. Both unique fixture runs are retained rather than
+silently overwritten or deleted. No library test or Clippy failure occurred.
+
+The pre-existing macOS oversized `__eh_frame` linker warning remains. Local Beacon
+recall returned no matching memory after its approved SQLite retry; uploads stayed
+off. No dependency installs, new environment or downloads. The provider's 10,000
+row/1 MiB-accounting and source/identity limits remain unchanged. Exact demo
+provenance and final resource observations follow below.
+
+
+### Demo provenance and resources
+
+Final successful run: `20261214T210934Z-005c-766fb5e6`. Only the original version-1 synthetic
+fixture was generated; no retained existing source or real survey was read.
+
+- Raw immutable input: `data/raw/synthetic_reader/v1/20261214T210934Z-005c-766fb5e6/fixture.las` — 525 bytes.
+- SHA256: `caf667b71c55d22e3a11d0459733b644f6d9520859f2b6a102e897921d23e28c`; compared raw bytes before/after all commands,
+  unchanged.
+- Truncated working copy: `data/working/synthetic_reader/v1/20261214T210934Z-005c-766fb5e6/truncated.las` — original minus its final
+  byte, written separately with create-new semantics.
+- Ignored command/result report: `data/working/synthetic_reader/v1/20261214T210934Z-005c-766fb5e6/verification.json`.
+  Contains argument vectors, exit codes and bounded stdout for the explicit runs;
+  no source point dump, environment secrets or uploaded artifacts.
+- Prior smoke-script run `20261214T210834Z-005c-0fa1c3a6` is also retained;
+  its generated-query expectation error is described above.
+
+Existing package target grew from 6,024,680 to 7,656,700 KiB (+1,632,020 KiB,
+about 1.56 GiB) while compiling/running the five example targets. Existing Cargo
+registry stayed 213,452 KiB; rounded free disk fell from 156 to 155 GiB. These
+observations remain within the accepted <=6 GiB target / <=2 GiB cache growth
+and >=3 GiB free-space stop conditions; they are disk observations, not peak RAM
+or performance claims. Two Cargo build jobs and existing caches/target were used.
+Unit-test inputs were task-owned temporary files with collision-safe creation and
+owner cleanup; raw/working demonstration runs remain ignored and retained.
+
+### Final documentation checks
+
+All 163 checked local Markdown links/heading anchors resolve. The refreshed
+repository map passes its freshness check with no parse warnings; scoped rustfmt
+and `git diff --check` pass. A comparison with the starting source confirms all
+14 original query test functions remain in their child file. Older 002b/003b
+teaching companions received dated navigation notes for that move; one stale 003a
+heading link was corrected. No `.gitignore`, policy, dependency or coursework
+file was edited by this implementation.
+
+### Gaps and next
+
+The demo uses one fixed native-coordinate box/class and accepts only an explicit
+source path. A supplied file is not automatically known to use the fixture's
+external synthetic metre frame. CLI zero/null formatting was not separately
+exercised with an empty file; library zero/null behavior was checked through the
+real source query. No pruning, scalable streaming, automatic CRS conversion,
+real-data performance, external client/protocol support, hard global memory bound
+or atomic snapshot guarantee is added.
+
+005c implementation/checks are complete; human result acceptance is pending and
+its ready label is not granted. Review the code, evidence and walkthrough before
+separately assigning 005d. Sprint 005 final acceptance remains open. No commit,
+push, merge or dependent-lesson implementation was performed by the agent.

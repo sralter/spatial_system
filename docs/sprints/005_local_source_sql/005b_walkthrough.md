@@ -1,13 +1,14 @@
 # Lesson 005b walkthrough — A local point-cloud table inside DataFusion
 
 Created: 2026-12-11T16:47:18Z
-Last updated: 2026-12-11T16:47:18Z
+Last updated: 2026-12-14T21:11:45Z
 
 The human accepted the 005a assessment/walkthrough and approved/delegated 005b on
 2026-12-11. This companion follows the completed
 [provider](../../../rust/spatial-core/src/source.rs) and its
 [tests](../../../rust/spatial-core/src/source/tests.rs). No solo human attempt
-occurred. The implementation is checked; human result acceptance is pending.
+occurred. The implementation was checked at that checkpoint. The human explicitly accepted
+005b on 2026-12-14 and approved/delegated [005c](005c_file_query_contract.md).
 
 Source context: `3786d7cb4c735a3597c561a94c2e96141d12677f` on
 `feature/005-local-source-sql`, plus this uncommitted provider/test/documentation
@@ -326,5 +327,5 @@ an extra acceptance examination.
 Running the documented Cargo test/Clippy commands compiles and writes artifacts
 to the existing target. Tests create/delete their own temporary synthetic files.
 There is no reason to inspect retained survey data or start containers to review
-this lesson. After human acceptance of the completed 005b result, a separate 005c
-instruction can add the fixed file-backed query entry and demonstration.
+this lesson. Human acceptance and the separate 005c instruction were provided on
+2026-12-14; the [005c walkthrough](005c_walkthrough.md) explains the next change.
