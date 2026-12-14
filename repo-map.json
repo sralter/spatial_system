@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "cf7e2f46cafbbcac261f899d7b76eaccc4c30946561582f7b7f72326aa756a9e",
+  "fingerprint": "6a49d0391241624fde57a22657f5081210d1bc63c8837a1b99d2f534978b54ef",
   "directories": {
     ".": [
       ".gitignore",
@@ -86,6 +86,7 @@
       "005c_file_query_contract.md",
       "005c_walkthrough.md",
       "005d_provider_verification_and_handoff.md",
+      "005d_walkthrough.md",
       "README.md"
     ],
     "docs/sprints/006_selective_copc": [
@@ -114,6 +115,9 @@
       "generated_query.rs",
       "read_points.rs",
       "write_reader_fixture.rs"
+    ],
+    "rust/spatial-core/examples/file_query": [
+      "tests.rs"
     ],
     "rust/spatial-core/examples/read_points": [
       "tests.rs"
@@ -159,12 +163,30 @@
   "symbols": {
     "rust/spatial-core/examples/file_query.rs": [
       [
-        "run",
+        "query_source",
         12
       ],
       [
+        "run",
+        55
+      ],
+      [
         "main",
-        62
+        65
+      ]
+    ],
+    "rust/spatial-core/examples/file_query/tests.rs": [
+      [
+        "Source.new",
+        8
+      ],
+      [
+        "Source as Drop.drop",
+        45
+      ],
+      [
+        "empty_source_and_empty_selection_report_zero_null_and_one_result_row",
+        51
       ]
     ],
     "rust/spatial-core/examples/filtered_query.rs": [
@@ -570,79 +592,79 @@
     "rust/spatial-core/src/source/tests.rs": [
       [
         "Source.new",
-        25
+        27
       ],
       [
         "Source as Drop.drop",
-        52
+        54
       ],
       [
         "fixture",
-        58
+        60
       ],
       [
         "context",
-        99
+        101
       ],
       [
         "values",
-        103
+        105
       ],
       [
         "full_load_preserves_rows_batches_metadata_and_source",
-        120
+        122
       ],
       [
         "delegated_projection_plan_outlives_provider_and_source",
-        175
+        177
       ],
       [
         "zero_column_projection_preserves_five_rows_and_invalid_projection_errors",
-        194
+        196
       ],
       [
         "real_sql_repeats_count_and_residual_filter_with_limit",
-        217
+        219
       ],
       [
         "grouping_and_join_keep_sql_duplicate_semantics",
-        251
+        253
       ],
       [
         "engine_discovery_and_explain_preserve_the_provider_contract",
-        311
+        313
       ],
       [
         "zero_point_table_keeps_typed_schema_and_empty_partition",
-        360
+        368
       ],
       [
         "every_filter_is_unsupported",
-        397
+        405
       ],
       [
         "actual_row_and_array_byte_ceilings_reject_prefix_and_allow_equality",
-        414
+        422
       ],
       [
         "production_row_ceiling_cannot_be_bypassed_by_projection_or_limit",
-        446
+        454
       ],
       [
         "truncated_source_never_produces_a_successful_plan_or_prefix",
-        457
+        465
       ],
       [
         "changed_or_removed_source_is_an_error_before_scan",
-        477
+        485
       ],
       [
         "same_stamp_does_not_hide_changed_coordinate_metadata",
-        500
+        508
       ],
       [
         "open_preserves_missing_malformed_and_unsupported_failures",
-        523
+        531
       ]
     ],
     "rust/spatial-core/src/tools/mod.rs": [],

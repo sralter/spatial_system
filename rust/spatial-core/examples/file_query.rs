@@ -9,13 +9,8 @@ use datafusion::arrow::array::{Array, Float64Array, Int64Array};
 use spatial_core::query::{Bounds3D, query_filtered_source};
 use spatial_core::source::LocalPointTable;
 
-async fn run() -> Result<(), Box<dyn Error>> {
-    let mut arguments = std::env::args_os().skip(1);
-    let path = arguments.next().ok_or("usage: file_query <source.las>")?;
-    if arguments.next().is_some() {
-        return Err("usage: file_query <source.las>".into());
-    }
-    let source = Arc::new(LocalPointTable::open(Path::new(&path))?);
+async fn query_source(path: &Path, output: &mut impl Write) -> Result<(), Box<dyn Error>> {
+    let source = Arc::new(LocalPointTable::open(path)?);
     // Native coordinates, from the independent synthetic fixture recipe in 004a.
     let bounds = Bounds3D {
         min: [1000.0, -2000.0, 100.0],
@@ -25,7 +20,6 @@ async fn run() -> Result<(), Box<dyn Error>> {
     if results.iter().map(|batch| batch.num_rows()).sum::<usize>() != 1 {
         return Err("expected one aggregate result row".into());
     }
-    let mut output = std::io::stdout().lock();
     writeln!(
         output,
         "scan=full frame=native_xyz units=unknown crs_records={} classification=2",
@@ -58,6 +52,15 @@ async fn run() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+async fn run() -> Result<(), Box<dyn Error>> {
+    let mut arguments = std::env::args_os().skip(1);
+    let path = arguments.next().ok_or("usage: file_query <source.las>")?;
+    if arguments.next().is_some() {
+        return Err("usage: file_query <source.las>".into());
+    }
+    query_source(Path::new(&path), &mut std::io::stdout().lock()).await
+}
+
 #[tokio::main(flavor = "multi_thread", worker_threads = 2)]
 async fn main() {
     if let Err(error) = run().await {
@@ -65,3 +68,7 @@ async fn main() {
         std::process::exit(1);
     }
 }
+
+#[cfg(test)]
+#[path = "file_query/tests.rs"]
+mod tests;

@@ -3,8 +3,10 @@ use std::io::{Cursor, Write};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use datafusion::arrow::array::{Array, Float64Array, Int64Array, StringArray, UInt8Array};
+use datafusion::common::tree_node::TreeNode;
 use datafusion::logical_expr::{TableProviderFilterPushDown, col, lit};
 use datafusion::physical_plan::collect;
+use datafusion::physical_plan::filter::FilterExec;
 use datafusion::prelude::{SessionConfig, SessionContext};
 
 // Independent expected coordinates from the raw-integer table in Lesson 004a.
@@ -344,16 +346,22 @@ async fn engine_discovery_and_explain_preserve_the_provider_contract() {
         .collect()
         .await
         .unwrap();
-    assert!(explain.iter().any(|batch| {
-        batch
-            .column(1)
-            .as_any()
-            .downcast_ref::<StringArray>()
+    assert!(explain.iter().any(|batch| batch.num_rows() > 0));
+    let plan = context
+        .sql("SELECT x FROM points WHERE x > 1001")
+        .await
+        .unwrap()
+        .create_physical_plan()
+        .await
+        .unwrap();
+    assert!(
+        plan.exists(|node| Ok(node.downcast_ref::<FilterExec>().is_some()))
             .unwrap()
-            .iter()
-            .flatten()
-            .any(|plan| plan.contains("FilterExec"))
-    }));
+    );
+    assert!(
+        plan.exists(|node| Ok(node.name() == "DataSourceExec"))
+            .unwrap()
+    );
 }
 
 #[tokio::test]

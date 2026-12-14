@@ -2,12 +2,19 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-14T21:11:45Z
+Last updated: 2026-12-14T21:31:23Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-14
+
+- Completed [005d's full-scan reference verification](docs/sprints/005_local_source_sql/005d_provider_verification_and_handoff.md)
+  after human acceptance of 005c: mapped contracts to evidence, strengthened the
+  actual residual-plan check and covered zero/null example output. All 52 library
+  and three example tests, strict scoped lint/formatting and six-example demos
+  pass. Documented same-source COPC and resource/identity limits; final result and
+  Sprint 005 acceptance remain pending. Core query/provider APIs and limits are unchanged.
 
 - Added the fixed [005c file-backed query](docs/sprints/005_local_source_sql/005c_file_query_contract.md)
   after human acceptance of 005b. It shares bounds/schema validation and one typed

@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-14T21:13:02Z
+Last updated: 2026-12-14T21:31:23Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -13,7 +13,9 @@ in human-accepted 004b. 004c adds checked metadata/path behavior and explicit lo
 examples; final Sprint 004 was human-accepted on 2026-12-11.
 [Sprint 005](../../docs/sprints/005_local_source_sql/README.md) now adds the checked
 005b local TableProvider, human-accepted on 2026-12-14. 005c adds the checked fixed
-file-backed application query; its result review is pending. Pruning is not delivered.
+file-backed application query, human-accepted on 2026-12-14. 005d now records
+the checked full-scan reference; its result/final Sprint 005 acceptance is pending.
+Pruning is not delivered.
 
 ## Local reader contract
 
@@ -185,6 +187,28 @@ arguments exit nonzero, emit diagnostics on stderr and omit completion/results.
 [005c evidence](../../docs/sprints/005_local_source_sql/005c_file_query_contract.md#lesson-005c-retrospective-phase-3--review)
 and its [walkthrough](../../docs/sprints/005_local_source_sql/005c_walkthrough.md)
 record the actual demo, independent arithmetic, errors and retained limitations.
+
+## Full-scan reference checkpoint
+
+[005d](../../docs/sprints/005_local_source_sql/005d_provider_verification_and_handoff.md#lesson-005d-retrospective-phase-3--review)
+maps each contract to current source/tests and actual demonstrations. Its
+[walkthrough](../../docs/sprints/005_local_source_sql/005d_walkthrough.md) explains
+the reference's scope and remaining gates. All 52 library tests plus two reader
+example tests and one file-query example test pass. The residual check inspects a
+real physical FilterExec; the new example test confirms zero/null completion for
+both zero input and empty selection. CLI behavior and public APIs are unchanged.
+
+```sh
+cargo test --manifest-path rust/spatial-core/Cargo.toml --lib --example read_points --example file_query --locked --offline --jobs 2 -- --test-threads=1
+```
+
+Serial test execution avoids the known reader-example temporary-name collision;
+that helper remains unfixed. The retained new demo verifies 2/2/1 reader batches,
+the expected fixed aggregate, unchanged source and nonzero truncated-source exits.
+This reference scans accepted declared plain-LAS rows. A later COPC optimization
+needs its own same-source full-scan mode and independent expectations; this
+checkpoint adds no COPC decoder, pruning or production streaming guarantee.
+Human final Sprint 005 acceptance remains pending.
 
 ## Seeded point-cloud generator
 

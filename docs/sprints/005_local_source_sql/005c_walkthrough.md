@@ -1,12 +1,14 @@
 # Lesson 005c walkthrough — One fixed query, two point sources
 
 Created: 2026-12-14T21:14:24Z
-Last updated: 2026-12-14T21:14:24Z
+Last updated: 2026-12-14T21:31:23Z
 
 The human approved completed 005b, approved the 005c assignment and explicitly
 waived their implementation attempt on 2026-12-14. This companion explains the
 implemented query/demo and its checks. It does not establish human understanding
-or acceptance of the completed result; that review remains pending.
+or acceptance of the completed result by itself. The human subsequently
+accepted 005c on 2026-12-14 and approved/delegated
+[005d](005d_provider_verification_and_handoff.md).
 
 Source context: implementation began at `deb23e29d45348de227ad32c4e042896b01550ad`
 on `feature/005-local-source-sql`, with unrelated coursework edits present. During
@@ -273,5 +275,7 @@ or other-platform result is established by these small tests.
 For a read-only review, inspect the new public function, then the common helper's
 seven bindings, then the fixture-answer and invalid-before-I/O tests. Reading
 source does not generate data; the Cargo commands above do compile/write. Human
-acceptance of completed 005c remains pending. 005d's final full-scan reference
-review and Sprint 005 closeout are separate work, not implied by these checks.
+acceptance of completed 005c and the separate 005d instruction were given on
+2026-12-14. The [005d walkthrough](005d_walkthrough.md) records the final checks
+and closes the example zero/null formatting gap noted above. Sprint 005 final
+result acceptance remains separate from the historical checks in this lesson.

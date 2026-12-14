@@ -1,10 +1,10 @@
 # Lesson 005c — Run the fixed aggregate over the registered source
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-14T21:15:51Z
+Last updated: 2026-12-14T21:31:23Z
 
 > **Sprint:** 005 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implementation checked; human result review pending · **Handoff:** “Lesson 005c ready” — not granted
+> **Phase:** 3 — human-accepted 2026-12-14 · **Handoff:** “Lesson 005c ready” — granted
 
 **Requires:** Explicit human acceptance of 005b — satisfied 2026-12-14.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -259,7 +259,13 @@ real source query. No pruning, scalable streaming, automatic CRS conversion,
 real-data performance, external client/protocol support, hard global memory bound
 or atomic snapshot guarantee is added.
 
-005c implementation/checks are complete; human result acceptance is pending and
-its ready label is not granted. Review the code, evidence and walkthrough before
-separately assigning 005d. Sprint 005 final acceptance remains open. No commit,
-push, merge or dependent-lesson implementation was performed by the agent.
+At the original 005c checkpoint, result/final bundle acceptance was pending.
+The agent made no commit, push, merge or dependent-lesson implementation in that pass.
+
+### Human acceptance — 2026-12-14
+
+The human explicitly accepted completed 005c, approved the 005d plan and delegated
+its execution. This grants the 005c ready label and its dependency gate.
+[005d](005d_provider_verification_and_handoff.md) records final reference checks;
+its new result and final Sprint 005 acceptance remain pending. The prior
+CLI-zero-formatting gap above is closed by 005d's example-output test.
