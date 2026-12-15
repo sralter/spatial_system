@@ -2,10 +2,20 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-14T21:37:49Z
+Last updated: 2026-12-15T22:11:18Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-15
+
+- Executed the delegated [006a COPC selection assessment](docs/sprints/006_selective_copc/006a_copc_selection_contract.md);
+  human review pending. Setup change: Spatial Core now builds `las` with its `laz`
+  feature and adds dev-dependencies copc-rs 0.5.0 and `las` 0.9.5 (pinned because
+  copc-rs fails against later 0.9.x). Added a synthetic COPC fixture generator and
+  read-only probes; [ADR 0003](docs/decisions/0003-copc-rs-conservative-candidate-reader.md)
+  proposes the reader. The 005 reader still rejects COPC input and all 52 library
+  tests pass. No pruning provider or query behavior change.
 
 ## 2026-12-14
 

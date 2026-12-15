@@ -1,12 +1,12 @@
 # Sprint 006 — Conservative COPC candidate pruning
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-15T22:11:18Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 1 — human-oriented draft · **Status:** Not started; no implementation delegated
+> **Phase:** 2 — execution · **Status:** 006a delegated (attempt waived) and executed 2026-12-15; human review pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
-> **Planned execution branch:** `feature/006-selective-copc`
+> **Execution branch:** `feature/006-selective-copc`, from `main` at `7b14fd8` (Sprint 005 integrated)
 
 ## North star
 
@@ -76,7 +76,7 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) | A | Draft; human review pending |
+| 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) · [walkthrough](006a_walkthrough.md) | A | Assessment executed by agent; human review pending |
 | 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) | B | Draft; human review pending |
 | 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) | B | Draft; human review pending |
 
@@ -84,11 +84,11 @@ supporting component instead of silently expanding a lesson.
 
 | Decision | Draft recommendation / entry gate |
 |---|---|
-| Reader | Inspect a released COPC-capable library; distinguish copc-rs from 360-geo copc-streaming. Use public hierarchy/selection APIs. |
-| Fixture | One valid tiny multichunk COPC source with analytic rows and actual observable layout; agree on writer/converter costs and provenance before creating it. |
-| Predicate subset | Direct finite XYZ lower/upper comparisons and proved positive conjunctions; unsupported OR/NOT/casts/functions fall back. |
+| Reader | **Proposed (006a):** copc-rs 0.5.0 with `las` pinned `=0.9.5`; `las 0.11.2`+`laz` independent baseline; panics caught — [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md). |
+| Fixture | **Generated (006a):** synthetic v1, 10 rows in 4 chunks incl. root and a face point; [layout and expected queries](006a_copc_selection_contract.md#7-fixture-v1-and-independent-expectations). |
+| Predicate subset | **Proposed from observed DataFusion 56 forms:** finite `x/y/z >=`/`<=` Float64 literals Inexact; everything else Unsupported ([006a §4](006a_copc_selection_contract.md#4-expression-subset-from-actual-datafusion-56-plans)). |
 | Correctness | Conservative native bounds, all-resolution record coverage, Inexact support and retained exact residual; class remains residual. |
-| Evidence | Independent answers plus same-source full scan; a real skipped-work signal defined by layer. No physical-I/O claim from plan counters. |
+| Evidence | **Proposed:** planned decode count (`size_hint`) and decoder-requested bytes via a counting `Read`; neither is disk I/O ([006a §6](006a_copc_selection_contract.md#6-skipped-work-signals-by-layer)). |
 
 Relevant primary background is the [COPC specification](https://copc.io/);
 release/API choices and geometry/numeric behavior remain assessment questions.
@@ -153,7 +153,14 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 ## Next review action
 
-Review the first assessment lesson and revise proposed decisions before kickoff.
-For later bundles, first accept the actual prerequisite sprint and recheck this
-draft against its delivered code. This is the human attempt's preparation material,
+**2026-12-15:** Human reviews executed 006a: its
+[proposed contract and open choices](006a_copc_selection_contract.md#8-open-choices-for-the-human),
+[ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md) and the
+[walkthrough](006a_walkthrough.md). After explicit acceptance, refresh the 006b/006c
+drafts from the accepted contract before assigning 006b. No commit, push or merge
+has been made.
+
+Original planning note: review the first assessment lesson and revise proposed
+decisions before kickoff. For later bundles, first accept the actual prerequisite
+sprint and recheck this draft against its delivered code. This is the human attempt's preparation material,
 not an agent-only work order or a claim that the future system already exists.
