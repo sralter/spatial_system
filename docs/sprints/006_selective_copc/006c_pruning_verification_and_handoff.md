@@ -1,17 +1,17 @@
 # Lesson 006c — Prove full-scan equivalence and explain skipped work
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-16T23:23:27Z
 
 > **Sprint:** 006 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment · **Handoff:** “Lesson 006c ready” — not granted
+> **Phase:** 1 — draft assignment, refreshed from accepted 006a on 2026-12-16 · **Handoff:** “Lesson 006c ready” — not granted
 
 **Requires:** Explicit human acceptance of 006b.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
 **Parent record:** [Bundle overview](README.md); [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
-**Planned implementation branch / target:** `feature/006-selective-copc` → `main`, created only at kickoff after prerequisite integration is separately authorized/completed.
+**Working branch / merge target:** `feature/006-selective-copc` → `main` (exists; created from `main` at `7b14fd8`).
 **Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
 
 ## Objective
@@ -31,13 +31,17 @@ was actually skipped; timing advantages belong to Sprint 007.
 
 ## Context walkthrough — review three sources of evidence
 
-Read the accepted COPC fixture recipe/identity and independent row table; then
+Read the accepted fixture v1 recipe and identity, and its independent row and
+query tables ([006a §7](006a_copc_selection_contract.md#7-fixture-v1-and-independent-expectations)); then
 read the full-scan reference path; finally read the selective adapter and provider's
 filter-support result. Do not take agreement between two paths sharing a decoder
-as independent proof of every decoder behavior. The analytic fixture is essential.
+as independent proof of every decoder behavior. The analytic fixture is essential,
+and the project's `las 0.11` + `laz` full scan is the accepted independent decoder
+(ADR 0003).
 
-Inspect all-level traversal and the relationship between page entries and point
-chunks using the selected reader's source/documentation. Confirm current code does
+006a already inspected copc-rs 0.5.0's all-level traversal and node test
+(`reader.rs`); recheck only if the version changed, and confirm 006b calls
+`LodSelection::All`. Confirm current code does
 not use a display-resolution helper, maximum-level shortcut or point cap as an
 analytical success mode. Review every “Exact” return; the accepted first adapter
 should retain Inexact spatial selection and an exact residual.
@@ -45,9 +49,12 @@ should retain Inexact spatial selection and an exact residual.
 ## Approach and alternatives
 
 Build a criterion-to-case matrix, reusing 006b's tests. Cover ordinary/disjoint/
-whole-source boxes, all six touching faces, a point-sized box, another class,
-duplicates, unsupported expression shapes and an actual read/decode failure. Include
-any quantization/axis-asymmetry case required by the source's bounds contract.
+whole-source boxes, touching faces, a point-sized box, another class (6),
+duplicates (a1/a2), unsupported expression shapes and an actual read failure.
+Fixture v1 has a point on one shared face only (f1 at x = 1008); the other five
+faces need either synthetic node-test cases or a reviewed fixture v2, decided at
+assignment. Include a bound that is not a multiple of the 0.25 scale to exercise
+raw rounding.
 
 For the tiny known dataset, compare row occurrences as a multiset where ordering
 is not promised, then compare count and mean. Sorting for this test is acceptable;
@@ -58,9 +65,11 @@ No arbitrary row identifier needs to be added to the engine schema.
 Run a deliberately selective case where the inspected fixture actually contains
 irrelevant point-bearing candidates, and a whole-source case that should retain
 all candidates. A no-match query can still read metadata/hierarchy pages. Report
-“zero point chunks selected” separately from “zero physical bytes read.” If only
-emitted-candidate rows are observable, name that counter honestly and do not infer
-compressed read sizes or OS disk traffic.
+“zero point chunks selected” separately from “zero physical bytes read.” The
+accepted signals are planned decodes (`PointIter::size_hint`) and bytes requested
+by the decoder through a counting `Read`; neither is OS disk traffic. Returned
+candidate rows are not a skip signal (they equalled exact rows on fixture v1).
+006a's reference figures: Q1/Q2/Q5 planned 7, 8 and 4 of 10 decodes.
 
 ## Sketches — a useful evidence table
 
@@ -77,7 +86,7 @@ remaining concern; an EXPLAIN label alone is not the missing observation.
 
 ## Human review route and debugging hints
 
-Explain why a touching chunk stays, why a chunk containing a class-3 point may
+Explain why a touching chunk stays, why a chunk containing a class-6 point may
 still be read for a class-2 query, and why an unsupported OR must not narrow the
 candidate set. Trace one expected match from its source record through candidate
 selection to the exact residual. Then trace one false-positive candidate that is
@@ -117,8 +126,9 @@ reader replacement, CI/benchmark frameworks and automatic future implementation.
 
 ## Assumptions and handoff
 
-This lesson is a draft against context revision `d05055fdd96f62f936abc415759061b62d869af6`; upstream/API and
-preceding-sprint decisions must be rechecked at its entry gate. It claims no
+This lesson was refreshed on 2026-12-16 against accepted 006a; it must be rechecked
+against delivered 006b at its entry gate. Scope stays single-page hierarchies and
+fixture v1 (ADR 0003). It claims no
 implementation, dependency installation, dataset generation, experiment or human
 acceptance. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
 apply; resolve missing prerequisites before dependent code. Optional questions and

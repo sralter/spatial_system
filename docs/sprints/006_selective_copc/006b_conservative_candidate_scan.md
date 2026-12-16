@@ -1,17 +1,17 @@
 # Lesson 006b — Connect safe candidate selection to exact residual filtering
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-16T23:23:27Z
 
 > **Sprint:** 006 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment · **Handoff:** “Lesson 006b ready” — not granted
+> **Phase:** 1 — draft assignment, refreshed from accepted 006a on 2026-12-16 · **Handoff:** “Lesson 006b ready” — not granted
 
-**Requires:** Explicit human acceptance of 006a.
+**Requires:** Explicit human acceptance of 006a — **met 2026-12-16** ([contract](006a_copc_selection_contract.md#assessment-result--accepted-contract-for-006b), [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md)).
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
 **Parent record:** [Bundle overview](README.md); [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
-**Planned implementation branch / target:** `feature/006-selective-copc` → `main`, created only at kickoff after prerequisite integration is separately authorized/completed.
+**Working branch / merge target:** `feature/006-selective-copc` → `main` (exists; created from `main` at `7b14fd8`).
 **Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
 
 ## Objective
@@ -31,28 +31,50 @@ chooses which source records might need to reach it.
 
 ## Context walkthrough — inspect actual contracts before editing
 
-Read accepted 006a's expression/reader worksheet and the implemented Sprint 005
-provider. Locate `supports_filters_pushdown`, scan input expressions, projection
-handling, source opening and materialization ceiling. A proposed `src/copc.rs`
-module may own the reader-specific candidate adapter; provider changes stay in
-`src/source.rs`. Use actual accepted paths, not placeholder packages.
+Read accepted 006a's [contract](006a_copc_selection_contract.md#assessment-result--accepted-contract-for-006b)
+(§1–§7) and the implemented Sprint 005 provider in `src/source.rs`:
+`LocalPointTable::open`, `load_batches` (row ceiling `MAX_MATERIALIZED_ROWS`, Arrow
+byte ceiling `MAX_ARRAY_BYTES`) and `scan`, which currently ignores `_filters` and
+`_limit`. `LocalPointTable` does not override `supports_filters_pushdown`, so every
+filter is Unsupported today. `LocalPointReader::open` (`src/reader.rs`) rejects
+COPC with `NotImplemented`; keep that behavior. A proposed `src/copc.rs` module may
+own the copc-rs adapter; provider changes stay in `src/source.rs`.
 
-Inspect the engine's optimized expressions passed to scan. A parameterized SQL
-comparison may arrive with a bound literal, a cast or another shape. Support only
-forms whose semantics are proved here; do not parse formatted SQL text or match
-Debug strings. This is an expression-tree visitor over a small typed subset,
-not a new SQL parser.
+The forms DataFusion 56 offers are already observed (006a §4): top-level `AND` is
+split, integer literals arrive as `Float64`, `BETWEEN`, reversed operands and
+`NOT (x < c)` are normalized to `col >=/<= lit`, while `OR`, casts and arithmetic
+arrive unchanged. Match only `col(x|y|z) >= lit Float64(finite)` and
+`col(x|y|z) <= lit Float64(finite)`; do not parse formatted SQL text or match
+Debug strings. This is an expression-tree match over a small typed subset, not a
+new SQL parser. Re-run `probe_filter_pushdown` if the DataFusion version changes.
 
 ## Approach and alternatives
 
-Prefer the selected reader's existing candidate selection. Pass accepted native
-bounds and the verified all-resolution policy; decode resulting point batches with
-the accepted metadata/schema/error contract. Keep the same-source full-scan mode
-as the reference, under the same application ceilings and query request.
+Use copc-rs 0.5.0's existing selection: `CopcReader::points(LodSelection::All,
+BoundsSelection::Within(bounds))`, or `BoundsSelection::All` when no bound was
+extracted. Fill unbounded sides with the root cube and clamp every bound into it
+before calling `points()` (a literal such as `1e12` otherwise fails with
+`InvalidInverseTransform`). No special case is needed for min > max. Keep a
+same-source full-scan mode (`BoundsSelection::All`) as the reference, under the same
+application ceilings, and build the 005 schema/metadata contract from the COPC
+header.
+
+Ownership and errors follow 006a §1 and §5: open the reader, create the `PointIter`
+and drain it inside one synchronous function (as `load_batches` does), never across
+`.await`. Run the iteration under `catch_unwind(AssertUnwindSafe(..))` and turn a
+panic into `DataFusionError::Execution`. Turn `new`/`points()` errors into
+`External`. Add a static `Send` assertion for the reader type, which 006a did not
+compile-check. Accept single-page hierarchies only (ADR 0003 risk).
+
+Dependency setup: copc-rs and `las09` (`las =0.9.5`) move from dev-dependencies to
+dependencies. They are already cached, so the change needs no download, but it
+changes the library's dependency tree.
 
 Return Inexact for a filter that actually contributes safe candidate pruning, not
-Exact. Return Unsupported for the rest. The response vector must correspond in
-order and length to input filters. Retain DataFusion residual evaluation; false
+Exact. Return Unsupported for the rest, including `>`, `<`, `=`, non-finite
+literals (NaN would drop rows; 006a §4) and `classification`. The response vector
+must correspond in order and length to input filters, and the function must be
+pure: DataFusion called it twice per planning. Retain DataFusion residual evaluation; false
 positives and another class must not leak into the aggregate. Even if a reader
 claims exact point filtering, this first task does not upgrade that promise without
 separate numeric/boundary evidence and agreement.
@@ -82,10 +104,11 @@ scan:
 ```
 
 Start with one direct x lower bound, then upper bound, then another axis, then
-accepted AND. Intersecting necessary constraints is safe; interpreting an arbitrary
-OR as that intersection is not. If constraints are contradictory, decide whether
-to emit an empty typed scan only after proving the contradiction under the same
-finite comparison semantics. A safe initial fallback is full scan plus residual.
+several filters on one side (take the maximum lower and minimum upper).
+Intersecting necessary constraints is safe; interpreting an arbitrary OR as that
+intersection is not. Contradictory bounds need no special case: copc-rs returns
+zero rows after decoding a few overlapping nodes (observed in 006a). The safe
+fallback is full scan plus residual.
 
 Do not create a second manual point predicate solely to “make the tests pass.”
 Candidate boxes can contain nonmatching points. The architecture is designed to
@@ -94,20 +117,24 @@ allow that, and the residual is what makes the final answer exact.
 ## Human implementation route and progressive hints
 
 1. Implement extractor tests with explicit supported/unsupported typed expressions,
-   before touching real I/O. Include reversed operands only if explicitly supported;
-   otherwise test their conservative fallback.
+   before touching real I/O. Reversed operands are normalized by DataFusion before
+   the provider sees them; a hand-built reversed `Expr` should fall back to
+   Unsupported.
 2. Test box selection using a small conceptual hierarchy: disjoint, touching,
    overlapping and unknown bounds. These fakes check the math, not the real format.
-3. Connect the actual reader and run the accepted multichunk fixture in both modes.
+3. Connect the actual reader and run the accepted fixture v1 in both modes. Use
+   Q1–Q5 and their hand-derived rows from 006a §7.
 4. Register the provider and assert exact SQL answers plus presence/behavior of a
    residual predicate. A raw candidate count need not equal final count.
 5. Add unavailable/corrupt chunk behavior and ensure no successful partial answer.
 
 If counts drop unexpectedly, compare candidates against known expected row
-occurrences before inspecting AVG. If class-3 points leak, inspect filter-support
+occurrences before inspecting AVG. If class-6 points leak into a class-2 query, inspect filter-support
 classification and the residual. If pruning selects nothing for an unknown
 expression, the fallback is probably unsafe. If bytes/counters are zero, confirm
-instrumentation is observing the reader rather than just the planner.
+instrumentation is observing the reader rather than just the planner. The accepted
+signals are `PointIter::size_hint` (planned decodes) and bytes requested through a
+counting `Read` (006a §6); neither is disk I/O.
 
 ## Subtasks (Phase 2 checklist)
 
@@ -116,7 +143,7 @@ instrumentation is observing the reader rather than just the planner.
 | 1 | Narrow typed-expression analysis | Supported finite direct bounds and explicit unsupported cases. |
 | 2 | Candidate adapter using existing hierarchy | Touching/unknown candidates kept; no new index or sampling. |
 | 3 | Provider support/projection/limit integration | Inexact/Unsupported per input; residual semantics intact. |
-| 4 | Real fixture and failure checks | Same-source independent results and actual skipped-work observation. |
+| 4 | Real fixture and failure checks | Fixture v1 Q1–Q5 match hand rows; fewer planned decodes/requested bytes on a selective query; caught panic is an error. |
 
 ## Acceptance criteria
 
@@ -131,10 +158,21 @@ with their layer/limitations, and run relevant regression/lint/format checks.
 Exact pushdown claims, arbitrary expression rewriting, custom hierarchy formats,
 parallel fetch, remote/network I/O, early row limit and an optimization benchmark.
 
+## Open choices before assignment
+
+1. **Fixture in tests.** The v1 file is Git-ignored under `data/`. Recommended:
+   tests regenerate it from the shared recipe with copc-rs's writer into a
+   collision-safe temporary directory (rows and node membership are reproducible;
+   byte offsets are not). That requires moving the recipe from `examples/common/`
+   into a location tests can share. Alternative: read the retained run through an
+   environment variable and skip when absent, which weakens the checks.
+2. **COPC entry point.** Recommended: an explicit COPC constructor rather than
+   format sniffing inside the accepted 005 `open`, so 005 behavior stays unchanged.
+
 ## Assumptions and handoff
 
-This lesson is a draft against context revision `d05055fdd96f62f936abc415759061b62d869af6`; upstream/API and
-preceding-sprint decisions must be rechecked at its entry gate. It claims no
+This lesson was refreshed on 2026-12-16 against revision `8194e0f` (006a, committed by the
+human on the working branch). Recheck APIs if either changes. It claims no
 implementation, dependency installation, dataset generation, experiment or human
 acceptance. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
 apply; resolve missing prerequisites before dependent code. Optional questions and

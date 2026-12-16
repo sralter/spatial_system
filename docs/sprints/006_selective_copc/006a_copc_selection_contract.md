@@ -1,10 +1,10 @@
 # Lesson 006a — Choose the COPC source and prove conservative selection rules
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-15T22:11:18Z
+Last updated: 2026-12-16T23:23:27Z
 
 > **Sprint:** 006 · **Workstream:** [Bundle](README.md) · **Tier:** A
-> **Phase:** 3 — delegated assessment executed; human review pending · **Handoff:** “Lesson 006a ready” — not granted
+> **Phase:** 3 — complete; human accepted 2026-12-16 · **Handoff:** “Lesson 006a ready” — granted 2026-12-16
 
 **Requires:** Accepted Sprint 005 and review of this draft.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -156,12 +156,12 @@ hints are assistance, not a compulsory solo attempt or examination.
 are reviewed and explicitly accepted by the human. Passing checks alone does not
 grant it. Stop at this lesson; later implementation needs its own instruction.
 
-## Assessment result — proposed contract for 006b (pending human acceptance)
+## Assessment result — accepted contract for 006b
 
 This section records what 006a established. Reader adoption is proposed in
 [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md); the
-rows/queries below are the fixture's authoritative expectations. None of it is
-accepted until the human says so.
+rows/queries below are the fixture's authoritative expectations. The human
+accepted this contract and ADR 0003 on 2026-12-16 (see [acceptance](#human-acceptance--2026-12-16)).
 
 ### 1. Reader, API and ownership
 
@@ -271,7 +271,10 @@ Q2 keeps node (1,0,0) because `C.min.x = 1008` is not `> Q.max.x = 1008`; with
 `>=` it would be skipped and f1 lost. Q5 decodes only the root: internal-node rows
 are always candidates.
 
-### 8. Open choices for the human
+### 8. Open choices for the human (resolved 2026-12-16)
+
+Resolved by the human's acceptance of 006a and ADR 0003 as proposed; no change
+was requested, so choices 2 and 3 take the recommended options.
 
 1. Accept ADR 0003 (reader, pin, baseline, panic conversion) or request changes.
 2. Keep `>`/`<`/`=` Unsupported for 006b (recommended, per plan) or relax them.
@@ -318,7 +321,7 @@ rather than silently absorbed.
 | Visible errors | Out-of-range literal → error; injected read failure panic caught | Probe output; contract §5 |
 | Honest skipped-work signal | Planned decode and decoder bytes reduced on Q1/Q2/Q5 | Contract §6–7 |
 | Blockers recorded, not assumed | Multi-page hierarchy, untested Send, corrupt-data values | ADR 0003 risks |
-| Human acceptance | **Pending** | — |
+| Human acceptance | **Accepted 2026-12-16** | Human: “I accept 006a and ADR 0003.” |
 
 ### Verification — 2026-12-15
 
@@ -360,6 +363,17 @@ Not run: a static `Send` assertion, multi-page hierarchy files, corrupt-byte
 
 ### Gaps and next
 
-Implementation of the assessment is finished and its checks passed; **human
-review and acceptance are pending**. 006b remains a draft and must be refreshed
-from the accepted contract before assignment. No commit, push or merge was made.
+Implementation of the assessment is finished and its checks passed; the human
+accepted it on 2026-12-16. 006b/006c drafts were then refreshed from the accepted
+contract; 006b still needs review and its own assignment. The agent made no
+commit, push or merge; the human committed 006a as `8194e0f`.
+
+### Human acceptance — 2026-12-16
+
+The human accepted 006a and [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md)
+with no requested changes, granting **Lesson 006a ready**. The contract stands as
+written: copc-rs 0.5.0 with `las` `=0.9.5`; finite `x/y/z` `>=`/`<=` Float64
+literals as the only Inexact filters (`>`, `<`, `=` stay Unsupported); scope limited
+to single-page hierarchies and the synthetic v1 fixture. Recorded limitations stand
+(untested multi-page seek, no static `Send` check, unprobed corrupt-byte decoding).
+Acceptance does not authorize 006b implementation, commits, pushes or merges.

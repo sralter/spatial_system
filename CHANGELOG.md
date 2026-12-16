@@ -2,10 +2,18 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-15T22:11:18Z
+Last updated: 2026-12-16T23:23:27Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-16
+
+- Human accepted [006a](docs/sprints/006_selective_copc/006a_copc_selection_contract.md#human-acceptance--2026-12-16)
+  and [ADR 0003](docs/decisions/0003-copc-rs-conservative-candidate-reader.md):
+  copc-rs 0.5.0 is the adopted COPC reader, with the narrow `>=`/`<=` bounds subset
+  and single-page, fixture-only scope. Refreshed the 006b/006c drafts from that
+  contract. No code or query behavior change; 006b is not yet assigned.
 
 ## 2026-12-15
 

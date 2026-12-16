@@ -1,10 +1,10 @@
 # Sprint 006 — Conservative COPC candidate pruning
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-15T22:11:18Z
+Last updated: 2026-12-16T23:23:27Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 2 — execution · **Status:** 006a delegated (attempt waived) and executed 2026-12-15; human review pending
+> **Phase:** 2 — execution · **Status:** 006a executed 2026-12-15 and human-accepted 2026-12-16; 006b/006c drafts refreshed, 006b not assigned
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/006-selective-copc`, from `main` at `7b14fd8` (Sprint 005 integrated)
 
@@ -76,19 +76,19 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) · [walkthrough](006a_walkthrough.md) | A | Assessment executed by agent; human review pending |
-| 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) | B | Draft; human review pending |
-| 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) | B | Draft; human review pending |
+| 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) · [walkthrough](006a_walkthrough.md) | A | Complete; human accepted 2026-12-16 |
+| 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) | B | Draft refreshed from accepted 006a; review and assignment pending |
+| 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) | B | Draft refreshed from accepted 006a; blocked on 006b |
 
-## Proposed decisions and unresolved gates
+## Decisions and remaining gates
 
 | Decision | Draft recommendation / entry gate |
 |---|---|
-| Reader | **Proposed (006a):** copc-rs 0.5.0 with `las` pinned `=0.9.5`; `las 0.11.2`+`laz` independent baseline; panics caught — [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md). |
+| Reader | **Accepted 2026-12-16 (006a):** copc-rs 0.5.0 with `las` pinned `=0.9.5`; `las 0.11.2`+`laz` independent baseline; panics caught — [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md). |
 | Fixture | **Generated (006a):** synthetic v1, 10 rows in 4 chunks incl. root and a face point; [layout and expected queries](006a_copc_selection_contract.md#7-fixture-v1-and-independent-expectations). |
-| Predicate subset | **Proposed from observed DataFusion 56 forms:** finite `x/y/z >=`/`<=` Float64 literals Inexact; everything else Unsupported ([006a §4](006a_copc_selection_contract.md#4-expression-subset-from-actual-datafusion-56-plans)). |
+| Predicate subset | **Accepted 2026-12-16, from observed DataFusion 56 forms:** finite `x/y/z >=`/`<=` Float64 literals Inexact; everything else Unsupported ([006a §4](006a_copc_selection_contract.md#4-expression-subset-from-actual-datafusion-56-plans)). |
 | Correctness | Conservative native bounds, all-resolution record coverage, Inexact support and retained exact residual; class remains residual. |
-| Evidence | **Proposed:** planned decode count (`size_hint`) and decoder-requested bytes via a counting `Read`; neither is disk I/O ([006a §6](006a_copc_selection_contract.md#6-skipped-work-signals-by-layer)). |
+| Evidence | **Accepted 2026-12-16:** planned decode count (`size_hint`) and decoder-requested bytes via a counting `Read`; neither is disk I/O ([006a §6](006a_copc_selection_contract.md#6-skipped-work-signals-by-layer)). |
 
 Relevant primary background is the [COPC specification](https://copc.io/);
 release/API choices and geometry/numeric behavior remain assessment questions.
@@ -153,12 +153,11 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 ## Next review action
 
-**2026-12-15:** Human reviews executed 006a: its
-[proposed contract and open choices](006a_copc_selection_contract.md#8-open-choices-for-the-human),
-[ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md) and the
-[walkthrough](006a_walkthrough.md). After explicit acceptance, refresh the 006b/006c
-drafts from the accepted contract before assigning 006b. No commit, push or merge
-has been made.
+**2026-12-16:** The human accepted 006a and ADR 0003 ([record](006a_copc_selection_contract.md#human-acceptance--2026-12-16));
+the 006b/006c drafts were refreshed from the accepted contract. Next: the human
+reviews the refreshed [006b](006b_conservative_candidate_scan.md) and, if satisfied,
+assigns it (attempt or delegation). The human committed 006a as `8194e0f`; the
+acceptance records and refreshed drafts are uncommitted.
 
 Original planning note: review the first assessment lesson and revise proposed
 decisions before kickoff. For later bundles, first accept the actual prerequisite

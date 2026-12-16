@@ -1,13 +1,13 @@
 # ADR 0003 — copc-rs 0.5.0 for conservative COPC candidate selection
 
 Created: 2026-12-15T22:11:18Z
-Last updated: 2026-12-15T22:11:18Z
+Last updated: 2026-12-16T23:23:27Z
 
-**Status:** Proposed. Produced by delegated Lesson 006a; human acceptance pending.
+**Status:** Accepted by the human on 2026-12-16. Produced by delegated Lesson 006a.
 **Context revision:** `7b14fd84a56edf73726d75e9498954bb744698c6` (Sprint 005 closeout on
 `main`), plus the uncommitted 006a dependency/example/documentation diff described in
 the [006a retrospective](../sprints/006_selective_copc/006a_copc_selection_contract.md#lesson-006a-retrospective-phase-3--review).
-**Implementation revision:** pending; 006a adds assessment probes only, no library code.
+**Implementation revision:** `8194e0f` (006a assessment probes only, no library code); library adoption follows in 006b.
 
 ## Context
 
@@ -22,7 +22,7 @@ enabling the existing `las` crate's `laz` feature for an independent full scan,
 a synthetic engineering-CRS label for the fixture, and converting copc-rs panics
 into errors with `catch_unwind`.
 
-## Decision (proposed)
+## Decision
 
 Use **copc-rs 0.5.0** (MIT/Apache-2.0, released 2025-05-15) as the COPC hierarchy
 selector and decoder for Sprint 006, through `CopcReader::points(LodSelection::All,
