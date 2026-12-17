@@ -1,7 +1,7 @@
 # ADR 0003 — copc-rs 0.5.0 for conservative COPC candidate selection
 
 Created: 2026-12-15T22:11:18Z
-Last updated: 2026-12-16T23:23:27Z
+Last updated: 2026-12-17T00:00:42Z
 
 **Status:** Accepted by the human on 2026-12-16. Produced by delegated Lesson 006a.
 **Context revision:** `7b14fd84a56edf73726d75e9498954bb744698c6` (Sprint 005 closeout on
@@ -97,7 +97,8 @@ COPC. Source inspection of 0.5.0 (`src/reader.rs`) and the 006a probes show:
 
 ## Revisit when
 
-A copc-rs release fixes the panics/page offsets or moves to current `las`/`laz`;
+The human permitted (2026-12-16) forking copc-rs if a concrete blocker requires it;
+that would revise this ADR before the dependency changes. A copc-rs release fixes the panics/page offsets or moves to current `las`/`laz`;
 real (non-fixture) COPC data is proposed; remote/range reads are scoped; or the
 dual-version build cost becomes material.
 

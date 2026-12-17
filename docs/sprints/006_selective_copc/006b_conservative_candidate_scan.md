@@ -1,7 +1,7 @@
 # Lesson 006b — Connect safe candidate selection to exact residual filtering
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-16T23:23:27Z
+Last updated: 2026-12-17T00:00:42Z
 
 > **Sprint:** 006 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — draft assignment, refreshed from accepted 006a on 2026-12-16 · **Handoff:** “Lesson 006b ready” — not granted
@@ -158,16 +158,23 @@ with their layer/limitations, and run relevant regression/lint/format checks.
 Exact pushdown claims, arbitrary expression rewriting, custom hierarchy formats,
 parallel fetch, remote/network I/O, early row limit and an optimization benchmark.
 
-## Open choices before assignment
+## Decisions before assignment (human, 2026-12-16)
 
-1. **Fixture in tests.** The v1 file is Git-ignored under `data/`. Recommended:
-   tests regenerate it from the shared recipe with copc-rs's writer into a
-   collision-safe temporary directory (rows and node membership are reproducible;
-   byte offsets are not). That requires moving the recipe from `examples/common/`
-   into a location tests can share. Alternative: read the retained run through an
-   environment variable and skip when absent, which weakens the checks.
-2. **COPC entry point.** Recommended: an explicit COPC constructor rather than
-   format sniffing inside the accepted 005 `open`, so 005 behavior stays unchanged.
+1. **Fixture in tests — accepted.** Tests regenerate fixture v1 from the shared
+   recipe with copc-rs's writer into a collision-safe temporary directory (rows and
+   node membership are reproducible; byte offsets are not). The recipe moves out of
+   `examples/common/` to a location both tests and examples can share; the examples
+   are updated to use it. The retained run under `data/` stays as 006a evidence.
+2. **COPC entry point — accepted.** An explicit COPC constructor; the accepted 005
+   `open` and `LocalPointReader` keep rejecting COPC unchanged.
+3. **Forking copc-rs — permitted when needed.** The human approved forking and
+   improving copc-rs if that is what this project needs to use it correctly. This is
+   a fallback, not the plan: 006b uses released 0.5.0 unless a concrete blocker is
+   observed. A fork would be a scope change: stop, record the blocker and the
+   smallest fix, update ADR 0003 (source, pin, licence notice, upstream plan) and get
+   human agreement on the fork's location before changing the dependency. Known
+   candidates are the unwrap-based panics (handled today by `catch_unwind`) and the
+   untested multi-page seek (outside 006b's single-page scope).
 
 ## Assumptions and handoff
 

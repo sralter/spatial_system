@@ -1,7 +1,7 @@
 # Sprint 006 — Conservative COPC candidate pruning
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-16T23:23:27Z
+Last updated: 2026-12-17T00:00:42Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
 > **Phase:** 2 — execution · **Status:** 006a executed 2026-12-15 and human-accepted 2026-12-16; 006b/006c drafts refreshed, 006b not assigned
@@ -155,8 +155,8 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 **2026-12-16:** The human accepted 006a and ADR 0003 ([record](006a_copc_selection_contract.md#human-acceptance--2026-12-16));
 the 006b/006c drafts were refreshed from the accepted contract. Next: the human
-reviews the refreshed [006b](006b_conservative_candidate_scan.md) and, if satisfied,
-assigns it (attempt or delegation). The human committed 006a as `8194e0f`; the
+answered 006b's [pre-assignment questions](006b_conservative_candidate_scan.md#decisions-before-assignment-human-2026-12-16)
+(2026-12-16) and next assigns 006b (attempt or delegation). The human committed 006a as `8194e0f`; the
 acceptance records and refreshed drafts are uncommitted.
 
 Original planning note: review the first assessment lesson and revise proposed
