@@ -9,14 +9,14 @@ las = { version = "=0.11.2", default-features = false, features = ["laz"] }
 # Freeze the implementation used by the version-1 synthetic corpus.
 rand_chacha = "=0.9.0"
 datafusion = { version = "56.0.0", default-features = false, features = ["sql"] }
-
-[dev-dependencies]
-# COPC reader/writer assessed in 006a; pins las ^0.9 alongside las 0.11.
+# COPC candidate reader (ADR 0003, accepted 2026-12-16); pins las ^0.9 alongside las 0.11.
 copc-rs = "=0.5.0"
-# copc-rs re-exports only Bounds/Vector; its writer needs las 0.9 Header/Point.
+# copc-rs re-exports only Bounds/Vector; its Point/Header types are las 0.9.
 # =0.9.5 is the last las 0.9.x on laz ^0.9; copc-rs 0.5.0 fails to compile
 # against las >=0.9.6 (laz 0.10+ LazVlr type mismatch), observed in 006a.
 las09 = { package = "las", version = "=0.9.5" }
+
+[dev-dependencies]
 tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt-multi-thread"] }
 
 [profile.dev]

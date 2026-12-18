@@ -1,13 +1,13 @@
 # ADR 0003 — copc-rs 0.5.0 for conservative COPC candidate selection
 
 Created: 2026-12-15T22:11:18Z
-Last updated: 2026-12-17T00:00:42Z
+Last updated: 2026-12-18T22:24:20Z
 
 **Status:** Accepted by the human on 2026-12-16. Produced by delegated Lesson 006a.
 **Context revision:** `7b14fd84a56edf73726d75e9498954bb744698c6` (Sprint 005 closeout on
 `main`), plus the uncommitted 006a dependency/example/documentation diff described in
 the [006a retrospective](../sprints/006_selective_copc/006a_copc_selection_contract.md#lesson-006a-retrospective-phase-3--review).
-**Implementation revision:** `8194e0f` (006a assessment probes only, no library code); library adoption follows in 006b.
+**Implementation revision:** `8194e0f` (006a assessment probes only); library adoption in 006b, uncommitted on top of `8f30670` (2026-12-18) and pending review. No fork was needed.
 
 ## Context
 

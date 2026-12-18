@@ -3,9 +3,7 @@
 //! an exact residual FilterExec. Uses the COPC recipe rows in a MemTable; no COPC
 //! reading and no pruning. Expected counts are hand-derived from the recipe.
 
-#[path = "common/copc_fixture_v1.rs"]
-mod recipe;
-
+use spatial_core::tools::copc_fixture as recipe;
 use std::future::Future;
 use std::pin::Pin;
 use std::sync::{Arc, Mutex};

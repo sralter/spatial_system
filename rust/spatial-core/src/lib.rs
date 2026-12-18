@@ -1,3 +1,4 @@
+pub mod copc;
 pub mod query;
 pub mod reader;
 pub mod source;

@@ -272,7 +272,7 @@ child whose **closed** cube contains it. Because the root fills first, the
 fixture always has an internal-node contribution.
 
 The recipe is hand-authored in
-[copc_fixture_v1.rs](../../../rust/spatial-core/examples/common/copc_fixture_v1.rs).
+`examples/common/copc_fixture_v1.rs` (moved in 006b to [src/tools/copc_fixture.rs](../../../rust/spatial-core/src/tools/copc_fixture.rs)).
 Every coordinate is a multiple of the 0.25 scale, so raw integers and decoded
 `f64` values are exact. The generator then checks itself:
 

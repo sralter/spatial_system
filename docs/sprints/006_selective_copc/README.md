@@ -1,10 +1,10 @@
 # Sprint 006 — Conservative COPC candidate pruning
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-17T00:00:42Z
+Last updated: 2026-12-18T22:24:20Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 2 — execution · **Status:** 006a executed 2026-12-15 and human-accepted 2026-12-16; 006b/006c drafts refreshed, 006b not assigned
+> **Phase:** 2 — execution · **Status:** 006a human-accepted 2026-12-16; 006b delegated and implemented 2026-12-18, human review pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/006-selective-copc`, from `main` at `7b14fd8` (Sprint 005 integrated)
 
@@ -77,7 +77,7 @@ supporting component instead of silently expanding a lesson.
 | ID | Topic | Tier | Status |
 |---|---|---|---|
 | 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) · [walkthrough](006a_walkthrough.md) | A | Complete; human accepted 2026-12-16 |
-| 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) | B | Draft refreshed from accepted 006a; review and assignment pending |
+| 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) · [walkthrough](006b_walkthrough.md) | B | Implemented by agent 2026-12-18; human review pending |
 | 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) | B | Draft refreshed from accepted 006a; blocked on 006b |
 
 ## Decisions and remaining gates
@@ -153,11 +153,11 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 ## Next review action
 
-**2026-12-16:** The human accepted 006a and ADR 0003 ([record](006a_copc_selection_contract.md#human-acceptance--2026-12-16));
-the 006b/006c drafts were refreshed from the accepted contract. Next: the human
-answered 006b's [pre-assignment questions](006b_conservative_candidate_scan.md#decisions-before-assignment-human-2026-12-16)
-(2026-12-16) and next assigns 006b (attempt or delegation). The human committed 006a as `8194e0f`; the
-acceptance records and refreshed drafts are uncommitted.
+**2026-12-18:** 006b was delegated and implemented: `LocalPointTable::open_copc`
+with Selective and FullScan modes, 69 library tests passing. The human reviews the
+[006b retrospective](006b_conservative_candidate_scan.md#lesson-006b-retrospective-phase-3--review)
+and [walkthrough](006b_walkthrough.md). After acceptance, refresh 006c against the
+delivered code before assigning it. The 006b diff is uncommitted on top of `8f30670`.
 
 Original planning note: review the first assessment lesson and revise proposed
 decisions before kickoff. For later bundles, first accept the actual prerequisite

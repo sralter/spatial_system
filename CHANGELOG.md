@@ -2,10 +2,20 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-16T23:23:27Z
+Last updated: 2026-12-18T22:24:20Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-18
+
+- Implemented the delegated [006b selective COPC scan](docs/sprints/006_selective_copc/006b_conservative_candidate_scan.md);
+  human review pending. `LocalPointTable::open_copc` reads a small single-page COPC
+  file. In Selective mode, finite `x|y|z >=`/`<=` filters let copc-rs skip disjoint
+  nodes while DataFusion's retained filter keeps answers exact; FullScan mode is the
+  reference. Setup change: copc-rs 0.5.0 and `las` 0.9.5 are now library
+  dependencies (already cached; no download). The fixture recipe moved to
+  `src/tools/copc_fixture.rs`. 69 library tests pass; LAS behavior is unchanged.
 
 ## 2026-12-16
 

@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "45c400219723f42bf8eb01cd1efef0a664c294a83f6ea0ba83fff1f81cecd901",
+  "fingerprint": "210a27c674984a94da4fdd5fa52246264052c7b6e92c8dbfb36a2d61560a0ee7",
   "directories": {
     ".": [
       ".gitignore",
@@ -95,6 +95,7 @@
       "006a_copc_selection_contract.md",
       "006a_walkthrough.md",
       "006b_conservative_candidate_scan.md",
+      "006b_walkthrough.md",
       "006c_pruning_verification_and_handoff.md",
       "README.md"
     ],
@@ -122,9 +123,6 @@
       "write_copc_fixture.rs",
       "write_reader_fixture.rs"
     ],
-    "rust/spatial-core/examples/common": [
-      "copc_fixture_v1.rs"
-    ],
     "rust/spatial-core/examples/file_query": [
       "tests.rs"
     ],
@@ -132,6 +130,7 @@
       "tests.rs"
     ],
     "rust/spatial-core/src": [
+      "copc.rs",
       "lib.rs",
       "query.rs",
       "reader.rs",
@@ -142,6 +141,9 @@
       "unit1_consolidation.rs",
       "unit1_notes.rs",
       "unit2_notes.rs"
+    ],
+    "rust/spatial-core/src/copc": [
+      "tests.rs"
     ],
     "rust/spatial-core/src/query": [
       "tests.rs"
@@ -156,6 +158,7 @@
       "tests.rs"
     ],
     "rust/spatial-core/src/tools": [
+      "copc_fixture.rs",
       "mod.rs",
       "point_cloud.rs"
     ],
@@ -170,12 +173,6 @@
     ]
   },
   "symbols": {
-    "rust/spatial-core/examples/common/copc_fixture_v1.rs": [
-      [
-        "labels_for",
-        37
-      ]
-    ],
     "rust/spatial-core/examples/file_query.rs": [
       [
         "query_source",
@@ -225,73 +222,73 @@
     "rust/spatial-core/examples/inspect_copc_fixture.rs": [
       [
         "Counting as Read.read",
-        32
+        30
       ],
       [
         "Counting as Seek.seek",
-        44
+        42
       ],
       [
         "open",
-        56
+        54
       ],
       [
         "scan",
-        84
+        82
       ],
       [
         "las_full_scan",
-        102
+        100
       ],
       [
         "queries",
-        149
+        147
       ],
       [
         "to_bounds",
-        200
+        198
       ],
       [
         "panic_text",
-        219
+        217
       ],
       [
         "run",
-        227
+        225
       ],
       [
         "main",
-        358
+        356
       ]
     ],
     "rust/spatial-core/examples/probe_filter_pushdown.rs": [
       [
         "shape",
-        30
+        28
       ],
       [
         "Probe as TableProvider.schema",
-        59
+        57
       ],
       [
         "Probe as TableProvider.table_type",
-        63
+        61
       ],
       [
         "Probe as TableProvider.supports_filters_pushdown",
-        67
+        65
       ],
       [
         "Probe as TableProvider.scan",
-        78
+        76
       ],
       [
         "table",
-        104
+        102
       ],
       [
         "main",
-        156
+        154
       ]
     ],
     "rust/spatial-core/examples/read_points.rs": [
@@ -332,24 +329,12 @@
     ],
     "rust/spatial-core/examples/write_copc_fixture.rs": [
       [
-        "points",
-        20
-      ],
-      [
-        "header",
-        38
-      ],
-      [
-        "write_fixture",
-        73
-      ],
-      [
         "run",
-        189
+        15
       ],
       [
         "main",
-        206
+        31
       ]
     ],
     "rust/spatial-core/examples/write_reader_fixture.rs": [
@@ -400,14 +385,174 @@
     ],
     "rust/spatial-core/src/bin/unit1_notes.rs": [],
     "rust/spatial-core/src/bin/unit2_notes.rs": [],
+    "rust/spatial-core/src/copc.rs": [
+      [
+        "axis_bound",
+        86
+      ],
+      [
+        "query_bounds",
+        116
+      ],
+      [
+        "external",
+        145
+      ],
+      [
+        "unsupported",
+        149
+      ],
+      [
+        "panic_message",
+        153
+      ],
+      [
+        "guarded",
+        163
+      ],
+      [
+        "inspect",
+        173
+      ],
+      [
+        "inspect_read",
+        190
+      ],
+      [
+        "root_cube",
+        298
+      ],
+      [
+        "Counting<R> as Read.read",
+        344
+      ],
+      [
+        "Counting<R> as Seek.seek",
+        353
+      ],
+      [
+        "scan",
+        366
+      ],
+      [
+        "Columns.with_capacity",
+        445
+      ],
+      [
+        "Columns.len",
+        455
+      ],
+      [
+        "Columns.push",
+        459
+      ],
+      [
+        "Columns.take",
+        466
+      ]
+    ],
+    "rust/spatial-core/src/copc/tests.rs": [
+      [
+        "bound",
+        14
+      ],
+      [
+        "axis_bound_recognizes_only_finite_axis_ge_le_float64",
+        19
+      ],
+      [
+        "sides",
+        53
+      ],
+      [
+        "query_bounds_intersect_ignore_unrecognized_and_clamp_to_root_cube",
+        61
+      ],
+      [
+        "inspect_reads_metadata_and_root_cube_of_fixture_v1",
+        88
+      ],
+      [
+        "scan_rows",
+        117
+      ],
+      [
+        "file",
+        153
+      ],
+      [
+        "all_labels",
+        157
+      ],
+      [
+        "full_scan_returns_every_level_and_matches_independent_las_decoder",
+        164
+      ],
+      [
+        "batches_respect_batch_size_and_keep_duplicates",
+        188
+      ],
+      [
+        "selective_cases",
+        204
+      ],
+      [
+        "selective_scans_keep_every_match_and_decode_less_than_full_scan",
+        246
+      ],
+      [
+        "out_of_range_and_contradictory_bounds_succeed_without_dropping_matches",
+        269
+      ],
+      [
+        "hierarchy_data_offset",
+        285
+      ],
+      [
+        "inspect_bytes",
+        301
+      ],
+      [
+        "multi_page_and_inconsistent_hierarchies_are_rejected_before_copc_rs",
+        306
+      ],
+      [
+        "truncated_oversized_and_non_copc_sources_are_errors",
+        338
+      ],
+      [
+        "FailInChunks as Read.read",
+        370
+      ],
+      [
+        "FailInChunks as Seek.seek",
+        379
+      ],
+      [
+        "read_failure_inside_copc_rs_iteration_is_an_error_not_a_partial_success",
+        385
+      ],
+      [
+        "sink_errors_stop_the_scan",
+        407
+      ],
+      [
+        "copc_reader_over_the_production_source_is_send",
+        425
+      ],
+      [
+        "copc_reader_over_the_production_source_is_send.assert_send",
+        426
+      ]
+    ],
     "rust/spatial-core/src/lib.rs": [
       [
         "add",
-        6
+        7
       ],
       [
         "tests.it_works",
-        15
+        16
       ]
     ],
     "rust/spatial-core/src/query.rs": [
@@ -554,28 +699,32 @@
     ],
     "rust/spatial-core/src/reader.rs": [
       [
+        "point_schema",
+        18
+      ],
+      [
         "LocalPointReader.open",
-        55
+        65
       ],
       [
         "LocalPointReader.from_read",
-        66
+        76
       ],
       [
         "LocalPointReader.schema",
-        158
-      ],
-      [
-        "LocalPointReader.metadata",
         163
       ],
       [
+        "LocalPointReader.metadata",
+        168
+      ],
+      [
         "LocalPointReader.next_batch",
-        175
+        180
       ],
       [
         "external",
-        240
+        245
       ]
     ],
     "rust/spatial-core/src/reader/tests.rs": [
@@ -663,39 +812,67 @@
     "rust/spatial-core/src/source.rs": [
       [
         "SourceStamp.read",
-        29
+        32
+      ],
+      [
+        "Materialized.new",
+        67
+      ],
+      [
+        "Materialized.push",
+        77
       ],
       [
         "LocalPointTable as fmt::Debug.fmt",
-        60
+        130
       ],
       [
         "LocalPointTable.open",
-        72
+        143
+      ],
+      [
+        "LocalPointTable.open_copc",
+        164
+      ],
+      [
+        "LocalPointTable.last_copc_scan",
+        187
       ],
       [
         "LocalPointTable.metadata",
-        88
+        193
+      ],
+      [
+        "LocalPointTable.metadata_matches",
+        197
       ],
       [
         "LocalPointTable.check_stamp",
-        92
+        206
       ],
       [
         "LocalPointTable.load_batches",
-        101
+        215
+      ],
+      [
+        "LocalPointTable.load_copc_batches",
+        241
       ],
       [
         "LocalPointTable as TableProvider.schema",
-        152
+        279
       ],
       [
         "LocalPointTable as TableProvider.table_type",
-        156
+        283
+      ],
+      [
+        "LocalPointTable as TableProvider.supports_filters_pushdown",
+        289
       ],
       [
         "LocalPointTable as TableProvider.scan",
-        161
+        313
       ]
     ],
     "rust/spatial-core/src/source/tests.rs": [
@@ -774,6 +951,72 @@
       [
         "open_preserves_missing_malformed_and_unsupported_failures",
         531
+      ],
+      [
+        "copc_context",
+        554
+      ],
+      [
+        "labels",
+        566
+      ],
+      [
+        "copc_selective_and_full_scan_sql_agree_with_hand_expectations",
+        636
+      ],
+      [
+        "copc_count_mean_limit_and_projection_keep_exact_semantics",
+        667
+      ],
+      [
+        "copc_filter_support_is_inexact_only_for_accepted_bounds_and_pure",
+        718
+      ],
+      [
+        "copc_inexact_filters_keep_the_residual_filter_exec",
+        756
+      ],
+      [
+        "copc_ceilings_changes_and_format_boundaries_are_errors",
+        773
+      ]
+    ],
+    "rust/spatial-core/src/tools/copc_fixture.rs": [
+      [
+        "labels_for",
+        48
+      ],
+      [
+        "external",
+        70
+      ],
+      [
+        "fixture_error",
+        74
+      ],
+      [
+        "points",
+        78
+      ],
+      [
+        "header",
+        96
+      ],
+      [
+        "write_fixture",
+        139
+      ],
+      [
+        "TempFixture.new",
+        269
+      ],
+      [
+        "TempFixture.bytes",
+        291
+      ],
+      [
+        "TempFixture as Drop.drop",
+        298
       ]
     ],
     "rust/spatial-core/src/tools/mod.rs": [],

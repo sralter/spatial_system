@@ -1,10 +1,10 @@
 # Lesson 006b — Connect safe candidate selection to exact residual filtering
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-17T00:00:42Z
+Last updated: 2026-12-18T22:24:20Z
 
 > **Sprint:** 006 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment, refreshed from accepted 006a on 2026-12-16 · **Handoff:** “Lesson 006b ready” — not granted
+> **Phase:** 3 — delegated implementation executed; human review pending · **Handoff:** “Lesson 006b ready” — not granted
 
 **Requires:** Explicit human acceptance of 006a — **met 2026-12-16** ([contract](006a_copc_selection_contract.md#assessment-result--accepted-contract-for-006b), [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md)).
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -12,7 +12,7 @@ Last updated: 2026-12-17T00:00:42Z
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
 **Working branch / merge target:** `feature/006-selective-copc` → `main` (exists; created from `main` at `7b14fd8`).
-**Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
+**Ownership:** On 2026-12-18 the human approved this plan and delegated 006b implementation to the agent (“You can proceed to implementing 006b”), without a human attempt. Teaching companion: [006b walkthrough](006b_walkthrough.md). 006c is not delegated.
 
 ## Objective
 
@@ -191,4 +191,100 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 006b retrospective (Phase 3 — review)
 
-**Not started.**
+### Summary
+
+Implemented by the agent on 2026-12-18 under explicit delegation. Selective COPC
+scans now run through SQL: accepted `x|y|z >= / <=` bounds are Inexact, copc-rs
+skips disjoint nodes, and DataFusion's retained residual gives the exact answer.
+On fixture v1, every query matched its hand-derived rows in both Selective and
+FullScan modes. Bounded queries planned 7, 8, 4 or 7 of 10 decodes, and the
+decoder requested fewer bytes. **Human review and acceptance are pending.**
+
+| Artifact | Purpose |
+|---|---|
+| `src/copc.rs` (+ `src/copc/tests.rs`, 12 tests) | Filter matcher, bounds/clamp, single-page and consistency guard, panic-safe scan, `CopcScanStats` |
+| `src/source.rs` (+ 5 tests in `src/source/tests.rs`) | `open_copc`, `CopcScanMode`, `supports_filters_pushdown`, `load_copc_batches`, `last_copc_scan`; shared `Materialized` ceiling helper |
+| `src/reader.rs` | `point_schema()` and crate-visible `MAX_SOURCE_BYTES`, shared with COPC; LAS behavior unchanged |
+| `src/tools/copc_fixture.rs` | Fixture v1 recipe and writer, moved from `examples/common/`; test-only `TempFixture` |
+| `examples/write_copc_fixture.rs`, `inspect_copc_fixture.rs`, `probe_filter_pushdown.rs` | Now use the library recipe; `examples/common/` removed |
+| `Cargo.toml` | copc-rs `=0.5.0` and `las09` (`las =0.9.5`) moved to `[dependencies]`; lockfile unchanged |
+
+### Agent decisions and deviations
+
+- **Fork not needed.** Released copc-rs 0.5.0 met every 006b need; no blocker arose.
+- **Single-page guard reads one field.** Before copc-rs opens the file, the guard
+  reads each root-page entry's point count with the las 0.11 header. A `-1` (page
+  pointer) is NotImplemented, so copc-rs never follows its suspect page seek. It
+  also requires the counts to sum to the declared count; a mismatch would silently
+  drop points. The guard refuses files and does no traversal. It inspects the last
+  hierarchy record, as copc-rs does.
+- **No fake-hierarchy tests** (plan step 2). The node-intersection test belongs to
+  copc-rs, so a project copy would test code that never runs. Touching, disjoint
+  and overlapping cases run against the real fixture instead (Q2 face, Q5 root
+  only, clamped `x >= 1e12`).
+- **Evidence API.** `last_copc_scan()` exposes the accepted signals for tests and
+  006c. It is a diagnostic: concurrent scans overwrite it.
+- **Per-scan revalidation.** Each scan re-reads the header and hierarchy (las 0.11,
+  then copc-rs) before decoding. Those reads are not counted in `requested_bytes`,
+  which covers point decoding only.
+- **Behavior-preserving refactors.** The LAS row/byte ceiling loop moved into
+  `Materialized` and the schema into `point_schema()`. All 52 earlier tests pass
+  unchanged.
+- **Corrected test expectation.** I first guessed 4 planned decodes for clamped
+  `x >= 1e12`. The test failed; deriving it by hand gives 7: the face x = 1016
+  touches the root (4), node (1,0,0) (1) and node (1,1,1) (2). The code was
+  right and the guess was wrong.
+
+### Acceptance rubric
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| No false-negative pruning | Every hand-derived match present, incl. touching face f1 | `selective_scans_keep_every_match…`; SQL matrix |
+| All-resolution records and duplicates | Root and level-1 rows; a1/a2 both kept | `full_scan_returns_every_level…`; `batches_respect…` |
+| Exact answers = independent rows = full scan | 8 SQL queries × 2 modes; COUNT/AVG 4 / 101.75 | `copc_selective_and_full_scan_sql_agree…`; `copc_count_mean_limit…` |
+| Independent decoder | las 0.11 + laz 0.13 decode = recipe | `full_scan_returns_every_level…` |
+| Unsupported filters fall back | `>`, `<`, `=`, NaN, class, OR, casts: Unsupported; plans 10/10 | `axis_bound_recognizes…`; `copc_filter_support…` |
+| Residual retained | `FilterExec` present with Inexact filters | `copc_inexact_filters_keep…` |
+| Failures are errors | Read failure inside copc-rs → Execution (caught panic), zero batches; truncation, size, plain LAS, multi-page, count mismatch, change, ceilings | `read_failure…`; `truncated…`; `multi_page…`; `copc_ceilings…` |
+| Skipped work observed | Planned decodes 7/8/4/7 of 10; requested bytes below full scan | Adapter and SQL tests |
+| `Send` checked | Compile-time assertion on `CopcReader<Counting<BufReader<File>>>` | `copc_reader_over_the_production_source_is_send` |
+| Human acceptance | **Pending** | — |
+
+### Verification — 2026-12-18
+
+Revision `8f30670` on `feature/006-selective-copc` plus this uncommitted diff.
+macOS ARM64; Cargo 1.100.1 (the toolchain changed since 006a's 1.98.1; invoking
+`rustc` directly reported a missing rustup component, while Cargo builds worked);
+DataFusion 56.0.0; copc-rs 0.5.0; las 0.9.5 / 0.11.2; laz 0.9.3 / 0.13.0. Commands
+from `rust/spatial-core`, all `--offline --locked --jobs 2`:
+
+- `cargo build --lib`: passed with no warnings and no lockfile change.
+- `cargo test --lib`: **69 passed** (52 earlier + 17 new). A mutation check that
+  removed bound clamping made 2 tests fail; the code was then restored.
+- `cargo test --examples -- --test-threads=1`: **3 passed** (file_query 1, read_points 2).
+- `cargo clippy --lib --tests --examples -- -D warnings`: passed after replacing
+  `chunks_exact` with `as_chunks` (one lint).
+- `rustfmt --edition 2024` on every changed Rust file: applied.
+- `inspect_copc_fixture` on the retained 006a run (SHA-256 prefix `060c178e9c6386bd`,
+  unchanged): **all checks passed**. `probe_filter_pushdown`: **all checks passed**.
+- `write_copc_fixture` into a new scratch directory outside the repository:
+  different byte offsets, same node membership as 006a.
+- `file_query` on the COPC fixture: exit 1, `NotImplemented`, as accepted.
+- Known warning: linker `__eh_frame section too large`; informational.
+- Resources: free disk 126 → 124 GiB; registry unchanged (~264 MB); `target`
+  ~8.8 → 10.3 GiB (inside the 6 GiB ceiling; the toolchain change likely forced
+  rebuilds). No download.
+
+Not run: multi-page or real-world COPC files, corrupt compressed bytes that decode
+without an I/O error, release builds, or any benchmark.
+
+### Gaps and next
+
+Implementation is finished and its checks passed; **human review and acceptance
+are pending**. These limits carry forward:
+- Single-page, ≤ 1 MiB, format-6 sources only, verified on fixture v1 only.
+- Each scan's header and hierarchy reads are not counted in `requested_bytes`.
+- Stamps detect changes but don't guarantee an atomic snapshot (as in 005).
+- The default panic hook prints caught panics to stderr.
+
+006c stays a draft until 006b is accepted. No commit, push or merge was made.

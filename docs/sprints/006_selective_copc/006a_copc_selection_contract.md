@@ -244,7 +244,7 @@ be coarser than decoder requests; this fixture is smaller than one default buffe
 
 ### 7. Fixture v1 and independent expectations
 
-Recipe: [copc_fixture_v1.rs](../../../rust/spatial-core/examples/common/copc_fixture_v1.rs).
+Recipe: originally `examples/common/copc_fixture_v1.rs`; moved in 006b to [src/tools/copc_fixture.rs](../../../rust/spatial-core/src/tools/copc_fixture.rs).
 Scale 0.25; offsets 1000/2000/100; synthetic `LOCAL_CS` WKT (not georeferenced);
 greedy fill, max 4 points per node. Retained run (ignored, read-only):
 `data/raw/synthetic_copc/v1/20261215T220546Z-006a-4257fb06/` with `fixture.copc.laz`

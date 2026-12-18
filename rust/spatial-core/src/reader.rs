@@ -12,7 +12,17 @@ use datafusion::error::{DataFusionError, Result};
 
 /// Maximum supported number of rows requested in one batch.
 pub const MAX_BATCH_SIZE: usize = 1024;
-const MAX_SOURCE_BYTES: u64 = 1024 * 1024;
+pub(crate) const MAX_SOURCE_BYTES: u64 = 1024 * 1024;
+
+/// The four non-null output columns shared by the LAS and COPC sources.
+pub(crate) fn point_schema() -> SchemaRef {
+    Arc::new(Schema::new(vec![
+        Field::new("x", DataType::Float64, false),
+        Field::new("y", DataType::Float64, false),
+        Field::new("z", DataType::Float64, false),
+        Field::new("classification", DataType::UInt8, false),
+    ]))
+}
 
 /// Source interpretation retained separately from the four Arrow columns.
 ///
@@ -143,12 +153,7 @@ impl LocalPointReader {
         Ok(Self {
             reader,
             metadata,
-            schema: Arc::new(Schema::new(vec![
-                Field::new("x", DataType::Float64, false),
-                Field::new("y", DataType::Float64, false),
-                Field::new("z", DataType::Float64, false),
-                Field::new("classification", DataType::UInt8, false),
-            ])),
+            schema: point_schema(),
             remaining: declared_point_count,
             failed: false,
         })

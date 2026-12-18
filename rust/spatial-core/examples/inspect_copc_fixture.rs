@@ -7,9 +7,7 @@
 //! copc-rs/laz decoder requested from its in-memory Read source. Neither is
 //! file-system or disk I/O. Also probes error behavior. Not a benchmark.
 
-#[path = "common/copc_fixture_v1.rs"]
-mod recipe;
-
+use spatial_core::tools::copc_fixture as recipe;
 use std::error::Error;
 use std::io::{self, Cursor, Read, Seek, SeekFrom};
 use std::panic::{self, AssertUnwindSafe};

@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-15T22:11:18Z
+Last updated: 2026-12-18T22:24:20Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -251,26 +251,40 @@ real filtered-query integration. [ADR 0002](../../docs/decisions/0002-seeded-poi
 is the durable version/mapping decision. Existing hand-authored boundary cases
 remain independent correctness inputs; random clouds do not guarantee boundaries.
 
-## COPC assessment probes (006a)
+## COPC sources (006a probes, 006b provider)
 
-[Lesson 006a](../../docs/sprints/006_selective_copc/006a_copc_selection_contract.md)
-adds assessment tooling only. Human review is pending, and **no COPC pruning or
-provider is delivered**. The library is unchanged. `las` now builds with its `laz`
-feature, but `LocalPointReader` still rejects compressed/COPC input. Dev-dependencies
-`copc-rs =0.5.0` and `las09` (`las =0.9.5`) serve the examples; see
-[ADR 0003](../../docs/decisions/0003-copc-rs-conservative-candidate-reader.md) (Proposed).
+[Lesson 006b](../../docs/sprints/006_selective_copc/006b_conservative_candidate_scan.md)
+adds `LocalPointTable::open_copc(path, CopcScanMode)` for a small single-page COPC
+file (LAS 1.4, compressed format 6, at most 1 MiB), read through copc-rs 0.5.0
+([ADR 0003](../../docs/decisions/0003-copc-rs-conservative-candidate-reader.md)).
+Human review of 006b is pending.
+
+- `CopcScanMode::Selective` reports finite `x|y|z >= / <=` Float64 filters as
+  Inexact. Their clamped intersection lets copc-rs skip disjoint nodes, and every
+  level of each selected node is decoded. All other filters are Unsupported.
+- `CopcScanMode::FullScan` is the same-source reference. It decodes every point.
+- DataFusion's residual filter always decides the exact answer. `LIMIT` never
+  bounds the rows read before that filter.
+- `last_copc_scan()` reports planned decodes and the bytes the decoder requested.
+  Neither is disk I/O, and concurrent scans overwrite the value.
+- `LocalPointTable::open` and `LocalPointReader` still reject COPC.
+
+The fixture v1 recipe and writer live in
+[`src/tools/copc_fixture.rs`](src/tools/copc_fixture.rs). Tests regenerate the
+fixture in temporary directories, so they don't need the ignored `data/` run.
 
 ```sh
 # Writes a new ignored run directory; choose an unused name.
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<new-run>"
-# Read-only checks against the hand-authored recipe; prints skipped-work signals.
+# 006a read-only checks against the recipe; prints skipped-work signals.
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example inspect_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<run>/fixture.copc.laz"
 # In-memory: filter forms DataFusion 56 offers a provider.
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example probe_filter_pushdown --locked --offline --jobs 2
 ```
 
-The [006a walkthrough](../../docs/sprints/006_selective_copc/006a_walkthrough.md)
-explains the outputs.
+The [006a](../../docs/sprints/006_selective_copc/006a_walkthrough.md) and
+[006b](../../docs/sprints/006_selective_copc/006b_walkthrough.md) walkthroughs
+explain the design and outputs.
 
 ## Run and verify
 
