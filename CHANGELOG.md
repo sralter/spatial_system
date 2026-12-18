@@ -2,10 +2,48 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-14T21:37:49Z
+Last updated: 2026-12-18T22:59:31Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-18
+
+- Human accepted 006c and [closed Sprint 006](docs/sprints/006_selective_copc/README.md#final-acceptance--2026-12-18):
+  selective COPC scans with exact residual filtering on single-page fixture v1.
+  Merging into `main` and creating the Sprint 007 branch are manual Git steps.
+
+- Human accepted 006b. Executed the delegated [006c verification](docs/sprints/006_selective_copc/006c_pruning_verification_and_handoff.md);
+  human review and Sprint 006 acceptance pending. 19 hand-derived fixture cases
+  (including every face of one node, point boxes and off-grid bounds) give exact
+  answers in both scan modes; 14 plan fewer decodes. Added the read-only
+  `copc_query_evidence` example. No production code or query behavior change.
+
+- Implemented the delegated [006b selective COPC scan](docs/sprints/006_selective_copc/006b_conservative_candidate_scan.md);
+  human review pending. `LocalPointTable::open_copc` reads a small single-page COPC
+  file. In Selective mode, finite `x|y|z >=`/`<=` filters let copc-rs skip disjoint
+  nodes while DataFusion's retained filter keeps answers exact; FullScan mode is the
+  reference. Setup change: copc-rs 0.5.0 and `las` 0.9.5 are now library
+  dependencies (already cached; no download). The fixture recipe moved to
+  `src/tools/copc_fixture.rs`. 69 library tests pass; LAS behavior is unchanged.
+
+## 2026-12-16
+
+- Human accepted [006a](docs/sprints/006_selective_copc/006a_copc_selection_contract.md#human-acceptance--2026-12-16)
+  and [ADR 0003](docs/decisions/0003-copc-rs-conservative-candidate-reader.md):
+  copc-rs 0.5.0 is the adopted COPC reader, with the narrow `>=`/`<=` bounds subset
+  and single-page, fixture-only scope. Refreshed the 006b/006c drafts from that
+  contract. No code or query behavior change; 006b is not yet assigned.
+
+## 2026-12-15
+
+- Executed the delegated [006a COPC selection assessment](docs/sprints/006_selective_copc/006a_copc_selection_contract.md);
+  human review pending. Setup change: Spatial Core now builds `las` with its `laz`
+  feature and adds dev-dependencies copc-rs 0.5.0 and `las` 0.9.5 (pinned because
+  copc-rs fails against later 0.9.x). Added a synthetic COPC fixture generator and
+  read-only probes; [ADR 0003](docs/decisions/0003-copc-rs-conservative-candidate-reader.md)
+  proposes the reader. The 005 reader still rejects COPC input and all 52 library
+  tests pass. No pruning provider or query behavior change.
 
 ## 2026-12-14
 

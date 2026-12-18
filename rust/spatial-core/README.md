@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-14T21:37:49Z
+Last updated: 2026-12-18T22:53:42Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -250,6 +250,44 @@ record independent golden prefixes, batch/prefix stability, empty/error cases an
 real filtered-query integration. [ADR 0002](../../docs/decisions/0002-seeded-point-cloud-fixture-generator.md)
 is the durable version/mapping decision. Existing hand-authored boundary cases
 remain independent correctness inputs; random clouds do not guarantee boundaries.
+
+## COPC sources (006a probes, 006b provider)
+
+[Lesson 006b](../../docs/sprints/006_selective_copc/006b_conservative_candidate_scan.md)
+adds `LocalPointTable::open_copc(path, CopcScanMode)` for a small single-page COPC
+file (LAS 1.4, compressed format 6, at most 1 MiB), read through copc-rs 0.5.0
+([ADR 0003](../../docs/decisions/0003-copc-rs-conservative-candidate-reader.md)).
+006b is human-accepted; 006c verification is pending review.
+
+- `CopcScanMode::Selective` reports finite `x|y|z >= / <=` Float64 filters as
+  Inexact. Their clamped intersection lets copc-rs skip disjoint nodes, and every
+  level of each selected node is decoded. All other filters are Unsupported.
+- `CopcScanMode::FullScan` is the same-source reference. It decodes every point.
+- DataFusion's residual filter always decides the exact answer. `LIMIT` never
+  bounds the rows read before that filter.
+- `last_copc_scan()` reports planned decodes and the bytes the decoder requested.
+  Neither is disk I/O, and concurrent scans overwrite the value.
+- `LocalPointTable::open` and `LocalPointReader` still reject COPC.
+
+The fixture v1 recipe and writer live in
+[`src/tools/copc_fixture.rs`](src/tools/copc_fixture.rs). Tests regenerate the
+fixture in temporary directories, so they don't need the ignored `data/` run.
+
+```sh
+# Writes a new ignored run directory; choose an unused name.
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<new-run>"
+# 006a read-only checks against the recipe; prints skipped-work signals.
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example inspect_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<run>/fixture.copc.laz"
+# In-memory: filter forms DataFusion 56 offers a provider.
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example probe_filter_pushdown --locked --offline --jobs 2
+# 006c read-only evidence table: 19 hand-derived cases in both scan modes.
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example copc_query_evidence --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<run>/fixture.copc.laz"
+```
+
+The [006a](../../docs/sprints/006_selective_copc/006a_walkthrough.md),
+[006b](../../docs/sprints/006_selective_copc/006b_walkthrough.md) and
+[006c](../../docs/sprints/006_selective_copc/006c_walkthrough.md) walkthroughs
+explain the design and outputs.
 
 ## Run and verify
 

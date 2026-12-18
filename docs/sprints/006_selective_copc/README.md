@@ -1,12 +1,12 @@
 # Sprint 006 — Conservative COPC candidate pruning
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-18T22:59:31Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 1 — human-oriented draft · **Status:** Not started; no implementation delegated
+> **Phase:** 2 — execution · **Status:** Complete; Sprint 006 human-accepted 2026-12-18. Integration into `main` is a separate human Git step
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
-> **Planned execution branch:** `feature/006-selective-copc`
+> **Execution branch:** `feature/006-selective-copc`, from `main` at `7b14fd8` (Sprint 005 integrated)
 
 ## North star
 
@@ -76,19 +76,19 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) | A | Draft; human review pending |
-| 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) | B | Draft; human review pending |
-| 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) | B | Draft; human review pending |
+| 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) · [walkthrough](006a_walkthrough.md) | A | Complete; human accepted 2026-12-16 |
+| 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) · [walkthrough](006b_walkthrough.md) | B | Complete; human accepted 2026-12-18 |
+| 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) · [walkthrough](006c_walkthrough.md) | B | Complete; human accepted 2026-12-18 |
 
-## Proposed decisions and unresolved gates
+## Decisions and remaining gates
 
 | Decision | Draft recommendation / entry gate |
 |---|---|
-| Reader | Inspect a released COPC-capable library; distinguish copc-rs from 360-geo copc-streaming. Use public hierarchy/selection APIs. |
-| Fixture | One valid tiny multichunk COPC source with analytic rows and actual observable layout; agree on writer/converter costs and provenance before creating it. |
-| Predicate subset | Direct finite XYZ lower/upper comparisons and proved positive conjunctions; unsupported OR/NOT/casts/functions fall back. |
+| Reader | **Accepted 2026-12-16 (006a):** copc-rs 0.5.0 with `las` pinned `=0.9.5`; `las 0.11.2`+`laz` independent baseline; panics caught — [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md). |
+| Fixture | **Generated (006a):** synthetic v1, 10 rows in 4 chunks incl. root and a face point; [layout and expected queries](006a_copc_selection_contract.md#7-fixture-v1-and-independent-expectations). |
+| Predicate subset | **Accepted 2026-12-16, from observed DataFusion 56 forms:** finite `x/y/z >=`/`<=` Float64 literals Inexact; everything else Unsupported ([006a §4](006a_copc_selection_contract.md#4-expression-subset-from-actual-datafusion-56-plans)). |
 | Correctness | Conservative native bounds, all-resolution record coverage, Inexact support and retained exact residual; class remains residual. |
-| Evidence | Independent answers plus same-source full scan; a real skipped-work signal defined by layer. No physical-I/O claim from plan counters. |
+| Evidence | **Accepted 2026-12-16:** planned decode count (`size_hint`) and decoder-requested bytes via a counting `Read`; neither is disk I/O ([006a §6](006a_copc_selection_contract.md#6-skipped-work-signals-by-layer)). |
 
 Relevant primary background is the [COPC specification](https://copc.io/);
 release/API choices and geometry/numeric behavior remain assessment questions.
@@ -151,9 +151,31 @@ residuals remain correct, and at least one real case demonstrably skips candidat
 work under the accepted observation method. Future implementation is still a separate instruction. All labels are
 currently ungranted; no execution/experiment or human understanding is asserted.
 
+## Final acceptance — 2026-12-18
+
+The human accepted Sprint 006 on 2026-12-18 (“I accept sprint 006”), granting
+**Lesson 006c ready** and the bundle label. Delivered: `LocalPointTable::open_copc`
+with Selective and FullScan modes over copc-rs 0.5.0 ([ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md)),
+fixture v1 tooling, and 19 hand-derived cases that agree in both modes, 14 of which
+plan fewer decodes. Evidence at `cc75299`: 70 library and 3 example tests, clippy,
+rustfmt and the `copc_query_evidence` table. Retained limits: single-page sources
+up to 1 MiB on synthetic fixture v1 only; no timing, memory, real-data or remote
+claims; unprobed corrupt compressed bytes. See the
+[006c handoff](006c_pruning_verification_and_handoff.md#gaps-and-handoff-to-sprint-007).
+Acceptance does not authorize Sprint 007 implementation. The human performs the
+merge into `main` and creates the 007 branch.
+
 ## Next review action
 
-Review the first assessment lesson and revise proposed decisions before kickoff.
-For later bundles, first accept the actual prerequisite sprint and recheck this
-draft against its delivered code. This is the human attempt's preparation material,
+**2026-12-18:** The human accepted 006b (committed as `c13b2ac`) and delegated
+006c. 006c is executed: 19 hand-derived cases agree in both modes, and 14 plan fewer
+decodes. The human reviews the
+[006c retrospective and Sprint 007 handoff](006c_pruning_verification_and_handoff.md#lesson-006c-retrospective-phase-3--review)
+and [walkthrough](006c_walkthrough.md), then decides on 006c and Sprint 006
+acceptance. The `target` directory has used about 5.3 of the bundle's 6 GiB growth
+ceiling. The 006c diff is uncommitted.
+
+Original planning note: review the first assessment lesson and revise proposed
+decisions before kickoff. For later bundles, first accept the actual prerequisite
+sprint and recheck this draft against its delivered code. This is the human attempt's preparation material,
 not an agent-only work order or a claim that the future system already exists.

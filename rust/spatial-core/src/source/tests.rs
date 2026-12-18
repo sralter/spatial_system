@@ -546,3 +546,242 @@ fn open_preserves_missing_malformed_and_unsupported_failures() {
         Err(DataFusionError::NotImplemented(_))
     ));
 }
+
+// ---- COPC sources (Lesson 006b) ----
+
+use crate::tools::copc_fixture::{self as recipe, TempFixture};
+
+fn copc_context(
+    fixture: &TempFixture,
+    mode: CopcScanMode,
+) -> (SessionContext, Arc<LocalPointTable>) {
+    let table = Arc::new(LocalPointTable::open_copc(&fixture.path, mode).unwrap());
+    let context = context();
+    context
+        .register_table("points", Arc::clone(&table) as Arc<dyn TableProvider>)
+        .unwrap();
+    (context, table)
+}
+
+async fn labels(context: &SessionContext, sql: &str) -> Vec<&'static str> {
+    let batches = context.sql(sql).await.unwrap().collect().await.unwrap();
+    let (x, y, z) = (
+        values(&batches, 0),
+        values(&batches, 1),
+        values(&batches, 2),
+    );
+    let classes: Vec<u8> = batches
+        .iter()
+        .flat_map(|batch| {
+            batch
+                .column(3)
+                .as_any()
+                .downcast_ref::<UInt8Array>()
+                .unwrap()
+                .values()
+                .to_vec()
+        })
+        .collect();
+    let rows: Vec<recipe::Row> = (0..x.len())
+        .map(|index| ([x[index], y[index], z[index]], classes[index]))
+        .collect();
+    recipe::labels_for(&rows).expect("result rows must be recipe occurrences")
+}
+
+#[tokio::test]
+async fn copc_selective_and_full_scan_sql_agree_with_hand_expectations() {
+    let fixture = TempFixture::new();
+    let (selective, selective_table) = copc_context(&fixture, CopcScanMode::Selective);
+    let (full, full_table) = copc_context(&fixture, CopcScanMode::FullScan);
+    assert!(selective_table.last_copc_scan().is_none());
+    for case in recipe::QUERIES {
+        let (clause, planned) = (case.clause, case.selective_plan);
+        let sql = format!("SELECT x, y, z, classification FROM points WHERE {clause}");
+        let mut expected = case.rows.to_vec();
+        expected.sort_unstable();
+        assert_eq!(
+            labels(&selective, &sql).await,
+            expected,
+            "selective: {clause}"
+        );
+        let selective_stats = selective_table.last_copc_scan().unwrap();
+        assert_eq!(labels(&full, &sql).await, expected, "full: {clause}");
+        let full_stats = full_table.last_copc_scan().unwrap();
+        assert_eq!(selective_stats.planned_points, planned, "{clause}");
+        assert_eq!(
+            selective_stats.bounded,
+            !matches!(
+                case.name,
+                "Q3 class only" | "Q4 OR" | "strict comparisons unsupported"
+            ),
+            "{clause}"
+        );
+        assert_eq!(full_stats.planned_points, 10, "{clause}");
+        assert!(!full_stats.bounded, "{clause}");
+        if planned < 10 {
+            assert!(
+                selective_stats.requested_bytes < full_stats.requested_bytes,
+                "{clause}"
+            );
+        }
+    }
+}
+
+#[tokio::test]
+async fn copc_count_mean_limit_and_projection_keep_exact_semantics() {
+    let fixture = TempFixture::new();
+    for mode in [CopcScanMode::Selective, CopcScanMode::FullScan] {
+        let (context, _) = copc_context(&fixture, mode);
+        let result = context
+            .sql("SELECT COUNT(*), AVG(z) FROM points WHERE x >= 1000 AND x <= 1005 AND y <= 2005")
+            .await
+            .unwrap()
+            .collect()
+            .await
+            .unwrap();
+        let count = result[0]
+            .column(0)
+            .as_any()
+            .downcast_ref::<Int64Array>()
+            .unwrap();
+        let mean = result[0]
+            .column(1)
+            .as_any()
+            .downcast_ref::<Float64Array>()
+            .unwrap();
+        // r1, a1, a2, a3: z = 100, 102, 102, 103.
+        assert_eq!((count.value(0), mean.value(0)), (4, 101.75), "{mode:?}");
+
+        let result = context
+            .sql("SELECT COUNT(*) FROM points WHERE x <= 1005")
+            .await
+            .unwrap()
+            .collect()
+            .await
+            .unwrap();
+        let count = result[0]
+            .column(0)
+            .as_any()
+            .downcast_ref::<Int64Array>()
+            .unwrap();
+        assert_eq!(count.value(0), 4, "{mode:?}");
+
+        // A LIMIT never bounds pre-residual input: the one match is still found.
+        let result = context
+            .sql("SELECT x FROM points WHERE x >= 1006 AND x <= 1008 AND y <= 2004 AND z <= 104 LIMIT 1")
+            .await
+            .unwrap()
+            .collect()
+            .await
+            .unwrap();
+        assert_eq!(values(&result, 0), vec![1008.0], "{mode:?}");
+    }
+}
+
+#[test]
+fn copc_filter_support_is_inexact_only_for_accepted_bounds_and_pure() {
+    let fixture = TempFixture::new();
+    let selective = LocalPointTable::open_copc(&fixture.path, CopcScanMode::Selective).unwrap();
+    let full = LocalPointTable::open_copc(&fixture.path, CopcScanMode::FullScan).unwrap();
+    let filters = [
+        col("x").gt_eq(lit(1000.0)),
+        col("z").lt_eq(lit(104.0)),
+        col("x").gt(lit(1000.0)),
+        col("x").eq(lit(1002.0)),
+        col("x").lt_eq(lit(f64::NAN)),
+        col("classification").eq(lit(2_u8)),
+        col("x").lt_eq(lit(1001.0)).or(col("x").gt_eq(lit(1015.0))),
+    ];
+    let filters: Vec<_> = filters.iter().collect();
+    use TableProviderFilterPushDown::{Inexact, Unsupported};
+    let expected = vec![
+        Inexact,
+        Inexact,
+        Unsupported,
+        Unsupported,
+        Unsupported,
+        Unsupported,
+        Unsupported,
+    ];
+    for _ in 0..2 {
+        assert_eq!(
+            selective.supports_filters_pushdown(&filters).unwrap(),
+            expected
+        );
+    }
+    assert_eq!(
+        full.supports_filters_pushdown(&filters).unwrap(),
+        vec![Unsupported; filters.len()]
+    );
+    assert!(selective.supports_filters_pushdown(&[]).unwrap().is_empty());
+}
+
+#[tokio::test]
+async fn copc_inexact_filters_keep_the_residual_filter_exec() {
+    let fixture = TempFixture::new();
+    let (context, _) = copc_context(&fixture, CopcScanMode::Selective);
+    let plan = context
+        .sql("SELECT * FROM points WHERE x >= 1000 AND x <= 1005")
+        .await
+        .unwrap()
+        .create_physical_plan()
+        .await
+        .unwrap();
+    assert!(
+        plan.exists(|node| Ok(node.downcast_ref::<FilterExec>().is_some()))
+            .unwrap()
+    );
+}
+
+#[tokio::test]
+async fn copc_ceilings_changes_and_format_boundaries_are_errors() {
+    let las = Source::new(&fixture(&ROWS));
+    let fixture = TempFixture::new();
+    let table = LocalPointTable::open_copc(&fixture.path, CopcScanMode::FullScan).unwrap();
+    assert!(table.load_copc_batches(&[], 3, 10, MAX_ARRAY_BYTES).is_ok());
+    assert!(matches!(
+        table.load_copc_batches(&[], 3, 9, MAX_ARRAY_BYTES),
+        Err(DataFusionError::ResourcesExhausted(message)) if message.contains("row ceiling")
+    ));
+    assert!(matches!(
+        table.load_copc_batches(&[], 3, 10, 0),
+        Err(DataFusionError::ResourcesExhausted(message)) if message.contains("byte ceiling")
+    ));
+    assert!(matches!(
+        table.load_batches(3, 10, MAX_ARRAY_BYTES),
+        Err(DataFusionError::NotImplemented(_))
+    ));
+
+    // The accepted 005 entry point still rejects COPC; the COPC one rejects plain LAS.
+    assert!(matches!(
+        LocalPointTable::open(&fixture.path),
+        Err(DataFusionError::NotImplemented(_))
+    ));
+    assert!(matches!(
+        LocalPointTable::open_copc(&las.path, CopcScanMode::Selective),
+        Err(DataFusionError::NotImplemented(_))
+    ));
+    let las_table = LocalPointTable::open(&las.path).unwrap();
+    assert!(
+        las_table
+            .load_copc_batches(&[], 3, 10, MAX_ARRAY_BYTES)
+            .is_err()
+    );
+    assert!(las_table.last_copc_scan().is_none());
+
+    // A detected change after registration fails the scan instead of answering.
+    let (context, _) = copc_context(&fixture, CopcScanMode::Selective);
+    std::fs::OpenOptions::new()
+        .append(true)
+        .open(&fixture.path)
+        .unwrap()
+        .write_all(&[0])
+        .unwrap();
+    let result = context
+        .sql("SELECT COUNT(*) FROM points")
+        .await
+        .unwrap()
+        .collect()
+        .await;
+    assert!(matches!(result, Err(error) if error.to_string().contains("changed")));
+}
