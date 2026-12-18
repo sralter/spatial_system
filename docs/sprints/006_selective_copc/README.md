@@ -1,10 +1,10 @@
 # Sprint 006 — Conservative COPC candidate pruning
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-18T22:53:42Z
+Last updated: 2026-12-18T22:59:31Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 2 — execution · **Status:** 006a and 006b human-accepted; 006c delegated and executed 2026-12-18; 006c review and Sprint 006 acceptance pending
+> **Phase:** 2 — execution · **Status:** Complete; Sprint 006 human-accepted 2026-12-18. Integration into `main` is a separate human Git step
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/006-selective-copc`, from `main` at `7b14fd8` (Sprint 005 integrated)
 
@@ -78,7 +78,7 @@ supporting component instead of silently expanding a lesson.
 |---|---|---|---|
 | 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) · [walkthrough](006a_walkthrough.md) | A | Complete; human accepted 2026-12-16 |
 | 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) · [walkthrough](006b_walkthrough.md) | B | Complete; human accepted 2026-12-18 |
-| 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) · [walkthrough](006c_walkthrough.md) | B | Executed by agent 2026-12-18; human review pending |
+| 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) · [walkthrough](006c_walkthrough.md) | B | Complete; human accepted 2026-12-18 |
 
 ## Decisions and remaining gates
 
@@ -150,6 +150,20 @@ selective and full-scan exact answers agree with independent fixture expectation
 residuals remain correct, and at least one real case demonstrably skips candidate
 work under the accepted observation method. Future implementation is still a separate instruction. All labels are
 currently ungranted; no execution/experiment or human understanding is asserted.
+
+## Final acceptance — 2026-12-18
+
+The human accepted Sprint 006 on 2026-12-18 (“I accept sprint 006”), granting
+**Lesson 006c ready** and the bundle label. Delivered: `LocalPointTable::open_copc`
+with Selective and FullScan modes over copc-rs 0.5.0 ([ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md)),
+fixture v1 tooling, and 19 hand-derived cases that agree in both modes, 14 of which
+plan fewer decodes. Evidence at `cc75299`: 70 library and 3 example tests, clippy,
+rustfmt and the `copc_query_evidence` table. Retained limits: single-page sources
+up to 1 MiB on synthetic fixture v1 only; no timing, memory, real-data or remote
+claims; unprobed corrupt compressed bytes. See the
+[006c handoff](006c_pruning_verification_and_handoff.md#gaps-and-handoff-to-sprint-007).
+Acceptance does not authorize Sprint 007 implementation. The human performs the
+merge into `main` and creates the 007 branch.
 
 ## Next review action
 

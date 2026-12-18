@@ -2,12 +2,16 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-18T22:53:42Z
+Last updated: 2026-12-18T22:59:31Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-18
+
+- Human accepted 006c and [closed Sprint 006](docs/sprints/006_selective_copc/README.md#final-acceptance--2026-12-18):
+  selective COPC scans with exact residual filtering on single-page fixture v1.
+  Merging into `main` and creating the Sprint 007 branch are manual Git steps.
 
 - Human accepted 006b. Executed the delegated [006c verification](docs/sprints/006_selective_copc/006c_pruning_verification_and_handoff.md);
   human review and Sprint 006 acceptance pending. 19 hand-derived fixture cases

@@ -1,10 +1,10 @@
 # Lesson 006c — Prove full-scan equivalence and explain skipped work
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-18T22:53:42Z
+Last updated: 2026-12-18T22:59:31Z
 
 > **Sprint:** 006 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — delegated verification executed; human review pending · **Handoff:** “Lesson 006c ready” — not granted
+> **Phase:** 3 — complete; human accepted with Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 006c ready” — granted 2026-12-18
 
 **Requires:** Explicit human acceptance of 006b — **met 2026-12-18**.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -219,7 +219,7 @@ Independent las 0.11 + laz 0.13 decode of the whole file equals the recipe.
 | No silently incomplete reads | Plan exhaustion and full-count checks; failures error (006b) | `copc::scan`; 006b tests |
 | Honest skipped-work observation | 14 of 19 cases plan fewer decodes, with fewer requested bytes | Evidence table |
 | Count and mean | 4 and 101.75 in both modes | `copc_count_mean_limit…` (006b) |
-| Human acceptance of 006c and Sprint 006 | **Pending** | — |
+| Human acceptance of 006c and Sprint 006 | **Accepted 2026-12-18** | Human: “I accept sprint 006.” |
 
 ### Verification — 2026-12-18
 
@@ -246,8 +246,9 @@ timing or memory measurements.
 
 ### Gaps and handoff to Sprint 007
 
-Verification is finished and its checks passed; **human review of 006c and
-Sprint 006 acceptance are pending**. Sprint 007 should start from:
+Verification is finished and its checks passed; the human accepted 006c and
+Sprint 006 on 2026-12-18 (006c committed by the human as `cc75299`). Sprint 007
+should start from:
 
 - **Established:** exact answers and fewer planned decodes and requested bytes on a
   10-point, 4-node synthetic file.
