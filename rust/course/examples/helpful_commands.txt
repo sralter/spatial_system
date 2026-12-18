@@ -1,0 +1,9 @@
+cd rust/course
+cargo run    --example u03_e02_borrowing   # compile + run
+cargo check  --example u03_e02_borrowing   # type-check only, fastest
+cargo clippy --example u03_e02_borrowing   # linter
+cargo test   --example u03_e02_borrowing   # run the #[cfg(test)] tests in that file
+cargo fmt                                  # format the crate
+# rustc path/to/file.rs  				   # this also works for a quick one-off
+# from the repo root instead of cd:
+cargo run --manifest-path rust/course/Cargo.toml --example u03_e02_borrowing
