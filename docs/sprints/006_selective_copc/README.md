@@ -1,10 +1,10 @@
 # Sprint 006 — Conservative COPC candidate pruning
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-18T22:24:20Z
+Last updated: 2026-12-18T22:53:42Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 2 — execution · **Status:** 006a human-accepted 2026-12-16; 006b delegated and implemented 2026-12-18, human review pending
+> **Phase:** 2 — execution · **Status:** 006a and 006b human-accepted; 006c delegated and executed 2026-12-18; 006c review and Sprint 006 acceptance pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/006-selective-copc`, from `main` at `7b14fd8` (Sprint 005 integrated)
 
@@ -77,8 +77,8 @@ supporting component instead of silently expanding a lesson.
 | ID | Topic | Tier | Status |
 |---|---|---|---|
 | 006a | [Reader/fixture/conservative-selection assessment](006a_copc_selection_contract.md) · [walkthrough](006a_walkthrough.md) | A | Complete; human accepted 2026-12-16 |
-| 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) · [walkthrough](006b_walkthrough.md) | B | Implemented by agent 2026-12-18; human review pending |
-| 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) | B | Draft refreshed from accepted 006a; blocked on 006b |
+| 006b | [Candidate scan with exact residuals](006b_conservative_candidate_scan.md) · [walkthrough](006b_walkthrough.md) | B | Complete; human accepted 2026-12-18 |
+| 006c | [Equivalence and observed skipped-work handoff](006c_pruning_verification_and_handoff.md) · [walkthrough](006c_walkthrough.md) | B | Executed by agent 2026-12-18; human review pending |
 
 ## Decisions and remaining gates
 
@@ -153,11 +153,13 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 ## Next review action
 
-**2026-12-18:** 006b was delegated and implemented: `LocalPointTable::open_copc`
-with Selective and FullScan modes, 69 library tests passing. The human reviews the
-[006b retrospective](006b_conservative_candidate_scan.md#lesson-006b-retrospective-phase-3--review)
-and [walkthrough](006b_walkthrough.md). After acceptance, refresh 006c against the
-delivered code before assigning it. The 006b diff is uncommitted on top of `8f30670`.
+**2026-12-18:** The human accepted 006b (committed as `c13b2ac`) and delegated
+006c. 006c is executed: 19 hand-derived cases agree in both modes, and 14 plan fewer
+decodes. The human reviews the
+[006c retrospective and Sprint 007 handoff](006c_pruning_verification_and_handoff.md#lesson-006c-retrospective-phase-3--review)
+and [walkthrough](006c_walkthrough.md), then decides on 006c and Sprint 006
+acceptance. The `target` directory has used about 5.3 of the bundle's 6 GiB growth
+ceiling. The 006c diff is uncommitted.
 
 Original planning note: review the first assessment lesson and revise proposed
 decisions before kickoff. For later bundles, first accept the actual prerequisite

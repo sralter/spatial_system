@@ -58,6 +58,172 @@ pub fn labels_for(rows: &[Row]) -> Option<Vec<&'static str>> {
     Some(labels)
 }
 
+/// One hand-derived fixture v1 query: SQL WHERE clause, exact result labels, and
+/// the points copc-rs should plan to decode in Selective mode (FullScan plans 10).
+///
+/// Plans follow from the node table (006a §7): the root (4 points) is always
+/// selected; level-1 nodes (0,0,0), (1,0,0) and (1,1,1) add 3, 1 and 2 when the
+/// query box intersects or touches their closed cube. Distinct node sizes make
+/// every sum identify the kept nodes. A plan of 10 with no recognized bound means
+/// no pruning.
+#[derive(Debug, Clone, Copy)]
+pub struct ExpectedQuery {
+    pub name: &'static str,
+    pub clause: &'static str,
+    pub rows: &'static [&'static str],
+    pub selective_plan: u64,
+}
+
+const fn query(
+    name: &'static str,
+    clause: &'static str,
+    rows: &'static [&'static str],
+    selective_plan: u64,
+) -> ExpectedQuery {
+    ExpectedQuery {
+        name,
+        clause,
+        rows,
+        selective_plan,
+    }
+}
+
+/// Authoritative fixture v1 query expectations (006a §7, extended in 006c).
+/// Face cases touch exactly one face of node (1,1,1) (x/y/z 1008–1016 / 2008–2016 /
+/// 108–116) and no other level-1 node, so a closed test plans 6 and an open one 4.
+pub const QUERIES: [ExpectedQuery; 19] = [
+    query(
+        "Q1 ordinary box",
+        "x >= 1000 AND x <= 1005 AND y <= 2005",
+        &[
+            "a1_low",
+            "a2_low_duplicate",
+            "a3_low_class6",
+            "r1_min_corner",
+        ],
+        7,
+    ),
+    query(
+        "Q2 match on shared face x=1008",
+        "x BETWEEN 1006 AND 1008 AND y <= 2004 AND z <= 104",
+        &["f1_face_x1008"],
+        8,
+    ),
+    query(
+        "Q3 class only",
+        "classification = 6",
+        &["a3_low_class6", "r4_high_class6"],
+        10,
+    ),
+    query(
+        "Q4 OR",
+        "x <= 1001 OR x >= 1015",
+        &["r1_min_corner", "r2_max_corner"],
+        10,
+    ),
+    query(
+        "Q5 root only",
+        "x >= 1005 AND x <= 1007 AND y >= 2010",
+        &[],
+        4,
+    ),
+    query(
+        "reversed operand and class residual",
+        "1005 >= x AND x >= 1000 AND y <= 2005 AND classification = 2",
+        &["a1_low", "a2_low_duplicate", "r1_min_corner"],
+        7,
+    ),
+    query(
+        "strict comparisons unsupported",
+        "x > 1000 AND x < 1005",
+        &["a1_low", "a2_low_duplicate", "a3_low_class6"],
+        10,
+    ),
+    query(
+        "out-of-range literal clamped to x=1016",
+        "x >= 1.0e12",
+        &[],
+        7,
+    ),
+    query(
+        "touch (1,1,1) -x face",
+        "x >= 1004 AND x <= 1008 AND y >= 2010 AND y <= 2012 AND z >= 110 AND z <= 112",
+        &[],
+        6,
+    ),
+    query(
+        "touch (1,1,1) +x face",
+        "x >= 1016 AND y >= 2010 AND y <= 2012 AND z >= 110 AND z <= 112",
+        &[],
+        6,
+    ),
+    query(
+        "touch (1,1,1) -y face",
+        "x >= 1010 AND x <= 1012 AND y >= 2004 AND y <= 2008 AND z >= 110 AND z <= 112",
+        &[],
+        6,
+    ),
+    query(
+        "touch (1,1,1) +y face",
+        "x >= 1010 AND x <= 1012 AND y >= 2016 AND z >= 110 AND z <= 112",
+        &[],
+        6,
+    ),
+    query(
+        "touch (1,1,1) -z face",
+        "x >= 1010 AND x <= 1012 AND y >= 2010 AND y <= 2012 AND z >= 104 AND z <= 108",
+        &[],
+        6,
+    ),
+    query(
+        "touch (1,1,1) +z face",
+        "x >= 1010 AND x <= 1012 AND y >= 2010 AND y <= 2012 AND z >= 116",
+        &[],
+        6,
+    ),
+    query(
+        "control: 0.25 short of -z face",
+        "x >= 1010 AND x <= 1012 AND y >= 2010 AND y <= 2012 AND z >= 104 AND z <= 107.75",
+        &[],
+        4,
+    ),
+    query(
+        "point box at b2",
+        "x >= 1010 AND x <= 1010 AND y >= 2010 AND y <= 2010 AND z >= 110 AND z <= 110",
+        &["b2_high"],
+        6,
+    ),
+    query(
+        "point box at centre (touches all nodes)",
+        "x >= 1008 AND x <= 1008 AND y >= 2008 AND y <= 2008 AND z >= 108 AND z <= 108",
+        &["r3_centre"],
+        10,
+    ),
+    query(
+        "off-grid bounds (raw rounding widens)",
+        "x >= 1002.1 AND x <= 1007.9 AND y <= 2005",
+        &["a3_low_class6"],
+        7,
+    ),
+    query(
+        "whole-source box (no benefit)",
+        "x >= 1000 AND x <= 1016 AND y >= 2000 AND y <= 2016 AND z >= 100 AND z <= 116",
+        &[
+            "a1_low",
+            "a2_low_duplicate",
+            "a3_low_class6",
+            "b1_high",
+            "b2_high",
+            "f1_face_x1008",
+            "r1_min_corner",
+            "r2_max_corner",
+            "r3_centre",
+            "r4_high_class6",
+        ],
+        10,
+    ),
+];
+
 /// Explicitly synthetic, non-georeferenced engineering frame (OGC WKT1 LOCAL_CS).
 /// copc-rs requires a WKT CRS VLR; this label asserts no real-world location.
 pub const WKT: &str = concat!(

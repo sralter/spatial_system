@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-18T22:24:20Z
+Last updated: 2026-12-18T22:53:42Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -257,7 +257,7 @@ remain independent correctness inputs; random clouds do not guarantee boundaries
 adds `LocalPointTable::open_copc(path, CopcScanMode)` for a small single-page COPC
 file (LAS 1.4, compressed format 6, at most 1 MiB), read through copc-rs 0.5.0
 ([ADR 0003](../../docs/decisions/0003-copc-rs-conservative-candidate-reader.md)).
-Human review of 006b is pending.
+006b is human-accepted; 006c verification is pending review.
 
 - `CopcScanMode::Selective` reports finite `x|y|z >= / <=` Float64 filters as
   Inexact. Their clamped intersection lets copc-rs skip disjoint nodes, and every
@@ -280,10 +280,13 @@ cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_copc_fixt
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example inspect_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<run>/fixture.copc.laz"
 # In-memory: filter forms DataFusion 56 offers a provider.
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example probe_filter_pushdown --locked --offline --jobs 2
+# 006c read-only evidence table: 19 hand-derived cases in both scan modes.
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example copc_query_evidence --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<run>/fixture.copc.laz"
 ```
 
-The [006a](../../docs/sprints/006_selective_copc/006a_walkthrough.md) and
-[006b](../../docs/sprints/006_selective_copc/006b_walkthrough.md) walkthroughs
+The [006a](../../docs/sprints/006_selective_copc/006a_walkthrough.md),
+[006b](../../docs/sprints/006_selective_copc/006b_walkthrough.md) and
+[006c](../../docs/sprints/006_selective_copc/006c_walkthrough.md) walkthroughs
 explain the design and outputs.
 
 ## Run and verify

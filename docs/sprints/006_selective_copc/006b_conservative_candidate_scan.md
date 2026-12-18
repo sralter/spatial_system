@@ -1,10 +1,10 @@
 # Lesson 006b — Connect safe candidate selection to exact residual filtering
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-18T22:24:20Z
+Last updated: 2026-12-18T22:48:45Z
 
 > **Sprint:** 006 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — delegated implementation executed; human review pending · **Handoff:** “Lesson 006b ready” — not granted
+> **Phase:** 3 — complete; human accepted 2026-12-18 · **Handoff:** “Lesson 006b ready” — granted 2026-12-18
 
 **Requires:** Explicit human acceptance of 006a — **met 2026-12-16** ([contract](006a_copc_selection_contract.md#assessment-result--accepted-contract-for-006b), [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md)).
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -248,7 +248,7 @@ decoder requested fewer bytes. **Human review and acceptance are pending.**
 | Failures are errors | Read failure inside copc-rs → Execution (caught panic), zero batches; truncation, size, plain LAS, multi-page, count mismatch, change, ceilings | `read_failure…`; `truncated…`; `multi_page…`; `copc_ceilings…` |
 | Skipped work observed | Planned decodes 7/8/4/7 of 10; requested bytes below full scan | Adapter and SQL tests |
 | `Send` checked | Compile-time assertion on `CopcReader<Counting<BufReader<File>>>` | `copc_reader_over_the_production_source_is_send` |
-| Human acceptance | **Pending** | — |
+| Human acceptance | **Accepted 2026-12-18** | Human: “I read through the 006b work … and approve” |
 
 ### Verification — 2026-12-18
 
@@ -280,11 +280,12 @@ without an I/O error, release builds, or any benchmark.
 
 ### Gaps and next
 
-Implementation is finished and its checks passed; **human review and acceptance
-are pending**. These limits carry forward:
+Implementation is finished and its checks passed; the human accepted it on
+2026-12-18 (committed by the human as `c13b2ac`), granting **Lesson 006b ready**.
+These limits carry forward:
 - Single-page, ≤ 1 MiB, format-6 sources only, verified on fixture v1 only.
 - Each scan's header and hierarchy reads are not counted in `requested_bytes`.
 - Stamps detect changes but don't guarantee an atomic snapshot (as in 005).
 - The default panic hook prints caught panics to stderr.
 
-006c stays a draft until 006b is accepted. No commit, push or merge was made.
+006c was delegated the same day. The agent made no commit, push or merge.

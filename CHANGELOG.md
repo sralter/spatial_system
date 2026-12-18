@@ -2,12 +2,18 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-18T22:24:20Z
+Last updated: 2026-12-18T22:53:42Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-18
+
+- Human accepted 006b. Executed the delegated [006c verification](docs/sprints/006_selective_copc/006c_pruning_verification_and_handoff.md);
+  human review and Sprint 006 acceptance pending. 19 hand-derived fixture cases
+  (including every face of one node, point boxes and off-grid bounds) give exact
+  answers in both scan modes; 14 plan fewer decodes. Added the read-only
+  `copc_query_evidence` example. No production code or query behavior change.
 
 - Implemented the delegated [006b selective COPC scan](docs/sprints/006_selective_copc/006b_conservative_candidate_scan.md);
   human review pending. `LocalPointTable::open_copc` reads a small single-page COPC

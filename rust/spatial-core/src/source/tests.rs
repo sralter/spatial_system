@@ -588,59 +588,16 @@ async fn labels(context: &SessionContext, sql: &str) -> Vec<&'static str> {
     recipe::labels_for(&rows).expect("result rows must be recipe occurrences")
 }
 
-/// WHERE clause, hand-derived exact labels (006a §7 plus class/limit cases) and the
-/// planned decode count expected from Selective mode (Full scan always plans 10).
-const COPC_QUERIES: [(&str, &[&str], u64); 8] = [
-    (
-        "x >= 1000 AND x <= 1005 AND y <= 2005",
-        &[
-            "a1_low",
-            "a2_low_duplicate",
-            "a3_low_class6",
-            "r1_min_corner",
-        ],
-        7,
-    ),
-    (
-        "x BETWEEN 1006 AND 1008 AND y <= 2004 AND z <= 104",
-        &["f1_face_x1008"],
-        8,
-    ),
-    (
-        "classification = 6",
-        &["a3_low_class6", "r4_high_class6"],
-        10,
-    ),
-    (
-        "x <= 1001 OR x >= 1015",
-        &["r1_min_corner", "r2_max_corner"],
-        10,
-    ),
-    ("x >= 1005 AND x <= 1007 AND y >= 2010", &[], 4),
-    (
-        "1005 >= x AND x >= 1000 AND y <= 2005 AND classification = 2",
-        &["a1_low", "a2_low_duplicate", "r1_min_corner"],
-        7,
-    ),
-    // Strict comparisons stay Unsupported: correct answer, no pruning.
-    (
-        "x > 1000 AND x < 1005",
-        &["a1_low", "a2_low_duplicate", "a3_low_class6"],
-        10,
-    ),
-    // Clamped to the face x = 1016: root (4) + (1,0,0) (1) + (1,1,1) (2) touch it.
-    ("x >= 1.0e12", &[], 7),
-];
-
 #[tokio::test]
 async fn copc_selective_and_full_scan_sql_agree_with_hand_expectations() {
     let fixture = TempFixture::new();
     let (selective, selective_table) = copc_context(&fixture, CopcScanMode::Selective);
     let (full, full_table) = copc_context(&fixture, CopcScanMode::FullScan);
     assert!(selective_table.last_copc_scan().is_none());
-    for (clause, expected, planned) in COPC_QUERIES {
+    for case in recipe::QUERIES {
+        let (clause, planned) = (case.clause, case.selective_plan);
         let sql = format!("SELECT x, y, z, classification FROM points WHERE {clause}");
-        let mut expected = expected.to_vec();
+        let mut expected = case.rows.to_vec();
         expected.sort_unstable();
         assert_eq!(
             labels(&selective, &sql).await,
@@ -651,7 +608,14 @@ async fn copc_selective_and_full_scan_sql_agree_with_hand_expectations() {
         assert_eq!(labels(&full, &sql).await, expected, "full: {clause}");
         let full_stats = full_table.last_copc_scan().unwrap();
         assert_eq!(selective_stats.planned_points, planned, "{clause}");
-        assert_eq!(selective_stats.bounded, planned < 10, "{clause}");
+        assert_eq!(
+            selective_stats.bounded,
+            !matches!(
+                case.name,
+                "Q3 class only" | "Q4 OR" | "strict comparisons unsupported"
+            ),
+            "{clause}"
+        );
         assert_eq!(full_stats.planned_points, 10, "{clause}");
         assert!(!full_stats.bounded, "{clause}");
         if planned < 10 {

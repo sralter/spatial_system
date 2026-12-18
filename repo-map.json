@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "210a27c674984a94da4fdd5fa52246264052c7b6e92c8dbfb36a2d61560a0ee7",
+  "fingerprint": "c8d809f2072424714145a90168d354e36b9f3bce1adef972c294c3a5c4019f45",
   "directories": {
     ".": [
       ".gitignore",
@@ -97,6 +97,7 @@
       "006b_conservative_candidate_scan.md",
       "006b_walkthrough.md",
       "006c_pruning_verification_and_handoff.md",
+      "006c_walkthrough.md",
       "README.md"
     ],
     "docs/sprints/007_engine_checkpoint": [
@@ -113,6 +114,7 @@
       "README.md"
     ],
     "rust/spatial-core/examples": [
+      "copc_query_evidence.rs",
       "file_query.rs",
       "filtered_query.rs",
       "first_query.rs",
@@ -173,6 +175,20 @@
     ]
   },
   "symbols": {
+    "rust/spatial-core/examples/copc_query_evidence.rs": [
+      [
+        "rows",
+        23
+      ],
+      [
+        "run",
+        58
+      ],
+      [
+        "main",
+        80
+      ]
+    ],
     "rust/spatial-core/examples/file_query.rs": [
       [
         "query_source",
@@ -543,6 +559,10 @@
       [
         "copc_reader_over_the_production_source_is_send.assert_send",
         426
+      ],
+      [
+        "off_grid_bounds_widen_to_raw_grid_and_leave_false_positives_for_the_residual",
+        432
       ]
     ],
     "rust/spatial-core/src/lib.rs": [
@@ -962,23 +982,23 @@
       ],
       [
         "copc_selective_and_full_scan_sql_agree_with_hand_expectations",
-        636
+        592
       ],
       [
         "copc_count_mean_limit_and_projection_keep_exact_semantics",
-        667
+        631
       ],
       [
         "copc_filter_support_is_inexact_only_for_accepted_bounds_and_pure",
-        718
+        682
       ],
       [
         "copc_inexact_filters_keep_the_residual_filter_exec",
-        756
+        720
       ],
       [
         "copc_ceilings_changes_and_format_boundaries_are_errors",
-        773
+        737
       ]
     ],
     "rust/spatial-core/src/tools/copc_fixture.rs": [
@@ -987,36 +1007,40 @@
         48
       ],
       [
+        "query",
+        77
+      ],
+      [
         "external",
-        70
+        236
       ],
       [
         "fixture_error",
-        74
+        240
       ],
       [
         "points",
-        78
+        244
       ],
       [
         "header",
-        96
+        262
       ],
       [
         "write_fixture",
-        139
+        305
       ],
       [
         "TempFixture.new",
-        269
+        435
       ],
       [
         "TempFixture.bytes",
-        291
+        457
       ],
       [
         "TempFixture as Drop.drop",
-        298
+        464
       ]
     ],
     "rust/spatial-core/src/tools/mod.rs": [],

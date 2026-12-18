@@ -427,3 +427,27 @@ fn copc_reader_over_the_production_source_is_send() {
     assert_send::<CopcReader<Counting<BufReader<File>>>>();
     assert_send::<CopcScanStats>();
 }
+
+#[test]
+fn off_grid_bounds_widen_to_raw_grid_and_leave_false_positives_for_the_residual() {
+    // x in [1002.1, 1007.9]: raw bounds round to 1002 and 1008 (scale 0.25). Points
+    // lie on the raw grid, so rounding can only add candidates, never lose one.
+    let fixture = TempFixture::new();
+    let filters = [
+        col("x").gt_eq(lit(1002.1)),
+        col("x").lt_eq(lit(1007.9)),
+        col("y").lt_eq(lit(2005.0)),
+    ];
+    let scanned = scan_rows(
+        file(&fixture),
+        query_bounds(&CUBE, &filters),
+        MAX_BATCH_SIZE,
+    )
+    .unwrap();
+    // a1/a2 (x = 1002) are candidates the exact predicate rejects; f1's node is skipped.
+    assert_eq!(
+        recipe::labels_for(&scanned.rows).unwrap(),
+        ["a1_low", "a2_low_duplicate", "a3_low_class6"]
+    );
+    assert_eq!(scanned.stats.planned_points, 7);
+}
