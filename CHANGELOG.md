@@ -2,12 +2,17 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-18T22:59:31Z
+Last updated: 2026-12-18T23:08:56Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-18
+
+- Refreshed the [Sprint 007 drafts](docs/sprints/007_engine_checkpoint/README.md) against
+  merged Sprint 006: the timed interval must include physical planning (where COPC
+  decoding happens), the real work counters are named, and workload size, build
+  profile and memory method are open choices for 007a. Documentation only.
 
 - Human accepted 006c and [closed Sprint 006](docs/sprints/006_selective_copc/README.md#final-acceptance--2026-12-18):
   selective COPC scans with exact residual filtering on single-page fixture v1.

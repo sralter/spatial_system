@@ -1,17 +1,17 @@
 # Lesson 007c — Interpret results and accept the local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-18T23:08:56Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment · **Handoff:** “Lesson 007c ready” — not granted
+> **Phase:** 1 — draft assignment, refreshed against accepted Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 007c ready” — not granted
 
 **Requires:** Explicit human acceptance of 007b.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
 **Parent record:** [Bundle overview](README.md); [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
-**Planned implementation branch / target:** `feature/007-engine-checkpoint` → `main`, created only at kickoff after prerequisite integration is separately authorized/completed.
+**Working branch / merge target:** `feature/007-engine-checkpoint` → `main` (exists; created from `main` at `9733807`, Sprint 006 merged).
 **Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
 
 ## Objective
@@ -32,7 +32,9 @@ engineering evidence, not something to omit from a portfolio explanation.
 ## Context walkthrough — separate records, interpretation and direction
 
 Read the accepted protocol and the actual retained observations. Confirm their
-source/config/revision identities match the demonstration code. Trace one query
+source/config/revision identities match the demonstration code. Carry forward 006's
+standing limits: single-page synthetic fixtures only, eager capped loading, per-scan
+revalidation outside the work counters, and counters that are not disk I/O. Trace one query
 from native point coordinates through the reader, provider, conservative selection,
 residual filter and aggregate. Mark which stages were actually timed and which
 counters were observed. The original roadmap is direction; it is not a result.
@@ -122,8 +124,8 @@ edge/distributed/hybrid execution, publication and automatic next-sprint work.
 
 ## Assumptions and handoff
 
-This lesson is a draft against context revision `d05055fdd96f62f936abc415759061b62d869af6`; upstream/API and
-preceding-sprint decisions must be rechecked at its entry gate. It claims no
+This lesson was refreshed on 2026-12-18 against `main` at `9733807` (accepted
+Sprint 006). Recheck APIs if the engine changes before its entry gate. It claims no
 implementation, dependency installation, dataset generation, experiment or human
 acceptance. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
 apply; resolve missing prerequisites before dependent code. Optional questions and

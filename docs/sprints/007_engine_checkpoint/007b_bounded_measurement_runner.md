@@ -1,17 +1,17 @@
 # Lesson 007b — Collect small verified local observations
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-18T23:08:56Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment · **Handoff:** “Lesson 007b ready” — not granted
+> **Phase:** 1 — draft assignment, refreshed against accepted Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 007b ready” — not granted
 
 **Requires:** Explicit human acceptance of 007a.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
 **Parent record:** [Bundle overview](README.md); [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
-**Planned implementation branch / target:** `feature/007-engine-checkpoint` → `main`, created only at kickoff after prerequisite integration is separately authorized/completed.
+**Working branch / merge target:** `feature/007-engine-checkpoint` → `main` (exists; created from `main` at `9733807`, Sprint 006 merged).
 **Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
 
 ## Objective
@@ -30,11 +30,16 @@ creating a benchmark platform that becomes another project to maintain.
 
 ## Context walkthrough — compose delivered capabilities
 
-Read the actual full/selective query entry points, source metadata/identity type,
-and counter snapshots accepted by 006/007a. Locate the precise operation that
-includes provider planning and decode. Proposed new file:
-`rust/spatial-core/examples/measure_local_query.rs`, with a tiny helper only if
-reused behavior genuinely belongs in the library. No new crate or broad CLI.
+Read the actual entry points: `LocalPointTable::open_copc` with
+`CopcScanMode::{Selective, FullScan}`, `last_copc_scan()` returning
+`CopcScanStats`, and `CoordinateMetadata` for source identity. Decoding happens in
+`create_physical_plan` (via `scan` → `load_copc_batches`), so the timed operation
+must include planning. The 006c example
+[`copc_query_evidence.rs`](../../../rust/spatial-core/examples/copc_query_evidence.rs)
+already runs cases in both modes, checks answers and reads the counters; start from
+its structure. Proposed new file: `rust/spatial-core/examples/measure_local_query.rs`,
+with a tiny helper only if reused behavior genuinely belongs in the library. No new
+crate or broad CLI.
 
 The [seeded generator](../../../rust/spatial-core/src/tools/point_cloud.rs) can
 reconstruct additional point inputs, but source encoding/hierarchy costs remain
@@ -50,9 +55,11 @@ if an agreed consumer requires it and its cost is accepted. Keep result data and
 diagnostics separate. Print elapsed units explicitly and source identity without
 revealing protected locations. The runner is allowed to report a metric as absent.
 
-Reset per-query counters and create/reuse contexts exactly as the accepted protocol
-specifies. Never accidentally accumulate “bytes read” across repetitions while
-labeling each observation independent. Run the warm-up separately and label it;
+Create/reuse contexts exactly as the accepted protocol specifies. `CopcScanStats`
+is replaced on every completed scan rather than accumulated, so read it immediately
+after each observation and before the next query on that table; a failed scan
+leaves the previous value in place, so pair stats with the observation's status.
+Never label stale or accumulated values as independent observations. Run the warm-up separately and label it;
 retain actual measured observations rather than replacing them with a single best
 number. Bound repetition counts and stop on the accepted error/resource condition.
 
@@ -93,7 +100,8 @@ mode, then the accepted repetition/order policy. Only after records are correct
 should you add a small summary or formatting convenience.
 
 If selective observations report every chunk again, distinguish reader caching,
-counter scope and actual lack of pruning. If numbers are implausibly tiny, ensure
+counter scope and actual lack of pruning (an Unsupported filter shape plans 10 of
+10 on fixture v1 by design). If numbers are implausibly tiny, ensure
 planning/decode occurred inside the timer. If memory only grows between repeats,
 check retained batches/results before calling it an engine memory leak; allocator
 retention and peak process measurement are different phenomena.
@@ -127,8 +135,8 @@ infrastructure, auto-upload/publication and engine tuning to improve the chart.
 
 ## Assumptions and handoff
 
-This lesson is a draft against context revision `d05055fdd96f62f936abc415759061b62d869af6`; upstream/API and
-preceding-sprint decisions must be rechecked at its entry gate. It claims no
+This lesson was refreshed on 2026-12-18 against `main` at `9733807` (accepted
+Sprint 006). Recheck APIs if the engine changes before its entry gate. It claims no
 implementation, dependency installation, dataset generation, experiment or human
 acceptance. [Resource/setup boundaries](README.md#resource-and-verification-envelope)
 apply; resolve missing prerequisites before dependent code. Optional questions and

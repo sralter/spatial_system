@@ -1,12 +1,12 @@
 # Sprint 007 — Measured local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-18T23:08:56Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 1 — human-oriented draft · **Status:** Not started; no implementation delegated
+> **Phase:** 1 — human-oriented draft, refreshed against accepted Sprint 006 on 2026-12-18 · **Status:** Not started; no lesson assigned
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
-> **Planned execution branch:** `feature/007-engine-checkpoint`
+> **Execution branch:** `feature/007-engine-checkpoint`, from `main` at `9733807` (Sprint 006 merged)
 
 ## North star
 
@@ -31,13 +31,31 @@ Correctness and skipped candidate work do not establish a runtime benefit. A
 small measured checkpoint makes local trade-offs interpretable and creates a
 reproducible engine demonstration before edge/distributed experiments.
 
-Inspected planning baseline: `d05055fdd96f62f936abc415759061b62d869af6`. It contains the accepted in-memory
-filtering query and versioned Arrow generator, not this future capability. Its
-21-test/three-example evidence lives in
-[003d](../003_exact_filtering/003d_seeded_fixture_generator.md); no Cargo check was
-rerun or attributed to future code during drafting. Later bundles must revalidate
-the actual preceding implementation rather than assume these proposed paths/APIs
-were delivered. No dates, sprint durations or deadlines are promised.
+Originally drafted against `d05055fdd96f62f936abc415759061b62d869af6`. Refreshed on
+2026-12-18 against `main` at `9733807`, which contains accepted
+[Sprint 006](../006_selective_copc/README.md#final-acceptance--2026-12-18). What 006
+actually delivered, as it bears on measurement:
+
+- **Engine path:** `LocalPointTable::open_copc(path, CopcScanMode::{Selective,
+  FullScan})`. Loading is eager and happens **inside `scan()`, during physical
+  planning**; `collect` only reads the in-memory batches. A timer around `collect`
+  alone would miss the decoding being compared.
+- **Per-scan fixed work:** every scan revalidates the file (las 0.11 header and
+  hierarchy read, then a copc-rs open for the root cube), then opens copc-rs again
+  to decode. On a tiny file this fixed overhead likely dominates.
+- **Work counters:** `last_copc_scan()` returns `CopcScanStats` (planned decodes,
+  candidate rows, decoder-requested bytes and read calls) for the table's most
+  recent completed scan. It doesn't count the revalidation reads, isn't disk I/O,
+  and concurrent scans overwrite it.
+- **Ceilings:** single-page COPC, LAS 1.4 format 6, ≤ 1 MiB source, ≤ 10,000
+  materialized rows and ≤ 1 MiB of Arrow arrays per scan.
+- **Workload and answers:** fixture v1 (10 points, 4 nodes, 1,473 bytes) with 19
+  hand-derived cases in `tools::copc_fixture::QUERIES`; the read-only
+  `copc_query_evidence` example already runs them in both modes.
+- **Not yet available:** timing, memory measurement, a larger COPC workload, and
+  any release-profile build.
+
+No dates, sprint durations or deadlines are promised.
 
 ## Context primer and how to attempt the lessons
 
@@ -62,7 +80,7 @@ empty post-implementation walkthroughs are created in advance.
 
 ## Sequencing
 
-**Hard entry gate:** Accepted Sprint 006; review and explicitly assign 007a. Acceptance of 007a gates its implementation lessons.
+**Hard entry gate:** Accepted Sprint 006 — **met 2026-12-18**; review and explicitly assign 007a. Acceptance of 007a gates its implementation lessons.
 
 Work in order: **007a → 007b → 007c**. Each lesson is an independently reviewable assignment;
 its human acceptance gates the next. All four future drafts may be read now, but
@@ -82,10 +100,12 @@ supporting component instead of silently expanding a lesson.
 
 | Decision | Draft recommendation / entry gate |
 |---|---|
-| Cases | Same-source selective, disjoint and whole-source requests with independent expected answers; retain no-benefit cases. |
+| Cases | Same-source selective, disjoint and whole-source requests with independent expected answers; retain no-benefit cases. Fixture v1 has these (Q1, Q5/control, whole-source box), but 10 points will be timer noise. |
+| Workload size | **Open for 007a.** A seeded fixture v2 written with copc-rs from the existing `chacha8-grid-v1` generator, up to ~10,000 points, fits the current ceilings without changing them. Its expected answers would need an independent oracle (e.g. las 0.11 decode + plain Rust filter in test code), since hand derivation doesn't scale. |
+| Build profile | **Open for 007a.** All 006 evidence is from debug builds. Release timing needs a release build (new disk cost, to be measured against the envelope). |
 | Protocol | Proposed one labeled warm-up and five measured repetitions, accepted order/state reset and bounded total run cost. |
-| Time | Monotonic end-to-end interval including actual planning/decode/collect stages; generation/compilation separate. |
-| Work/memory/I/O | Use only available counters at their actual layer; process peak != per-query allocation; unavailable != zero. |
+| Time | Monotonic interval from `sql()` through physical planning (where 006 decodes) to `collect`; table open/registration, fixture generation and compilation timed or reported separately. |
+| Work/memory/I/O | `CopcScanStats` per scan (planned decodes, candidates, requested bytes); process peak RSS only if an OS facility is accepted (e.g. macOS `/usr/bin/time -l`, process-wide); unavailable != zero. |
 | Report | Small records plus one concise interpretation; no statistical significance or cross-device claim from a tiny local run. |
 | Next architecture choice | Review whether engine extraction is warranted; keep in this repository absent a concrete benefit. No migration authorized. |
 
@@ -105,6 +125,10 @@ This planning pass authorizes documentation only: no installation, file generati
 external dataset access/download, compilation, benchmark or source implementation.
 At the first lesson's kickoff, record actual selected versions/features/licenses,
 cache/target locations, free disk, expected downloads/build cost and unknowns.
+Baseline at refresh (2026-12-18): the human ran `cargo clean`, so
+`rust/spatial-core/target` is empty and the 6 GiB growth ceiling restarts from
+zero; 133 GiB free; Cargo 1.100.1; all 006 dependencies cached. Clean build
+artifacts at the end of the sprint.
 Retain the prior proposed starting allowance of 12 GiB free, two build jobs,
 stop below 3 GiB observed free, and ceilings of 6 GiB additional target growth
 and 2 GiB cache expansion unless a separately agreed need changes them. Available
@@ -151,7 +175,7 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 ## Next review action
 
-Review the first assessment lesson and revise proposed decisions before kickoff.
-For later bundles, first accept the actual prerequisite sprint and recheck this
-draft against its delivered code. This is the human attempt's preparation material,
+**2026-12-18:** Drafts refreshed against accepted Sprint 006. Next: the human
+reviews [007a](007a_measurement_contract.md), including its open choices (workload
+size, build profile, memory method), and assigns it (attempt or delegation). This is the human attempt's preparation material,
 not an agent-only work order or a claim that the future system already exists.
