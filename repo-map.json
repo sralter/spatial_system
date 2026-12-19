@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "f24fd4cd6acd699d02cb20fa1765fba5a9b8c4270c66f9dfe9db8874681ec2cd",
+  "fingerprint": "3cd654ac51df1bf1fad0717f6638c8555e6cf7f1dd1906003fe2f68b6e44e66a",
   "directories": {
     ".": [
       ".gitignore",
@@ -102,6 +102,7 @@
     ],
     "docs/sprints/007_engine_checkpoint": [
       "007a_measurement_contract.md",
+      "007a_walkthrough.md",
       "007b_bounded_measurement_runner.md",
       "007c_engine_review_and_handoff.md",
       "README.md"

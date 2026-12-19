@@ -1,10 +1,10 @@
 # Sprint 007 — Measured local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-18T23:08:56Z
+Last updated: 2026-12-19T19:23:12Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 1 — human-oriented draft, refreshed against accepted Sprint 006 on 2026-12-18 · **Status:** Not started; no lesson assigned
+> **Phase:** 2 — 007a delivered 2026-12-19 · **Status:** 007a human review pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/007-engine-checkpoint`, from `main` at `9733807` (Sprint 006 merged)
 
@@ -92,7 +92,7 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 007a | [Workload and metric assessment](007a_measurement_contract.md) | A | Draft; human review pending |
+| 007a | [Workload and metric assessment](007a_measurement_contract.md) · [walkthrough](007a_walkthrough.md) | A | Delivered 2026-12-19 (delegated); human review pending |
 | 007b | [Minimal verified local observations](007b_bounded_measurement_runner.md) | B | Draft; human review pending |
 | 007c | [Interpretation and local engine checkpoint](007c_engine_review_and_handoff.md) | B | Draft; human review pending |
 
@@ -101,11 +101,11 @@ supporting component instead of silently expanding a lesson.
 | Decision | Draft recommendation / entry gate |
 |---|---|
 | Cases | Same-source selective, disjoint and whole-source requests with independent expected answers; retain no-benefit cases. Fixture v1 has these (Q1, Q5/control, whole-source box), but 10 points will be timer noise. |
-| Workload size | **Open for 007a.** A seeded fixture v2 written with copc-rs from the existing `chacha8-grid-v1` generator, up to ~10,000 points, fits the current ceilings without changing them. Its expected answers would need an independent oracle (e.g. las 0.11 decode + plain Rust filter in test code), since hand derivation doesn't scale. |
-| Build profile | **Open for 007a.** All 006 evidence is from debug builds. Release timing needs a release build (new disk cost, to be measured against the envelope). |
+| Workload size | **Decided 2026-12-19:** add seeded fixture v2, 10,000 points (seed 7, max 250 points per node; class 12 is written as 1). Oracle: generator rows plus plain Rust filters, and a las 0.11 decode check. See [contract §1](007a_measurement_contract.md#1-workload-and-independent-references). |
+| Build profile | **Decided 2026-12-19:** the runner is a release build. Tests stay in debug. Disk is checked against the 6 GiB ceiling after each build. |
 | Protocol | Proposed one labeled warm-up and five measured repetitions, accepted order/state reset and bounded total run cost. |
 | Time | Monotonic interval from `sql()` through physical planning (where 006 decodes) to `collect`; table open/registration, fixture generation and compilation timed or reported separately. |
-| Work/memory/I/O | `CopcScanStats` per scan (planned decodes, candidates, requested bytes); process peak RSS only if an OS facility is accepted (e.g. macOS `/usr/bin/time -l`, process-wide); unavailable != zero. |
+| Work/memory/I/O | **Decided 2026-12-19:** track memory as a growing dataset. The contract proposes phase timers plus engine hooks (`revalidate_ns`, `decode_ns`, `arrow_bytes`); memory footprint and peak at checkpoints via a `libc` dev-dependency; and `/usr/bin/time -l` per process. It is one process per case and mode, with append-only runs under `data/final/engine_measurements/`. See [contract §2 and §4](007a_measurement_contract.md#2-metrics-and-operation-boundaries). |
 | Report | Small records plus one concise interpretation; no statistical significance or cross-device claim from a tiny local run. |
 | Next architecture choice | Review whether engine extraction is warranted; keep in this repository absent a concrete benefit. No migration authorized. |
 
@@ -175,7 +175,15 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 ## Next review action
 
-**2026-12-18:** Drafts refreshed against accepted Sprint 006. Next: the human
-reviews [007a](007a_measurement_contract.md), including its open choices (workload
-size, build profile, memory method), and assigns it (attempt or delegation). This is the human attempt's preparation material,
-not an agent-only work order or a claim that the future system already exists.
+**2026-12-19:** 007a delivered as a delegated lesson:
+- the [measurement contract v1](007a_measurement_contract.md#measurement-contract-v1-delivered-2026-12-19-human-acceptance-pending);
+- its [walkthrough](007a_walkthrough.md).
+
+Next, the human reviews and accepts the contract, or asks for changes. The review
+covers:
+- the proposed split into 007b (fixture v2), 007c (hooks, runner and first sweep)
+  and 007d (interpretation, today's 007c);
+- the `libc` dev-dependency.
+
+After acceptance, this README and the later drafts are rewritten to match. No
+lesson after 007a is assigned.

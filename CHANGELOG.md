@@ -2,10 +2,19 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-18T23:08:56Z
+Last updated: 2026-12-19T19:23:12Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-19
+
+- Delivered the delegated [007a measurement contract](docs/sprints/007_engine_checkpoint/007a_measurement_contract.md);
+  human review pending. It adds a seeded 10,000-point fixture v2 with an
+  independent oracle and timing for each phase of a query, including two new
+  engine checkpoints. It also adds memory readings at those checkpoints, a release
+  build, and an append-only measurement dataset under `data/final/`. Documentation
+  only: nothing was built or measured.
 
 ## 2026-12-18
 
