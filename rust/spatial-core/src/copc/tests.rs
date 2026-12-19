@@ -112,6 +112,7 @@ struct Scanned {
     stats: CopcScanStats,
     rows: Vec<Row>,
     batch_sizes: Vec<usize>,
+    arrow_bytes: u64,
 }
 
 fn scan_rows<R: Read + Seek>(
@@ -121,8 +122,10 @@ fn scan_rows<R: Read + Seek>(
 ) -> Result<Scanned> {
     let mut rows = Vec::new();
     let mut batch_sizes = Vec::new();
+    let mut arrow_bytes = 0;
     let stats = scan(source, bounds, batch_size, &point_schema(), &mut |batch| {
         batch_sizes.push(batch.num_rows());
+        arrow_bytes += batch.get_array_memory_size() as u64;
         let column = |index: usize| {
             batch
                 .column(index)
@@ -147,6 +150,7 @@ fn scan_rows<R: Read + Seek>(
         stats,
         rows,
         batch_sizes,
+        arrow_bytes,
     })
 }
 
@@ -170,6 +174,14 @@ fn full_scan_returns_every_level_and_matches_independent_las_decoder() {
     assert_eq!(full.stats.candidate_rows, 10);
     assert!(!full.stats.bounded);
     assert!(full.stats.requested_bytes > 0 && full.stats.read_calls > 0);
+    // ADR 0004 hooks: decode time and the Arrow memory actually handed to the sink.
+    assert!(full.stats.decode_ns > 0);
+    assert_eq!(full.stats.arrow_bytes, full.arrow_bytes);
+    assert!(full.arrow_bytes > 0);
+    assert_eq!(
+        full.stats.revalidate_ns, None,
+        "only the provider revalidates"
+    );
 
     // Independent baseline: las 0.11 + laz 0.13 read the file as ordinary LAZ.
     let mut reader = las::Reader::from_path(&fixture.path).unwrap();

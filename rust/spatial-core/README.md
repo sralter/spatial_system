@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-19T19:56:05Z
+Last updated: 2026-12-19T20:25:57Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -297,6 +297,32 @@ The [006a](../../docs/sprints/006_selective_copc/006a_walkthrough.md),
 [006b](../../docs/sprints/006_selective_copc/006b_walkthrough.md) and
 [006c](../../docs/sprints/006_selective_copc/006c_walkthrough.md) walkthroughs
 explain the design and outputs.
+
+## Engine measurements (007c)
+
+[ADR 0004](../../docs/decisions/0004-engine-measurement-dataset.md) defines an
+append-only dataset of query time and memory. `CopcScanStats` adds three engine
+checkpoints:
+- `decode_ns`: copc-rs open, pruning, decode and batch building;
+- `arrow_bytes`: Arrow memory emitted by the scan;
+- `revalidate_ns`: provider only.
+
+The release-built `engine_measurements` example measures one (source, case, mode)
+per process. It times the open, register, logical, physical and execute phases.
+It takes macOS memory readings through the `libc` dev-dependency, checks every
+answer against the oracle, and appends CSV rows. One sweep runs all 16
+processes:
+
+```sh
+# From the repository root. Builds the release runner (target/release), creates
+# data/final/engine_measurements/<run-id>/ and never overwrites an earlier run.
+rust/spatial-core/scripts/measure_engine.sh \
+  data/raw/synthetic_copc/v1/<run>/fixture.copc.laz \
+  data/raw/synthetic_copc/v2/<run>/fixture.copc.laz
+```
+
+The [007c walkthrough](../../docs/sprints/007_engine_checkpoint/007c_walkthrough.md)
+explains the fields and how to read a run.
 
 ## Run and verify
 

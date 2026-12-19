@@ -17,6 +17,7 @@ use std::panic::{self, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
+use std::time::{Duration, Instant};
 
 use copc_rs::{Bounds, BoundsSelection, CopcReader, LodSelection, Vector};
 use datafusion::arrow::array::{Float64Array, UInt8Array};
@@ -68,6 +69,16 @@ pub struct CopcScanStats {
     pub requested_bytes: u64,
     /// `Read::read` calls the decoder made while decoding points.
     pub read_calls: u64,
+    /// Monotonic wall time of this decode step, in nanoseconds: copc-rs open
+    /// (header and hierarchy), pruning, point decode and batch building, including
+    /// the caller's batch sink. Measured inside `copc::scan` (ADR 0004).
+    pub decode_ns: u64,
+    /// Arrow array memory (`get_array_memory_size`) of every batch this scan
+    /// emitted, in bytes: engine data only, not process memory.
+    pub arrow_bytes: u64,
+    /// Monotonic wall time of the provider's revalidation before decoding, in
+    /// nanoseconds. `None` when `copc::scan` is called without the provider.
+    pub revalidate_ns: Option<u64>,
 }
 
 /// A validated small COPC source: coordinate metadata plus its root cube.
@@ -373,6 +384,7 @@ pub(crate) fn scan<R: Read + Seek>(
     if batch_size == 0 {
         return Err(DataFusionError::Plan("batch size must be positive".into()));
     }
+    let started = Instant::now();
     let bytes = Arc::new(AtomicU64::new(0));
     let calls = Arc::new(AtomicU64::new(0));
     let counting = Counting {
@@ -393,6 +405,11 @@ pub(crate) fn scan<R: Read + Seek>(
             .map_err(external)?;
         let planned_points = points.size_hint().0 as u64;
         let mut candidate_rows = 0_u64;
+        let mut arrow_bytes = 0_u64;
+        let mut emit = |batch: RecordBatch| {
+            arrow_bytes += batch.get_array_memory_size() as u64;
+            sink(batch)
+        };
         let mut columns = Columns::with_capacity(batch_size);
         for point in points.by_ref() {
             if ![point.x, point.y, point.z]
@@ -406,7 +423,7 @@ pub(crate) fn scan<R: Read + Seek>(
             columns.push(point.x, point.y, point.z, u8::from(point.classification));
             candidate_rows += 1;
             if columns.len() == batch_size {
-                sink(columns.take(schema, batch_size)?)?;
+                emit(columns.take(schema, batch_size)?)?;
             }
         }
         if points.size_hint().0 != 0 {
@@ -420,7 +437,7 @@ pub(crate) fn scan<R: Read + Seek>(
             )));
         }
         if columns.len() > 0 {
-            sink(columns.take(schema, batch_size)?)?;
+            emit(columns.take(schema, batch_size)?)?;
         }
         Ok(CopcScanStats {
             bounded,
@@ -429,8 +446,16 @@ pub(crate) fn scan<R: Read + Seek>(
             candidate_rows,
             requested_bytes: bytes.load(Relaxed),
             read_calls: calls.load(Relaxed),
+            decode_ns: nanos(started.elapsed()),
+            arrow_bytes,
+            revalidate_ns: None,
         })
     })
+}
+
+/// Whole nanoseconds of a duration, saturating at `u64::MAX` (about 584 years).
+pub(crate) fn nanos(duration: Duration) -> u64 {
+    u64::try_from(duration.as_nanos()).unwrap_or(u64::MAX)
 }
 
 #[derive(Default)]

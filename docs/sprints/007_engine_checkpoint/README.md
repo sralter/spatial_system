@@ -1,10 +1,10 @@
 # Sprint 007 — Measured local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T19:46:31Z
+Last updated: 2026-12-19T20:47:00Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 2 — 007a accepted 2026-12-19 · **Status:** 007b implemented 2026-12-19; human review pending
+> **Phase:** 2 — 007a accepted 2026-12-19 · **Status:** 007c implemented 2026-12-19; human review pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/007-engine-checkpoint`, from `main` at `9733807` (Sprint 006 merged)
 
@@ -93,8 +93,8 @@ supporting component instead of silently expanding a lesson.
 | ID | Topic | Tier | Status |
 |---|---|---|---|
 | 007a | [Workload and metric assessment](007a_measurement_contract.md) · [walkthrough](007a_walkthrough.md) | A | Accepted 2026-12-19 · [ADR 0004](../../decisions/0004-engine-measurement-dataset.md) |
-| 007b | [Seeded fixture v2 and oracle](007b_copc_fixture_v2.md) · [walkthrough](007b_walkthrough.md) | B | Implemented 2026-12-19 (delegated); human review pending |
-| 007c | [Engine hooks, runner and first sweep](007c_bounded_measurement_runner.md) | B | Draft; superseding note added 2026-12-19 |
+| 007b | [Seeded fixture v2 and oracle](007b_copc_fixture_v2.md) · [walkthrough](007b_walkthrough.md) | B | Accepted 2026-12-19 |
+| 007c | [Engine hooks, runner and first sweep](007c_bounded_measurement_runner.md) · [walkthrough](007c_walkthrough.md) | B | Implemented 2026-12-19 (delegated); human review pending |
 | 007d | [Interpretation and local engine checkpoint](007d_engine_review_and_handoff.md) | B | Draft (renumbered from 007c) |
 
 ## Proposed decisions and unresolved gates
@@ -180,5 +180,7 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 dev-dependency. The memory decision is now
 [ADR 0004](../../decisions/0004-engine-measurement-dataset.md). 007b is
 implemented with the human's attempt waived. Fixture v2 is retained under
-`data/raw/synthetic_copc/v2/`. Next, the human reviews 007b. 007c and 007d are not
-assigned.
+`data/raw/synthetic_copc/v2/`. The human accepted 007b and delegated 007c with a
+waived attempt. 007c is implemented, and the first measurement run is
+`data/final/engine_measurements/20261219T204057Z/`, with 96 of 96 observations
+correct. Next, the human reviews 007c. 007d is not assigned.

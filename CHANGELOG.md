@@ -2,12 +2,22 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-19T19:46:31Z
+Last updated: 2026-12-19T20:47:00Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-19
+
+- Human accepted 007b. Implemented the delegated
+  [007c measurement runner](docs/sprints/007_engine_checkpoint/007c_bounded_measurement_runner.md);
+  human review pending. `CopcScanStats` now reports decode time, Arrow bytes and
+  revalidation time. A release-built `engine_measurements` example and
+  `scripts/measure_engine.sh` record per-phase time and macOS memory into
+  `data/final/engine_measurements/<run-id>/`. The first run has 96 of 96
+  observations correct. On fixture v2, selective scans were 3–10× faster than full
+  scans on the bounded boxes, and no different when nothing could be pruned.
+  `libc` is a new dev-dependency.
 
 - Human accepted 007a and the split of Sprint 007 into 007a–007d.
   [ADR 0004](docs/decisions/0004-engine-measurement-dataset.md) records the decision

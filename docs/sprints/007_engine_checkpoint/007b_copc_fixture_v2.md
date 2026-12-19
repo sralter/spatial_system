@@ -1,10 +1,10 @@
 # Lesson 007b — A seeded 10,000-point COPC fixture with an independent oracle
 
 Created: 2026-12-19T19:46:31Z
-Last updated: 2026-12-19T19:56:05Z
+Last updated: 2026-12-19T20:25:57Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implemented 2026-12-19; human review pending · **Handoff:** “Lesson 007b ready” — not granted
+> **Phase:** 3 — accepted by the human on 2026-12-19 · **Handoff:** “Lesson 007b ready” — **granted 2026-12-19**
 
 **Requires:** Accepted 007a (2026-12-19), including the lesson split that created
 this lesson.
@@ -88,7 +88,7 @@ Alternatives not taken:
 
 ## Lesson 007b retrospective (Phase 3 — review)
 
-**Implemented 2026-12-19 (agent, delegated); human review pending.** Teaching
+**Implemented 2026-12-19 (agent, delegated). Accepted by the human on 2026-12-19,** together with the assignment of 007c (attempt waived). Teaching
 companion: [007b_walkthrough.md](007b_walkthrough.md).
 
 **Delivered:**

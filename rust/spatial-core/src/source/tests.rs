@@ -617,6 +617,11 @@ async fn copc_selective_and_full_scan_sql_agree_with_hand_expectations() {
             "{clause}"
         );
         assert_eq!(full_stats.planned_points, 10, "{clause}");
+        for stats in [selective_stats, full_stats] {
+            assert!(stats.revalidate_ns.is_some(), "{clause}");
+            assert!(stats.decode_ns > 0, "{clause}");
+            assert_eq!(stats.arrow_bytes > 0, stats.candidate_rows > 0, "{clause}");
+        }
         assert!(!full_stats.bounded, "{clause}");
         if planned < 10 {
             assert!(

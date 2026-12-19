@@ -1,10 +1,10 @@
 # Lesson 007c — Collect small verified local observations
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T19:46:31Z
+Last updated: 2026-12-19T20:25:57Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment, refreshed against accepted Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 007c ready” — not granted
+> **Phase:** 3 — implemented 2026-12-19; human review pending · **Handoff:** “Lesson 007c ready” — not granted
 
 > **Superseding note (2026-12-19).** The human accepted the [007a contract](007a_measurement_contract.md#measurement-contract-v1-accepted-2026-12-19)
 > and [ADR 0004](../../decisions/0004-engine-measurement-dataset.md), and the lesson
@@ -24,7 +24,7 @@ Last updated: 2026-12-19T19:46:31Z
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
 **Working branch / merge target:** `feature/007-engine-checkpoint` → `main` (exists; created from `main` at `9733807`, Sprint 006 merged).
-**Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
+**Ownership:** The human read and approved this draft and delegated it to the agent on 2026-12-19 with a waived attempt. Teaching companion: [007c_walkthrough.md](007c_walkthrough.md).
 
 ## Objective
 
@@ -160,4 +160,56 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 007c retrospective (Phase 3 — review)
 
-**Not started.**
+**Implemented 2026-12-19 (agent, delegated); human review pending.** Teaching
+companion: [007c_walkthrough.md](007c_walkthrough.md).
+
+**Delivered:**
+- **Engine hooks:** `CopcScanStats` gains `decode_ns`, `arrow_bytes` and
+  `revalidate_ns: Option<u64>`, all tested.
+- **Runner:** `examples/engine_measurements.rs`, with 4 tests, including
+  controlled wrong-answer cases.
+- **Sweep script:** `scripts/measure_engine.sh`.
+- **Dependency:** `libc = "=0.2.191"` as a dev-dependency.
+
+**First run:** `data/final/engine_measurements/20261219T204057Z/` (156 KiB).
+- 96 observations and 16 processes, all `ok`; the multiset check passed 16 of 16.
+- Summary table and reading notes: [walkthrough §8](007c_walkthrough.md#8-reading-the-first-run).
+
+**Verification** (`--locked --offline --jobs 2`, 2026-12-19):
+
+| Check | Result |
+|---|---|
+| `cargo test --lib --examples` (debug) | 75 library + 4 runner + 3 existing example tests passed (one fix first: `TreeNode` import for `exists`) |
+| clippy `--lib --tests` + `engine_measurements`, `write_copc_fixture_v2`, `copc_query_evidence`, `-D warnings` | Clean |
+| rustfmt `--check` on the changed Rust files | Clean, after applying rustfmt |
+| Debug smoke run (scratch CSV, discarded) | 6 of 6 `ok` |
+| Release build + sweep via the script | Built in 15 m 10 s; sweep 4 s; exit 0 |
+
+**Resources:**
+- **`cargo clean` at the human's request:** removed 3.1 GiB before starting.
+- **`cargo clean --profile dev`:** removed 2.6 GiB of debug artifacts before the
+  release build, so only one artifact tree existed at a time.
+- **Release tree:** 1.1 GiB, kept for 007d reruns. 126 GiB free.
+- **Lockfile:** one line added, `"libc"` in `spatial-core`'s dependency list.
+  007a had predicted no change. There was no download and no new package.
+
+**Differences from the contract and draft:**
+- `revalidate_ns` is `Option` (None outside the provider).
+- The lockfile changed by one line.
+- The script also keeps the raw per-process logs under `raw/`.
+- Draft file name `measure_local_query.rs` became `engine_measurements.rs`, as
+  agreed in 007a.
+
+**Findings for 007d:**
+- `arrow_bytes` counts reserved batch capacity (25.4 KiB per 1,024-row batch).
+- Process memory is flat at about 35 MiB RSS.
+- The first process has a 1.59 s launch outlier, outside all query timers.
+- `ri_diskio_bytesread` could add process disk I/O in a later schema version.
+
+**Not established:**
+- no statistics, a single machine and run, and a warm, uncontrolled cache;
+- the run comes from a dirty tree; a rerun after commit would carry a clean
+  revision.
+
+**Next:** the human reviews 007c and accepts it or asks for changes. 007d needs
+its own assignment.

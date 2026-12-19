@@ -7,7 +7,7 @@ use std::io::BufReader;
 use std::path::{Path, PathBuf};
 use std::pin::Pin;
 use std::sync::{Arc, Mutex};
-use std::time::SystemTime;
+use std::time::{Instant, SystemTime};
 
 use datafusion::arrow::datatypes::SchemaRef;
 use datafusion::arrow::record_batch::RecordBatch;
@@ -250,6 +250,7 @@ impl LocalPointTable {
                 "COPC load requested for a LAS table".into(),
             ));
         };
+        let revalidation = Instant::now();
         self.check_stamp()?;
         let current = copc::inspect(&self.path)?;
         self.check_stamp()?;
@@ -258,15 +259,17 @@ impl LocalPointTable {
                 "local point source metadata changed since registration".into(),
             ));
         }
+        let revalidate_ns = copc::nanos(revalidation.elapsed());
         let bounds = match mode {
             CopcScanMode::Selective => copc::query_bounds(&cube, filters),
             CopcScanMode::FullScan => None,
         };
         let source = BufReader::new(File::open(&self.path)?);
         let mut materialized = Materialized::new(row_limit, byte_limit);
-        let stats = copc::scan(source, bounds, batch_size, &self.schema, &mut |batch| {
+        let mut stats = copc::scan(source, bounds, batch_size, &self.schema, &mut |batch| {
             materialized.push(batch)
         })?;
+        stats.revalidate_ns = Some(revalidate_ns);
         self.check_stamp()?;
         if let Ok(mut last) = self.last_copc_scan.lock() {
             *last = Some(stats);

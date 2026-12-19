@@ -1,15 +1,16 @@
 # ADR 0004 — Record engine time and memory as an append-only measurement dataset
 
 Created: 2026-12-19T19:46:31Z
-Last updated: 2026-12-19T19:46:31Z
+Last updated: 2026-12-19T20:47:00Z
 
 **Status:** Accepted by the human on 2026-12-19: decision 3 in
 [Lesson 007a](../sprints/007_engine_checkpoint/007a_measurement_contract.md#human-decisions-2026-12-19),
 formalized here at their request.
 **Context revision:** `1c538757798e07a761c369d47b330b176a75eade` (committed 007a
 contract on `feature/007-engine-checkpoint`).
-**Implementation revision:** pending. The engine hooks, runner and first run belong to
-Lesson 007c.
+**Implementation revision:** Lesson 007c, uncommitted on top of `5734316`
+(2026-12-19), human review pending. The first run is
+`data/final/engine_measurements/20261219T204057Z/`.
 
 ## Context
 
