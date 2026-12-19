@@ -14,7 +14,7 @@ use datafusion::arrow::record_batch::RecordBatch;
 use datafusion::catalog::{MemTable, Session, TableProvider};
 use datafusion::error::Result;
 use datafusion::logical_expr::{Expr, TableProviderFilterPushDown, TableType};
-use datafusion::physical_plan::{ExecutionPlan, displayable};
+use datafusion::physical_plan::{ExecutionPlan, collect, displayable};
 use datafusion::prelude::SessionContext;
 
 #[derive(Debug)]
@@ -160,12 +160,18 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         let frame = context
             .sql(&format!("SELECT * FROM points WHERE {clause}"))
             .await?;
-        let plan = frame.clone().create_physical_plan().await?;
+        // Execute the plan just built: `DataFrame::collect` would plan (and scan) again.
+        let task_ctx = Arc::new(frame.task_ctx());
+        let plan = frame.create_physical_plan().await?;
         let residual = displayable(plan.as_ref())
             .indent(false)
             .to_string()
             .contains("FilterExec");
-        let rows: usize = frame.collect().await?.iter().map(|b| b.num_rows()).sum();
+        let rows: usize = collect(plan, task_ctx)
+            .await?
+            .iter()
+            .map(|b| b.num_rows())
+            .sum();
         let verdict = match expected {
             Some(count) if count == rows => "PASS",
             Some(_) => {

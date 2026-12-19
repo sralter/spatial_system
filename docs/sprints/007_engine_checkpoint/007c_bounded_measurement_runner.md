@@ -1,12 +1,24 @@
-# Lesson 007b — Collect small verified local observations
+# Lesson 007c — Collect small verified local observations
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-18T23:08:56Z
+Last updated: 2026-12-19T19:46:31Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment, refreshed against accepted Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 007b ready” — not granted
+> **Phase:** 1 — draft assignment, refreshed against accepted Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 007c ready” — not granted
 
-**Requires:** Explicit human acceptance of 007a.
+> **Superseding note (2026-12-19).** The human accepted the [007a contract](007a_measurement_contract.md#measurement-contract-v1-accepted-2026-12-19)
+> and [ADR 0004](../../decisions/0004-engine-measurement-dataset.md), and the lesson
+> split renumbered this lesson from 007b. Where the text below differs, the contract
+> wins.
+> - **Deliverables:** engine hooks (`revalidate_ns`, `decode_ns`, `arrow_bytes`),
+>   `examples/engine_measurements.rs` (release build, `libc` dev-dependency),
+>   `scripts/measure_engine.sh`, and the first sweep of 8 cases × 2 modes into
+>   `data/final/engine_measurements/<run-id>/`.
+> - **Already fixed:** the two examples no longer re-plan via `DataFrame::collect`.
+> - **Assumes** fixture v2 from 007b.
+> - The file name `measure_local_query.rs` below is replaced by the contract's names.
+
+**Requires:** Explicit human acceptance of 007b (fixture v2).
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
 **Parent record:** [Bundle overview](README.md); [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
@@ -142,10 +154,10 @@ acceptance. [Resource/setup boundaries](README.md#resource-and-verification-enve
 apply; resolve missing prerequisites before dependent code. Optional questions and
 hints are assistance, not a compulsory solo attempt or examination.
 
-**Label:** **Lesson 007b ready** — the stated outcome/evidence and limitations
+**Label:** **Lesson 007c ready** — the stated outcome/evidence and limitations
 are reviewed and explicitly accepted by the human. Passing checks alone does not
 grant it. Stop at this lesson; later implementation needs its own instruction.
 
-## Lesson 007b retrospective (Phase 3 — review)
+## Lesson 007c retrospective (Phase 3 — review)
 
 **Not started.**

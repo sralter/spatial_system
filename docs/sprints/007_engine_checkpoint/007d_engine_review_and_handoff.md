@@ -1,12 +1,12 @@
-# Lesson 007c — Interpret results and accept the local engine checkpoint
+# Lesson 007d — Interpret results and accept the local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-18T23:08:56Z
+Last updated: 2026-12-19T19:46:31Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment, refreshed against accepted Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 007c ready” — not granted
+> **Phase:** 1 — draft assignment, refreshed against accepted Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 007d ready” — not granted
 
-**Requires:** Explicit human acceptance of 007b.
+**Requires:** Explicit human acceptance of 007c (renumbered from 007b by the accepted 2026-12-19 split).
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
 **Parent record:** [Bundle overview](README.md); [platform roadmap](../spatial_edge_platform_sprint_1_v0.0.1.md).
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
@@ -131,10 +131,10 @@ acceptance. [Resource/setup boundaries](README.md#resource-and-verification-enve
 apply; resolve missing prerequisites before dependent code. Optional questions and
 hints are assistance, not a compulsory solo attempt or examination.
 
-**Label:** **Lesson 007c ready** — the stated outcome/evidence and limitations
+**Label:** **Lesson 007d ready** — the stated outcome/evidence and limitations
 are reviewed and explicitly accepted by the human. Passing checks alone does not
 grant it. Stop at this lesson; later implementation needs its own instruction.
 
-## Lesson 007c retrospective (Phase 3 — review)
+## Lesson 007d retrospective (Phase 3 — review)
 
 **Not started.**

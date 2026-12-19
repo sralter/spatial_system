@@ -1,10 +1,10 @@
 # Sprint 007 — Measured local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T19:23:12Z
+Last updated: 2026-12-19T19:46:31Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 2 — 007a delivered 2026-12-19 · **Status:** 007a human review pending
+> **Phase:** 2 — 007a accepted 2026-12-19 · **Status:** 007b implemented 2026-12-19; human review pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/007-engine-checkpoint`, from `main` at `9733807` (Sprint 006 merged)
 
@@ -82,7 +82,7 @@ empty post-implementation walkthroughs are created in advance.
 
 **Hard entry gate:** Accepted Sprint 006 — **met 2026-12-18**; review and explicitly assign 007a. Acceptance of 007a gates its implementation lessons.
 
-Work in order: **007a → 007b → 007c**. Each lesson is an independently reviewable assignment;
+Work in order: **007a → 007b → 007c → 007d** (split accepted 2026-12-19). Each lesson is an independently reviewable assignment;
 its human acceptance gates the next. All four future drafts may be read now, but
 that is planning, not authorization to execute them together. Refresh downstream
 choices when reader/API/fixture feasibility changes. Split a newly discovered
@@ -92,9 +92,10 @@ supporting component instead of silently expanding a lesson.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 007a | [Workload and metric assessment](007a_measurement_contract.md) · [walkthrough](007a_walkthrough.md) | A | Delivered 2026-12-19 (delegated); human review pending |
-| 007b | [Minimal verified local observations](007b_bounded_measurement_runner.md) | B | Draft; human review pending |
-| 007c | [Interpretation and local engine checkpoint](007c_engine_review_and_handoff.md) | B | Draft; human review pending |
+| 007a | [Workload and metric assessment](007a_measurement_contract.md) · [walkthrough](007a_walkthrough.md) | A | Accepted 2026-12-19 · [ADR 0004](../../decisions/0004-engine-measurement-dataset.md) |
+| 007b | [Seeded fixture v2 and oracle](007b_copc_fixture_v2.md) · [walkthrough](007b_walkthrough.md) | B | Implemented 2026-12-19 (delegated); human review pending |
+| 007c | [Engine hooks, runner and first sweep](007c_bounded_measurement_runner.md) | B | Draft; superseding note added 2026-12-19 |
+| 007d | [Interpretation and local engine checkpoint](007d_engine_review_and_handoff.md) | B | Draft (renumbered from 007c) |
 
 ## Proposed decisions and unresolved gates
 
@@ -175,15 +176,9 @@ currently ungranted; no execution/experiment or human understanding is asserted.
 
 ## Next review action
 
-**2026-12-19:** 007a delivered as a delegated lesson:
-- the [measurement contract v1](007a_measurement_contract.md#measurement-contract-v1-delivered-2026-12-19-human-acceptance-pending);
-- its [walkthrough](007a_walkthrough.md).
-
-Next, the human reviews and accepts the contract, or asks for changes. The review
-covers:
-- the proposed split into 007b (fixture v2), 007c (hooks, runner and first sweep)
-  and 007d (interpretation, today's 007c);
-- the `libc` dev-dependency.
-
-After acceptance, this README and the later drafts are rewritten to match. No
-lesson after 007a is assigned.
+**2026-12-19:** The human accepted 007a, the four-lesson split and the `libc`
+dev-dependency. The memory decision is now
+[ADR 0004](../../decisions/0004-engine-measurement-dataset.md). 007b is
+implemented with the human's attempt waived. Fixture v2 is retained under
+`data/raw/synthetic_copc/v2/`. Next, the human reviews 007b. 007c and 007d are not
+assigned.

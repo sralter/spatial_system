@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-18T22:53:42Z
+Last updated: 2026-12-19T19:56:05Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -269,13 +269,22 @@ file (LAS 1.4, compressed format 6, at most 1 MiB), read through copc-rs 0.5.0
   Neither is disk I/O, and concurrent scans overwrite the value.
 - `LocalPointTable::open` and `LocalPointReader` still reject COPC.
 
-The fixture v1 recipe and writer live in
-[`src/tools/copc_fixture.rs`](src/tools/copc_fixture.rs). Tests regenerate the
-fixture in temporary directories, so they don't need the ignored `data/` run.
+The fixture v1 recipe and the shared writer live in
+[`src/tools/copc_fixture.rs`](src/tools/copc_fixture.rs).
+
+Fixture v2 (007b) lives in
+[`src/tools/copc_fixture_v2.rs`](src/tools/copc_fixture_v2.rs). It is 10,000
+seeded `chacha8-grid-v1` rows (seed 7) with class 12 written as 1, plus an oracle
+of plain Rust predicates for its five cases.
+
+Tests regenerate both fixtures in temporary directories, so they don't need the
+ignored `data/` runs.
 
 ```sh
 # Writes a new ignored run directory; choose an unused name.
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<new-run>"
+# 007b: seeded fixture v2; prints its layout and the oracle's expected answers.
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_copc_fixture_v2 --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v2/<new-run>"
 # 006a read-only checks against the recipe; prints skipped-work signals.
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example inspect_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<run>/fixture.copc.laz"
 # In-memory: filter forms DataFusion 56 offers a provider.

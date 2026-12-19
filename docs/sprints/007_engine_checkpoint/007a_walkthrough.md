@@ -5,7 +5,7 @@ Last updated: 2026-12-19T19:23:12Z
 
 On 2026-12-19 the human decided 007a's three open choices and delegated the
 lesson. This companion explains how the
-[measurement contract](007a_measurement_contract.md#measurement-contract-v1-delivered-2026-12-19-human-acceptance-pending)
+[measurement contract](007a_measurement_contract.md#measurement-contract-v1-accepted-2026-12-19)
 was designed and why each rule is there. It doesn't establish human understanding
 or acceptance; 007a review is pending.
 

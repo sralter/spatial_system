@@ -2,12 +2,21 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-19T19:23:12Z
+Last updated: 2026-12-19T19:46:31Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-19
+
+- Human accepted 007a and the split of Sprint 007 into 007a–007d.
+  [ADR 0004](docs/decisions/0004-engine-measurement-dataset.md) records the decision
+  to keep time and memory as an append-only measurement dataset. Started the
+  delegated [007b fixture v2](docs/sprints/007_engine_checkpoint/007b_copc_fixture_v2.md):
+  a seeded 10,000-point COPC fixture with an oracle independent of the engine.
+  v1's writer is now shared through `write_recipe`. The `copc_query_evidence` and
+  `probe_filter_pushdown` examples no longer plan, and decode, twice. New backlog
+  items cover COPC multi-page hierarchies and class-12/point-flag semantics.
 
 - Delivered the delegated [007a measurement contract](docs/sprints/007_engine_checkpoint/007a_measurement_contract.md);
   human review pending. It adds a seeded 10,000-point fixture v2 with an

@@ -1,10 +1,10 @@
 # Lesson 007a — Design measurements that answer a precise engine question
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T19:23:12Z
+Last updated: 2026-12-19T19:46:31Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** A
-> **Phase:** 3 — contract delivered 2026-12-19; human review pending · **Handoff:** “Lesson 007a ready” — not granted
+> **Phase:** 3 — accepted by the human on 2026-12-19 · **Handoff:** “Lesson 007a ready” — **granted 2026-12-19**
 
 **Requires:** Accepted Sprint 006 — **met 2026-12-18**; draft reviewed and assigned 2026-12-19.
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -178,7 +178,7 @@ that meets it:
 There is no tracing framework, allocator profiler or general metrics library.
 Later components add their own named phases under the same schema.
 
-## Measurement contract v1 (delivered 2026-12-19; human acceptance pending)
+## Measurement contract v1 (accepted 2026-12-19)
 
 ### Question and what would falsify it
 
@@ -348,8 +348,14 @@ contract proposes four lessons instead of three:
 2. **007c:** engine hooks, runner, script and the first sweep.
 3. **007d:** interpretation and handoff, today's 007c.
 
-The README and later drafts will be rewritten to match once this contract is
-accepted.
+The human accepted the split on 2026-12-19. The
+README and lesson files are renumbered to match:
+- [007b](007b_copc_fixture_v2.md): fixture v2;
+- [007c](007c_bounded_measurement_runner.md): runner;
+- [007d](007d_engine_review_and_handoff.md): interpretation and handoff.
+
+The memory decision is formalized as
+[ADR 0004](../../decisions/0004-engine-measurement-dataset.md).
 
 ## Assumptions and handoff
 
@@ -366,9 +372,17 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 007a retrospective (Phase 3 — review)
 
-**Delivered 2026-12-19 (agent, delegated); human review and acceptance pending.**
+**Delivered 2026-12-19 (agent, delegated). Accepted by the human on 2026-12-19.**
 
-- **Outcome:** the [measurement contract v1](#measurement-contract-v1-delivered-2026-12-19-human-acceptance-pending)
+The human:
+- accepted the lesson split and the `libc` dev-dependency;
+- asked for the memory decision to be formalized as an ADR, now
+  [ADR 0004](../../decisions/0004-engine-measurement-dataset.md);
+- asked that the double decode be fixed. Both examples now execute the plan they
+  built; the fix is recorded in [007b](007b_copc_fixture_v2.md#lesson-007b-retrospective-phase-3--review);
+- assigned 007b with a waived attempt.
+
+- **Outcome:** the [measurement contract v1](#measurement-contract-v1-accepted-2026-12-19)
   covering the human's three decisions, and the teaching companion
   [007a_walkthrough.md](007a_walkthrough.md).
 - **Evidence:** facts were checked by reading pinned sources in the local Cargo
