@@ -29,6 +29,7 @@ cargo build --manifest-path "$manifest_path" --release --example engine_measurem
 runner=rust/spatial-core/target/release/examples/engine_measurements
 [ -x "$runner" ] || { echo "release runner not found at $runner" >&2; exit 2; }
 
+schema=2   # must match SCHEMA_VERSION in examples/engine_measurements.rs
 run_id=$(date -u +%Y%m%dT%H%M%SZ)
 root=data/final/engine_measurements
 mkdir -p "$root"
@@ -39,7 +40,7 @@ mkdir "$dir/raw"
 dirty=false
 [ -z "$(git status --porcelain)" ] || dirty=true
 {
-    echo "schema_version=1"
+    echo "schema_version=$schema"
     echo "run_id=$run_id"
     echo "git_revision=$(git rev-parse HEAD)"
     echo "git_dirty=$dirty"
@@ -53,6 +54,7 @@ dirty=false
     echo "order=one process per (source, case, mode); modes alternate, first mode flips per case"
     echo "repetitions=1 warm-up + 5 measured per process; fresh table and SessionContext per observation"
     echo "timer=std::time::Instant, nanoseconds; empty CSV field = unavailable"
+    echo "disk_read=ri_diskio_bytesread, cumulative bytes read from storage by the process (schema 2)"
     for fixture in "$1" "$2"; do
         echo "fixture=$fixture bytes=$(stat -f %z "$fixture") sha256=$(shasum -a 256 "$fixture" | cut -d' ' -f1)"
         layout="$(dirname "$fixture")/layout.txt"
@@ -95,7 +97,7 @@ do
         sys=$(awk '/ real /{print $5}' "$time_log")
         rss=$(awk '/maximum resident set size/{print $1}' "$time_log")
         footprint=$(awk '/peak memory footprint/{print $1}' "$time_log")
-        echo "1,$run_id,$process,$source,$case,$mode,$exit_status,$multiset,$real,$user,$sys,$rss,$footprint" \
+        echo "$schema,$run_id,$process,$source,$case,$mode,$exit_status,$multiset,$real,$user,$sys,$rss,$footprint" \
             >> "$dir/processes.csv"
         echo "process=$process $source $case $mode exit=$exit_status multiset=$multiset real_s=$real"
         if [ "$exit_status" -ne 0 ]; then status=$exit_status; fi

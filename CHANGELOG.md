@@ -2,12 +2,24 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-19T20:47:00Z
+Last updated: 2026-12-19T21:14:25Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-19
+
+- Human accepted 007c. Measurements now also record process disk reads (schema 2,
+  [ADR 0004 amendment 1](docs/decisions/0004-engine-measurement-dataset.md#amendment-1--schema-2-adds-process-disk-reads-2026-12-19)).
+  Delivered the delegated 007d
+  [local engine checkpoint report](docs/reports/local_engine_checkpoint.md) in a
+  new `docs/reports/` directory. Across two runs, 192 of 192 observations were
+  correct. On the 10,000-point fixture, selective scans planned 6–32% of the
+  decodes and were 3–12× faster on bounded boxes, and no different when nothing
+  could be pruned. The OS cache served every query's reads (0 bytes from disk).
+  The report recommends keeping the engine in this repository and proposes
+  streaming decode as the next direction; Spark and orchestrators are future
+  work. Sprint 007 acceptance pending.
 
 - Human accepted 007b. Implemented the delegated
   [007c measurement runner](docs/sprints/007_engine_checkpoint/007c_bounded_measurement_runner.md);

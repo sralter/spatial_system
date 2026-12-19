@@ -7,7 +7,7 @@
 //! appends one CSV row. One warm-up plus five measured repetitions, then one
 //! untimed row-multiset check whose status is printed for the orchestration script.
 //!
-//! Memory readings use macOS calls through `libc` (dev-dependency only); the
+//! Memory and disk-read readings use macOS calls through `libc` (dev-dependency only); the
 //! runner refuses other platforms rather than mislabel units. Empty CSV fields are
 //! unavailable values, never zero. Build with `--release` for recorded runs.
 //!
@@ -35,7 +35,8 @@ use spatial_core::tools::copc_fixture::{self as v1, Row};
 use spatial_core::tools::copc_fixture_v2 as v2;
 
 /// Bump when a column is added, removed or changes meaning (ADR 0004).
-const SCHEMA_VERSION: u32 = 1;
+/// v2 (2026-12-19, 007d): adds the `disk_read_*_bytes` columns.
+const SCHEMA_VERSION: u32 = 2;
 const WARMUPS: usize = 1;
 const REPETITIONS: usize = 5;
 
@@ -43,7 +44,7 @@ const HEADER: &str = "schema_version,run_id,source,case,mode,process,repetition,
 status,rows,mean_z,open_ns,register_ns,logical_ns,physical_ns,execute_ns,query_ns,\
 revalidate_ns,decode_ns,arrow_bytes,planned_points,candidate_rows,requested_bytes,\
 read_calls,footprint_open_bytes,footprint_physical_bytes,footprint_execute_bytes,\
-peak_rss_bytes";
+peak_rss_bytes,disk_read_open_bytes,disk_read_physical_bytes,disk_read_execute_bytes";
 
 /// v1 cases from the 007a contract, mapped to their hand-derived `QUERIES` names.
 const V1_CASES: [(&str, &str); 3] = [
@@ -120,6 +121,9 @@ struct Observation {
     footprint_open: Option<u64>,
     footprint_physical: Option<u64>,
     footprint_execute: Option<u64>,
+    disk_read_open: Option<u64>,
+    disk_read_physical: Option<u64>,
+    disk_read_execute: Option<u64>,
     peak_rss: Option<u64>,
 }
 
@@ -180,8 +184,10 @@ fn aggregate(batches: &[RecordBatch]) -> Option<(u64, Option<f64>)> {
 }
 
 async fn observe(path: &Path, mode: CopcScanMode, case: &Case) -> Observation {
+    let open = memory::sample();
     let mut observation = Observation {
-        footprint_open: memory::footprint_bytes(),
+        footprint_open: open.footprint,
+        disk_read_open: open.disk_read,
         ..Default::default()
     };
     let expected = v2::count_and_mean_z(&case.expected);
@@ -203,13 +209,19 @@ async fn observe(path: &Path, mode: CopcScanMode, case: &Case) -> Observation {
         let task_ctx = Arc::new(frame.task_ctx());
         let plan = frame.create_physical_plan().await?;
         observation.physical_ns = nanos(started);
-        observation.footprint_physical = memory::footprint_bytes();
+        let physical = memory::sample();
+        (
+            observation.footprint_physical,
+            observation.disk_read_physical,
+        ) = (physical.footprint, physical.disk_read);
 
         let started = Instant::now();
         let batches = collect(Arc::clone(&plan), task_ctx).await?;
         observation.execute_ns = nanos(started);
         observation.query_ns = nanos(query);
-        observation.footprint_execute = memory::footprint_bytes();
+        let executed = memory::sample();
+        (observation.footprint_execute, observation.disk_read_execute) =
+            (executed.footprint, executed.disk_read);
         observation.peak_rss = memory::peak_rss_bytes();
 
         // Validation happens after the timed interval.
@@ -324,6 +336,9 @@ fn csv_row(labels: &Labels<'_>, repetition: usize, warmup: bool, o: &Observation
         field(o.footprint_physical),
         field(o.footprint_execute),
         field(o.peak_rss),
+        field(o.disk_read_open),
+        field(o.disk_read_physical),
+        field(o.disk_read_execute),
     ]
     .join(",")
 }
@@ -346,8 +361,20 @@ mod memory {
         u64::try_from(usage.ru_maxrss).ok()
     }
 
-    /// Current physical footprint (Activity Monitor's "Memory"), in bytes.
-    pub fn footprint_bytes() -> Option<u64> {
+    /// One `proc_pid_rusage` reading: current physical footprint (Activity
+    /// Monitor's "Memory") and bytes this process has read from storage since it
+    /// started (`ri_diskio_bytesread`, cumulative; page-cache hits don't count).
+    pub fn sample() -> super::Sample {
+        let Some(info) = rusage_v4() else {
+            return super::Sample::default();
+        };
+        super::Sample {
+            footprint: Some(info.ri_phys_footprint),
+            disk_read: Some(info.ri_diskio_bytesread),
+        }
+    }
+
+    fn rusage_v4() -> Option<libc::rusage_info_v4> {
         let mut info = MaybeUninit::<libc::rusage_info_v4>::zeroed();
         // SAFETY: flavor RUSAGE_INFO_V4 writes exactly one `rusage_info_v4` into
         // the buffer; the C API takes it as a `rusage_info_t *` pointer.
@@ -362,7 +389,7 @@ mod memory {
             return None;
         }
         // SAFETY: status 0 means the call initialized the whole struct.
-        Some(unsafe { info.assume_init() }.ri_phys_footprint)
+        Some(unsafe { info.assume_init() })
     }
 }
 
@@ -371,9 +398,16 @@ mod memory {
     pub fn peak_rss_bytes() -> Option<u64> {
         None
     }
-    pub fn footprint_bytes() -> Option<u64> {
-        None
+    pub fn sample() -> super::Sample {
+        super::Sample::default()
     }
+}
+
+/// Process readings taken together at one checkpoint; `None` is unavailable.
+#[derive(Default)]
+struct Sample {
+    footprint: Option<u64>,
+    disk_read: Option<u64>,
 }
 
 async fn run() -> Result<(), Box<dyn Error>> {
@@ -502,8 +536,19 @@ mod tests {
         };
         let row = csv_row(&labels, 0, true, &observation);
         assert_eq!(row.split(',').count(), HEADER.split(',').count());
-        assert!(row.starts_with("1,r,copc-v2,v2-small,full,0,0,true,error:Execution,,"));
+        assert!(row.starts_with("2,r,copc-v2,v2-small,full,0,0,true,error:Execution,,"));
         assert!(!row.contains(",0,0,0"));
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn process_readings_are_available_and_disk_reads_only_grow() {
+        let first = memory::sample();
+        let second = memory::sample();
+        assert!(first.footprint.is_some_and(|bytes| bytes > 0));
+        assert!(memory::peak_rss_bytes().is_some_and(|bytes| bytes > 0));
+        // Cumulative per process: a later reading is never smaller.
+        assert!(second.disk_read >= first.disk_read && first.disk_read.is_some());
     }
 
     #[test]

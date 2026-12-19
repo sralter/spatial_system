@@ -1,10 +1,10 @@
 # Lesson 007c — Collect small verified local observations
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T20:25:57Z
+Last updated: 2026-12-19T21:14:25Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implemented 2026-12-19; human review pending · **Handoff:** “Lesson 007c ready” — not granted
+> **Phase:** 3 — accepted by the human on 2026-12-19 · **Handoff:** “Lesson 007c ready” — **granted 2026-12-19**
 
 > **Superseding note (2026-12-19).** The human accepted the [007a contract](007a_measurement_contract.md#measurement-contract-v1-accepted-2026-12-19)
 > and [ADR 0004](../../decisions/0004-engine-measurement-dataset.md), and the lesson
@@ -160,7 +160,7 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 007c retrospective (Phase 3 — review)
 
-**Implemented 2026-12-19 (agent, delegated); human review pending.** Teaching
+**Implemented 2026-12-19 (agent, delegated). Accepted by the human on 2026-12-19,** who also asked that process disk reads be tracked from then on. That's schema 2, added in 007d. Teaching
 companion: [007c_walkthrough.md](007c_walkthrough.md).
 
 **Delivered:**

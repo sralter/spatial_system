@@ -1,16 +1,17 @@
 # ADR 0004 — Record engine time and memory as an append-only measurement dataset
 
 Created: 2026-12-19T19:46:31Z
-Last updated: 2026-12-19T20:47:00Z
+Last updated: 2026-12-19T21:14:25Z
 
 **Status:** Accepted by the human on 2026-12-19: decision 3 in
 [Lesson 007a](../sprints/007_engine_checkpoint/007a_measurement_contract.md#human-decisions-2026-12-19),
 formalized here at their request.
 **Context revision:** `1c538757798e07a761c369d47b330b176a75eade` (committed 007a
 contract on `feature/007-engine-checkpoint`).
-**Implementation revision:** Lesson 007c, uncommitted on top of `5734316`
-(2026-12-19), human review pending. The first run is
-`data/final/engine_measurements/20261219T204057Z/`.
+**Implementation revision:** `31515aa` (Lesson 007c, schema 1, accepted
+2026-12-19). Schema 2 is uncommitted on top of it, in Lesson 007d. First runs:
+`20261219T204057Z` (schema 1) and `20261219T211357Z` (schema 2), under
+`data/final/engine_measurements/`.
 
 ## Context
 
@@ -134,6 +135,29 @@ holds the field-level definitions and the protocol.
 - Engine decoding moves out of physical planning, for example to lazy decode during
   execution. Phase boundaries and their meanings change, so that needs a schema
   version bump.
+
+## Amendment 1 — schema 2 adds process disk reads (2026-12-19)
+
+The human accepted 007c and asked that a per-process count of bytes read from
+storage be tracked from now on. The decision itself is unchanged; this adds one
+measurement under it.
+
+- **New columns:** `disk_read_open_bytes`, `disk_read_physical_bytes` and
+  `disk_read_execute_bytes` in `observations.csv`.
+- **Source:** `ri_diskio_bytesread` from the same `proc_pid_rusage` call that
+  gives the footprint.
+- **Meaning:** cumulative bytes this process has read from storage since it
+  started. Page-cache hits don't count. The difference between two checkpoints is
+  what a phase read from disk.
+- **Schema:** `schema_version` is now 2, following this ADR's invariant. Schema 1
+  runs keep their meaning, and those columns are simply absent from them.
+- **What it narrows:** 007a listed physical I/O as unavailable. It's now
+  available per process, but it still isn't attributed per scan, and it still
+  isn't the provider's revalidation bytes.
+- **First observation:** in run `20261219T211357Z`, every query phase read 0
+  bytes from storage, so the warm page cache served all fixture reads. Only the
+  first process had read about 1.04 MiB before its first query, consistent with
+  the new binary loading.
 
 ## Evidence
 

@@ -1,10 +1,10 @@
 # Lesson 007d — Interpret results and accept the local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T19:46:31Z
+Last updated: 2026-12-19T21:14:25Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — draft assignment, refreshed against accepted Sprint 006 on 2026-12-18 · **Handoff:** “Lesson 007d ready” — not granted
+> **Phase:** 3 — implemented 2026-12-19; human review and Sprint 007 acceptance pending · **Handoff:** “Lesson 007d ready” — not granted
 
 **Requires:** Explicit human acceptance of 007c (renumbered from 007b by the accepted 2026-12-19 split).
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -12,7 +12,7 @@ Last updated: 2026-12-19T19:46:31Z
 **Reference:** [Co-authoring](../../../.rules/coauthoring_protocol.mdc), [testing](../../../.rules/testing.mdc), [data](../../../.rules/pipeline_io.mdc).
 **Planning branch:** `feature/003-exact-filtering` (human-approved multi-bundle planning exception).
 **Working branch / merge target:** `feature/007-engine-checkpoint` → `main` (exists; created from `main` at `9733807`, Sprint 006 merged).
-**Ownership:** Human implements by default; agent explains, sketches and reviews. This draft delegates no implementation. A later explicit task delegation remains available and requires its teaching companion.
+**Ownership:** The human approved this draft, with two edits, and delegated it to the agent on 2026-12-19 with a waived attempt. Teaching companion: [007d_walkthrough.md](007d_walkthrough.md).
 
 ## Objective
 
@@ -39,9 +39,10 @@ from native point coordinates through the reader, provider, conservative selecti
 residual filter and aggregate. Mark which stages were actually timed and which
 counters were observed. The original roadmap is direction; it is not a result.
 
-Proposed report home: `docs/research/local_engine_checkpoint.md` if a standalone
-report is warranted by the observations; otherwise use this task's retrospective
-and component README. Choose one authoritative home for interpretation, link raw
+Report home (human edit, 2026-12-19): **not** `docs/research/`, which holds
+pre-project research on other open-source software. The report lives in a new
+`docs/reports/` directory:
+[`docs/reports/local_engine_checkpoint.md`](../../reports/local_engine_checkpoint.md). Choose one authoritative home for interpretation, link raw
 safe records in their agreed location, and do not copy a full dataset into docs.
 
 ## Approach and alternatives
@@ -96,8 +97,10 @@ rewriting history.
 Select one next bounded direction after acceptance: a specific streaming/resource
 limitation, autonomous local-worker experiment, a stable client boundary, or another
 explicitly scoped gap. The roadmap's later edge/distributed/hybrid modes remain
-candidates. Do not install Spark, an orchestrator, Swift tooling or remote services
-as incidental handoff work. Distributed aggregation later must combine appropriate
+candidates. **Spark and distributed orchestrators are a future task, explicitly
+not included in this lesson** (human edit, 2026-12-19). Do not install or design
+Spark, an orchestrator, Swift tooling or remote services as incidental handoff
+work. Distributed aggregation later must combine appropriate
 partial state; this sprint does not build that coordinator.
 
 ## Subtasks (Phase 2 checklist)
@@ -120,7 +123,8 @@ merely by finishing the report.
 ## Out of scope
 
 Engine tuning, extra experiments to chase a winning result, repository extraction,
-edge/distributed/hybrid execution, publication and automatic next-sprint work.
+edge/distributed/hybrid execution, Spark and distributed orchestrators (future
+task), publication and automatic next-sprint work.
 
 ## Assumptions and handoff
 
@@ -137,4 +141,47 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 007d retrospective (Phase 3 — review)
 
-**Not started.**
+**Implemented 2026-12-19 (agent, delegated); human review and Sprint 007
+acceptance pending.** Teaching companion: [007d_walkthrough.md](007d_walkthrough.md).
+
+**Delivered:**
+- **Report:** [docs/reports/local_engine_checkpoint.md](../../reports/local_engine_checkpoint.md)
+  covers question and answer, query path, workload, correctness, work and time,
+  memory and disk, limits, reproduction, the extraction assessment ("not now",
+  with triggers) and one next proposal (streaming decode).
+- **New metric, at the human's request:** process disk reads, schema 2. See
+  [ADR 0004 amendment 1](../../decisions/0004-engine-measurement-dataset.md#amendment-1--schema-2-adds-process-disk-reads-2026-12-19).
+
+**Records audited:**
+- runs `20261219T204057Z` (schema 1) and `20261219T211357Z` (schema 2);
+- 192 of 192 observations `ok`, and 32 of 32 multiset checks `ok`;
+- manifests carry both fixtures' SHA-256 and the release profile, with
+  `git_dirty=true` on `5734316` and `31515aa`;
+- no case is omitted, including the slower or noisy v1 cases and the run-2
+  outlier.
+
+**Verification** (`--locked --offline --jobs 2`, 2026-12-19):
+
+| Check | Result |
+|---|---|
+| `cargo test --example engine_measurements` | 5 passed, including the new disk-read test |
+| `cargo test --lib --examples` | 83 passed (75 + 5 + 1 + 2). **The first run reported 82 passed and 1 failed.** Output wasn't captured, so the test is unknown. 16 reruns all passed |
+| clippy `--example engine_measurements --tests -D warnings`; rustfmt `--check` | Clean |
+| Release sweep (schema 2) | Rebuild 44 s; 16 processes, exit 0 |
+
+**Resources:**
+- `target/` holds the release tree (~1.1 GiB) plus a rebuilt debug tree
+  (~3.1 GiB). That's within the 6 GiB ceiling. 126 GiB free.
+- The sprint-end `cargo clean` is suggested after acceptance.
+
+**Differences from the draft:**
+- The report home moved to `docs/reports/`, and Spark and distributed
+  orchestrators are marked as future work (both human edits).
+- The schema 2 metric and a second run were added at the human's request.
+- No chart; the tables were enough.
+
+**Open:** the one non-reproduced test failure. If it recurs, capture its output
+and record it as a backlog item.
+
+**Next:** the human reviews the report and decides on Sprint 007 acceptance and
+on the proposed next direction. Nothing after 007 is assigned.

@@ -1,7 +1,7 @@
 # Lesson 007a — Design measurements that answer a precise engine question
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T19:46:31Z
+Last updated: 2026-12-19T21:14:25Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** A
 > **Phase:** 3 — accepted by the human on 2026-12-19 · **Handoff:** “Lesson 007a ready” — **granted 2026-12-19**
@@ -319,6 +319,10 @@ another. Runs accumulate across sprints. Each run holds:
   `source`, `case`, `mode`, `process`, `repetition`, `warmup`, the table §2 fields,
   `rows`, `mean_z`, `status`.
 - `processes.csv`: one row per process with the `/usr/bin/time -l` values.
+- **Schema 2 (2026-12-19, at the human's request after 007c):** adds
+  `disk_read_open_bytes`, `disk_read_physical_bytes` and `disk_read_execute_bytes`,
+  the process's cumulative storage reads. See
+  [ADR 0004 amendment 1](../../decisions/0004-engine-measurement-dataset.md#amendment-1--schema-2-adds-process-disk-reads-2026-12-19).
 
 Files that will be added or changed:
 - `src/tools/copc_fixture_v2.rs` and `examples/write_copc_fixture_v2.rs`: the

@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-19T20:25:57Z
+Last updated: 2026-12-19T21:14:25Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -309,8 +309,9 @@ checkpoints:
 
 The release-built `engine_measurements` example measures one (source, case, mode)
 per process. It times the open, register, logical, physical and execute phases.
-It takes macOS memory readings through the `libc` dev-dependency, checks every
-answer against the oracle, and appends CSV rows. One sweep runs all 16
+It takes macOS memory and process disk-read readings (dataset schema 2) through
+the `libc` dev-dependency, checks every answer against the oracle, and appends
+CSV rows. One sweep runs all 16
 processes:
 
 ```sh

@@ -1,10 +1,10 @@
 # Sprint 007 — Measured local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T20:47:00Z
+Last updated: 2026-12-19T21:14:25Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 2 — 007a accepted 2026-12-19 · **Status:** 007c implemented 2026-12-19; human review pending
+> **Phase:** 2 — 007a accepted 2026-12-19 · **Status:** 007d implemented 2026-12-19; Sprint 007 acceptance pending
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/007-engine-checkpoint`, from `main` at `9733807` (Sprint 006 merged)
 
@@ -94,8 +94,8 @@ supporting component instead of silently expanding a lesson.
 |---|---|---|---|
 | 007a | [Workload and metric assessment](007a_measurement_contract.md) · [walkthrough](007a_walkthrough.md) | A | Accepted 2026-12-19 · [ADR 0004](../../decisions/0004-engine-measurement-dataset.md) |
 | 007b | [Seeded fixture v2 and oracle](007b_copc_fixture_v2.md) · [walkthrough](007b_walkthrough.md) | B | Accepted 2026-12-19 |
-| 007c | [Engine hooks, runner and first sweep](007c_bounded_measurement_runner.md) · [walkthrough](007c_walkthrough.md) | B | Implemented 2026-12-19 (delegated); human review pending |
-| 007d | [Interpretation and local engine checkpoint](007d_engine_review_and_handoff.md) | B | Draft (renumbered from 007c) |
+| 007c | [Engine hooks, runner and first sweep](007c_bounded_measurement_runner.md) · [walkthrough](007c_walkthrough.md) | B | Accepted 2026-12-19 |
+| 007d | [Interpretation and local engine checkpoint](007d_engine_review_and_handoff.md) · [walkthrough](007d_walkthrough.md) · [report](../../reports/local_engine_checkpoint.md) | B | Implemented 2026-12-19 (delegated); human review pending |
 
 ## Proposed decisions and unresolved gates
 
@@ -183,4 +183,14 @@ implemented with the human's attempt waived. Fixture v2 is retained under
 `data/raw/synthetic_copc/v2/`. The human accepted 007b and delegated 007c with a
 waived attempt. 007c is implemented, and the first measurement run is
 `data/final/engine_measurements/20261219T204057Z/`, with 96 of 96 observations
-correct. Next, the human reviews 007c. 007d is not assigned.
+correct. The human accepted 007c and asked for process disk reads
+(schema 2, [ADR 0004 amendment 1](../../decisions/0004-engine-measurement-dataset.md#amendment-1--schema-2-adds-process-disk-reads-2026-12-19)),
+then delegated 007d with two edits:
+- the report goes in `docs/reports/`;
+- Spark and orchestrators are future work.
+
+007d delivered the
+[local engine checkpoint report](../../reports/local_engine_checkpoint.md) and a
+second run, `20261219T211357Z`. Next, the human reviews the report and decides
+on Sprint 007 acceptance and on the proposed next direction (streaming decode).
+Nothing after 007 is assigned.
