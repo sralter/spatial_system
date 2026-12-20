@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-18T22:53:42Z
+Last updated: 2026-12-19T22:01:50Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -269,13 +269,22 @@ file (LAS 1.4, compressed format 6, at most 1 MiB), read through copc-rs 0.5.0
   Neither is disk I/O, and concurrent scans overwrite the value.
 - `LocalPointTable::open` and `LocalPointReader` still reject COPC.
 
-The fixture v1 recipe and writer live in
-[`src/tools/copc_fixture.rs`](src/tools/copc_fixture.rs). Tests regenerate the
-fixture in temporary directories, so they don't need the ignored `data/` run.
+The fixture v1 recipe and the shared writer live in
+[`src/tools/copc_fixture.rs`](src/tools/copc_fixture.rs).
+
+Fixture v2 (007b) lives in
+[`src/tools/copc_fixture_v2.rs`](src/tools/copc_fixture_v2.rs). It is 10,000
+seeded `chacha8-grid-v1` rows (seed 7) with class 12 written as 1, plus an oracle
+of plain Rust predicates for its five cases.
+
+Tests regenerate both fixtures in temporary directories, so they don't need the
+ignored `data/` runs.
 
 ```sh
 # Writes a new ignored run directory; choose an unused name.
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<new-run>"
+# 007b: seeded fixture v2; prints its layout and the oracle's expected answers.
+cargo run --manifest-path rust/spatial-core/Cargo.toml --example write_copc_fixture_v2 --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v2/<new-run>"
 # 006a read-only checks against the recipe; prints skipped-work signals.
 cargo run --manifest-path rust/spatial-core/Cargo.toml --example inspect_copc_fixture --locked --offline --jobs 2 -- "data/raw/synthetic_copc/v1/<run>/fixture.copc.laz"
 # In-memory: filter forms DataFusion 56 offers a provider.
@@ -289,7 +298,39 @@ The [006a](../../docs/sprints/006_selective_copc/006a_walkthrough.md),
 [006c](../../docs/sprints/006_selective_copc/006c_walkthrough.md) walkthroughs
 explain the design and outputs.
 
+## Engine measurements (007c)
+
+[ADR 0004](../../docs/decisions/0004-engine-measurement-dataset.md) defines an
+append-only dataset of query time and memory. `CopcScanStats` adds three engine
+checkpoints:
+- `decode_ns`: copc-rs open, pruning, decode and batch building;
+- `arrow_bytes`: Arrow memory emitted by the scan;
+- `revalidate_ns`: provider only.
+
+The release-built `engine_measurements` example measures one (source, case, mode)
+per process. It times the open, register, logical, physical and execute phases.
+It takes macOS memory and process disk-read readings (dataset schema 2) through
+the `libc` dev-dependency, checks every answer against the oracle, and appends
+CSV rows. One sweep runs all 16
+processes:
+
+```sh
+# From the repository root. Builds the release runner (target/release), creates
+# data/final/engine_measurements/<run-id>/ and never overwrites an earlier run.
+rust/spatial-core/scripts/measure_engine.sh \
+  data/raw/synthetic_copc/v1/<run>/fixture.copc.laz \
+  data/raw/synthetic_copc/v2/<run>/fixture.copc.laz
+```
+
+The [007c walkthrough](../../docs/sprints/007_engine_checkpoint/007c_walkthrough.md)
+explains the fields and how to read a run.
+
 ## Run and verify
+
+For the current, complete set of checks (tests, lint, fixtures, the evidence
+table and the measurement sweep), with what to expect from each, see
+[running the checks](../../docs/sprints/007_engine_checkpoint/running_the_checks.md).
+The commands below are the original Sprint 002 smoke checks.
 
 From the repository root, after the accepted setup has been installed:
 

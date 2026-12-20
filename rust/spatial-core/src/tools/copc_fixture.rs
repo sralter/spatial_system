@@ -237,20 +237,34 @@ fn external(error: impl std::error::Error + Send + Sync + 'static) -> DataFusion
     DataFusionError::External(Box::new(error))
 }
 
-fn fixture_error(message: impl Into<String>) -> DataFusionError {
-    DataFusionError::Execution(format!("COPC fixture v1: {}", message.into()))
+fn fixture_error(recipe: &str, message: impl Into<String>) -> DataFusionError {
+    DataFusionError::Execution(format!("COPC fixture {recipe}: {}", message.into()))
 }
 
-fn points() -> Result<Vec<las09::Point>> {
-    POINTS
+/// Writer inputs shared by the fixture recipes in this module family: identity,
+/// coordinate transform, copc-rs node sizes and rows in writer input order.
+pub(crate) struct Recipe<'a> {
+    pub name: &'a str,
+    /// How the rows were made, recorded in `layout.txt`.
+    pub source: &'a str,
+    pub offsets: [f64; 3],
+    pub min_node_points: i32,
+    pub max_node_points: i32,
+    pub rows: &'a [Row],
+}
+
+fn las_points(recipe: &Recipe<'_>) -> Result<Vec<las09::Point>> {
+    recipe
+        .rows
         .iter()
-        .map(|(_, [x, y, z], class)| {
+        .map(|([x, y, z], class)| {
             Ok(las09::Point {
                 x: *x,
                 y: *y,
                 z: *z,
                 return_number: 1,
                 number_of_returns: 1,
+                // las 0.9 rejects 12 (OverlapClassification); recipes must avoid it.
                 classification: las09::point::Classification::new(*class).map_err(external)?,
                 gps_time: Some(0.0),
                 ..Default::default()
@@ -259,7 +273,7 @@ fn points() -> Result<Vec<las09::Point>> {
         .collect()
 }
 
-fn header() -> Result<las09::Header> {
+fn header(recipe: &Recipe<'_>, points: &[las09::Point]) -> Result<las09::Header> {
     let mut builder = las09::Builder::from((1, 4));
     builder.point_format = las09::point::Format::new(6).map_err(external)?;
     let transform = |offset| las09::Transform {
@@ -267,9 +281,9 @@ fn header() -> Result<las09::Header> {
         offset,
     };
     builder.transforms = las09::Vector {
-        x: transform(OFFSETS[0]),
-        y: transform(OFFSETS[1]),
-        z: transform(OFFSETS[2]),
+        x: transform(recipe.offsets[0]),
+        y: transform(recipe.offsets[1]),
+        z: transform(recipe.offsets[2]),
     };
     let mut wkt = WKT.as_bytes().to_vec();
     wkt.push(0); // LAS WKT strings are null-terminated.
@@ -281,8 +295,8 @@ fn header() -> Result<las09::Header> {
     });
     let mut header = builder.into_header().map_err(external)?;
     // copc-rs derives the octree cube from these header bounds.
-    for point in points()? {
-        header.add_point(&point);
+    for point in points {
+        header.add_point(point);
     }
     Ok(header)
 }
@@ -303,6 +317,50 @@ struct Node {
 /// published by rename only after verification. Existing paths are never reused or
 /// overwritten. Parent directories are created when missing.
 pub fn write_fixture(directory: &Path) -> Result<(PathBuf, String)> {
+    let rows: Vec<Row> = POINTS
+        .iter()
+        .map(|(_, xyz, class)| (*xyz, *class))
+        .collect();
+    let recipe = Recipe {
+        name: RECIPE,
+        source: "hand-authored",
+        offsets: OFFSETS,
+        min_node_points: MIN_NODE_POINTS,
+        max_node_points: MAX_NODE_POINTS,
+        rows: &rows,
+    };
+    write_recipe(
+        directory,
+        &recipe,
+        &|_, decoded| {
+            if labels_for(decoded).is_none() || decoded.len() != POINTS.len() {
+                return Err(fixture_error(
+                    RECIPE,
+                    "read-back rows differ from the recipe",
+                ));
+            }
+            Ok(())
+        },
+        &|node_rows| {
+            labels_for(node_rows)
+                .map(|labels| labels.join(","))
+                .ok_or_else(|| fixture_error(RECIPE, "node rows not in recipe"))
+        },
+    )
+}
+
+/// Shared write, read-back and publish steps for a [`Recipe`].
+///
+/// `verify` sees the unpublished `.partial` path and every row copc-rs decodes, in
+/// chunk-offset order; `describe` labels one node's rows in `layout.txt`. Either
+/// failing leaves only the `.partial` file and no `layout.txt` or final name.
+pub(crate) fn write_recipe(
+    directory: &Path,
+    recipe: &Recipe<'_>,
+    verify: &dyn Fn(&Path, &[Row]) -> Result<()>,
+    describe: &dyn Fn(&[Row]) -> Result<String>,
+) -> Result<(PathBuf, String)> {
+    let name = recipe.name;
     if let Some(parent) = directory
         .parent()
         .filter(|path| !path.as_os_str().is_empty())
@@ -317,11 +375,17 @@ pub fn write_fixture(directory: &Path) -> Result<(PathBuf, String)> {
         .create_new(true)
         .open(&partial)?;
     let mut sink = BufWriter::new(file);
+    let points = las_points(recipe)?;
     let (centre, halfsize, mut nodes) = {
-        let mut writer = CopcWriter::new(&mut sink, header()?, MIN_NODE_POINTS, MAX_NODE_POINTS)
-            .map_err(external)?;
+        let mut writer = CopcWriter::new(
+            &mut sink,
+            header(recipe, &points)?,
+            recipe.min_node_points,
+            recipe.max_node_points,
+        )
+        .map_err(external)?;
         // num_points < 1 selects greedy filling: no random node choice.
-        writer.write(points()?, 0).map_err(external)?;
+        writer.write(points, 0).map_err(external)?;
         let info = writer.copc_info();
         let nodes: Vec<Node> = writer
             .hierarchy_entries()
@@ -353,26 +417,31 @@ pub fn write_fixture(directory: &Path) -> Result<(PathBuf, String)> {
         .map_err(external)?
         .map(|p| ([p.x, p.y, p.z], u8::from(p.classification)))
         .collect();
-    if labels_for(&rows).is_none() || rows.len() != POINTS.len() {
-        return Err(fixture_error("read-back rows differ from the recipe"));
-    }
+    verify(&partial, &rows)?;
     let mut layout = String::new();
     let mut line = |text: String| {
         // Writing into a String cannot fail.
         let _ = writeln!(layout, "{text}");
     };
     line(format!(
-        "recipe={RECIPE} writer=copc-rs-0.5.0 fill=greedy points={} scale={SCALE} \
-         offsets={OFFSETS:?} min_node={MIN_NODE_POINTS} max_node={MAX_NODE_POINTS}",
-        rows.len()
+        "recipe={name} source={} writer=copc-rs-0.5.0 fill=greedy points={} \
+         scale={SCALE} offsets={:?} min_node={} max_node={}",
+        recipe.source,
+        rows.len(),
+        recipe.offsets,
+        recipe.min_node_points,
+        recipe.max_node_points
     ));
     line(format!("cube_centre={centre:?} halfsize={halfsize}"));
     let mut remaining = rows.as_slice();
     for node in &nodes {
         let count = usize::try_from(node.points)
-            .map_err(|_| fixture_error("negative hierarchy point count"))?;
+            .map_err(|_| fixture_error(name, "negative hierarchy point count"))?;
         if count > remaining.len() {
-            return Err(fixture_error("hierarchy point counts exceed decoded rows"));
+            return Err(fixture_error(
+                name,
+                "hierarchy point counts exceed decoded rows",
+            ));
         }
         let (node_rows, rest) = remaining.split_at(count);
         remaining = rest;
@@ -388,13 +457,11 @@ pub fn write_fixture(directory: &Path) -> Result<(PathBuf, String)> {
         if node_rows.iter().any(|(xyz, _)| {
             (0..3).any(|axis| xyz[axis] < cube[axis][0] || xyz[axis] > cube[axis][1])
         }) {
-            return Err(fixture_error(format!(
-                "node {:?} has a row outside its cube",
-                node.key
-            )));
+            return Err(fixture_error(
+                name,
+                format!("node {:?} has a row outside its cube", node.key),
+            ));
         }
-        let labels =
-            labels_for(node_rows).ok_or_else(|| fixture_error("node rows not in recipe"))?;
         line(format!(
             "node level={level} key=({kx},{ky},{kz}) offset={} bytes={} points={} \
              cube=x{:?} y{:?} z{:?} rows={}",
@@ -404,11 +471,14 @@ pub fn write_fixture(directory: &Path) -> Result<(PathBuf, String)> {
             cube[0],
             cube[1],
             cube[2],
-            labels.join(",")
+            describe(node_rows)?
         ));
     }
     if !remaining.is_empty() {
-        return Err(fixture_error("decoded rows exceed hierarchy point counts"));
+        return Err(fixture_error(
+            name,
+            "decoded rows exceed hierarchy point counts",
+        ));
     }
     let mut file = OpenOptions::new()
         .write(true)

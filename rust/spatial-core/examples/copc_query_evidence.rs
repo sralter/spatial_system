@@ -14,7 +14,7 @@ use std::sync::Arc;
 use datafusion::arrow::array::{Float64Array, UInt8Array};
 use datafusion::arrow::record_batch::RecordBatch;
 use datafusion::catalog::TableProvider;
-use datafusion::physical_plan::displayable;
+use datafusion::physical_plan::{collect, displayable};
 use datafusion::prelude::{SessionConfig, SessionContext};
 use spatial_core::copc::CopcScanStats;
 use spatial_core::source::{CopcScanMode, LocalPointTable};
@@ -63,12 +63,14 @@ async fn run(table: &Arc<LocalPointTable>, clause: &str) -> Result<Run, Box<dyn 
             "SELECT x, y, z, classification FROM points WHERE {clause}"
         ))
         .await?;
-    let plan = frame.clone().create_physical_plan().await?;
+    // Execute the plan just built: `DataFrame::collect` would plan, and decode, again.
+    let task_ctx = Arc::new(frame.task_ctx());
+    let plan = frame.create_physical_plan().await?;
     let residual = displayable(plan.as_ref())
         .indent(false)
         .to_string()
         .contains("FilterExec");
-    let batches = frame.collect().await?;
+    let batches = collect(plan, task_ctx).await?;
     Ok(Run {
         labels: recipe::labels_for(&rows(&batches)),
         residual,

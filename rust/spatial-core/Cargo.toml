@@ -18,6 +18,9 @@ las09 = { package = "las", version = "=0.9.5" }
 
 [dev-dependencies]
 tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt-multi-thread"] }
+# macOS process memory readings for the 007c measurement runner only (ADR 0004);
+# already in Cargo.lock as a transitive dependency.
+libc = "=0.2.191"
 
 [profile.dev]
 debug = 0

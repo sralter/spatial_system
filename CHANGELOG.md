@@ -2,12 +2,64 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-18T22:59:31Z
+Last updated: 2026-12-19T22:01:50Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
+## 2026-12-19
+
+- Human accepted 007d and closed [Sprint 007](docs/sprints/007_engine_checkpoint/README.md#final-acceptance--2026-12-19).
+  Added a hands-on [guide to running the checks](docs/sprints/007_engine_checkpoint/running_the_checks.md).
+  New backlog items: Sprint 008 streaming COPC decode (agreed next); edge,
+  distributed and hybrid modes, including Spark and orchestrators; a day-long
+  performance study; real-data evaluation; and a query API with a Docker-hosted
+  database for the terminal-client item. Merging into `main` is a manual Git step.
+
+- Human accepted 007c. Measurements now also record process disk reads (schema 2,
+  [ADR 0004 amendment 1](docs/decisions/0004-engine-measurement-dataset.md#amendment-1--schema-2-adds-process-disk-reads-2026-12-19)).
+  Delivered the delegated 007d
+  [local engine checkpoint report](docs/reports/local_engine_checkpoint.md) in a
+  new `docs/reports/` directory. Across two runs, 192 of 192 observations were
+  correct. On the 10,000-point fixture, selective scans planned 6–32% of the
+  decodes and were 3–12× faster on bounded boxes, and no different when nothing
+  could be pruned. The OS cache served every query's reads (0 bytes from disk).
+  The report recommends keeping the engine in this repository and proposes
+  streaming decode as the next direction; Spark and orchestrators are future
+  work. Sprint 007 acceptance pending.
+
+- Human accepted 007b. Implemented the delegated
+  [007c measurement runner](docs/sprints/007_engine_checkpoint/007c_bounded_measurement_runner.md);
+  human review pending. `CopcScanStats` now reports decode time, Arrow bytes and
+  revalidation time. A release-built `engine_measurements` example and
+  `scripts/measure_engine.sh` record per-phase time and macOS memory into
+  `data/final/engine_measurements/<run-id>/`. The first run has 96 of 96
+  observations correct. On fixture v2, selective scans were 3–10× faster than full
+  scans on the bounded boxes, and no different when nothing could be pruned.
+  `libc` is a new dev-dependency.
+
+- Human accepted 007a and the split of Sprint 007 into 007a–007d.
+  [ADR 0004](docs/decisions/0004-engine-measurement-dataset.md) records the decision
+  to keep time and memory as an append-only measurement dataset. Started the
+  delegated [007b fixture v2](docs/sprints/007_engine_checkpoint/007b_copc_fixture_v2.md):
+  a seeded 10,000-point COPC fixture with an oracle independent of the engine.
+  v1's writer is now shared through `write_recipe`. The `copc_query_evidence` and
+  `probe_filter_pushdown` examples no longer plan, and decode, twice. New backlog
+  items cover COPC multi-page hierarchies and class-12/point-flag semantics.
+
+- Delivered the delegated [007a measurement contract](docs/sprints/007_engine_checkpoint/007a_measurement_contract.md);
+  human review pending. It adds a seeded 10,000-point fixture v2 with an
+  independent oracle and timing for each phase of a query, including two new
+  engine checkpoints. It also adds memory readings at those checkpoints, a release
+  build, and an append-only measurement dataset under `data/final/`. Documentation
+  only: nothing was built or measured.
+
 ## 2026-12-18
+
+- Refreshed the [Sprint 007 drafts](docs/sprints/007_engine_checkpoint/README.md) against
+  merged Sprint 006: the timed interval must include physical planning (where COPC
+  decoding happens), the real work counters are named, and workload size, build
+  profile and memory method are open choices for 007a. Documentation only.
 
 - Human accepted 006c and [closed Sprint 006](docs/sprints/006_selective_copc/README.md#final-acceptance--2026-12-18):
   selective COPC scans with exact residual filtering on single-page fixture v1.
