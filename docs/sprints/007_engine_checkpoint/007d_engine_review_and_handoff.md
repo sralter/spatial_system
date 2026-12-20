@@ -1,10 +1,10 @@
 # Lesson 007d — Interpret results and accept the local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T21:14:25Z
+Last updated: 2026-12-19T22:01:50Z
 
 > **Sprint:** 007 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 3 — implemented 2026-12-19; human review and Sprint 007 acceptance pending · **Handoff:** “Lesson 007d ready” — not granted
+> **Phase:** 3 — accepted by the human on 2026-12-19 · **Handoff:** “Lesson 007d ready” — **granted 2026-12-19**
 
 **Requires:** Explicit human acceptance of 007c (renumbered from 007b by the accepted 2026-12-19 split).
 **Blocks:** Dependent lessons and final bundle acceptance until explicit task acceptance.
@@ -141,8 +141,13 @@ grant it. Stop at this lesson; later implementation needs its own instruction.
 
 ## Lesson 007d retrospective (Phase 3 — review)
 
-**Implemented 2026-12-19 (agent, delegated); human review and Sprint 007
-acceptance pending.** Teaching companion: [007d_walkthrough.md](007d_walkthrough.md).
+**Implemented 2026-12-19 (agent, delegated). Accepted by the human on
+2026-12-19,** together with the walkthrough and Sprint 007. The human:
+- agreed the next direction (streaming decode, then autonomous edge, distributed
+  and hybrid modes);
+- asked for backlog items on Spark and distributed work, the query API and
+  terminal client, real data, and a day-long performance study;
+- asked for a hands-on guide, now [running_the_checks.md](running_the_checks.md). Teaching companion: [007d_walkthrough.md](007d_walkthrough.md).
 
 **Delivered:**
 - **Report:** [docs/reports/local_engine_checkpoint.md](../../reports/local_engine_checkpoint.md)

@@ -1,10 +1,10 @@
 # Sprint 007 — Measured local engine checkpoint
 
 Created: 2026-12-09T19:17:26Z
-Last updated: 2026-12-19T21:14:25Z
+Last updated: 2026-12-19T22:01:50Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
-> **Phase:** 2 — 007a accepted 2026-12-19 · **Status:** 007d implemented 2026-12-19; Sprint 007 acceptance pending
+> **Phase:** 2 — 007a accepted 2026-12-19 · **Status:** Complete; human accepted Sprint 007 on 2026-12-19
 > **Planning branch:** `feature/003-exact-filtering` · **Merge target:** `main`
 > **Execution branch:** `feature/007-engine-checkpoint`, from `main` at `9733807` (Sprint 006 merged)
 
@@ -95,7 +95,7 @@ supporting component instead of silently expanding a lesson.
 | 007a | [Workload and metric assessment](007a_measurement_contract.md) · [walkthrough](007a_walkthrough.md) | A | Accepted 2026-12-19 · [ADR 0004](../../decisions/0004-engine-measurement-dataset.md) |
 | 007b | [Seeded fixture v2 and oracle](007b_copc_fixture_v2.md) · [walkthrough](007b_walkthrough.md) | B | Accepted 2026-12-19 |
 | 007c | [Engine hooks, runner and first sweep](007c_bounded_measurement_runner.md) · [walkthrough](007c_walkthrough.md) | B | Accepted 2026-12-19 |
-| 007d | [Interpretation and local engine checkpoint](007d_engine_review_and_handoff.md) · [walkthrough](007d_walkthrough.md) · [report](../../reports/local_engine_checkpoint.md) | B | Implemented 2026-12-19 (delegated); human review pending |
+| 007d | [Interpretation and local engine checkpoint](007d_engine_review_and_handoff.md) · [walkthrough](007d_walkthrough.md) · [report](../../reports/local_engine_checkpoint.md) | B | Accepted 2026-12-19 |
 
 ## Proposed decisions and unresolved gates
 
@@ -173,6 +173,28 @@ acceptance. The final lesson ready label also requires Sprint 007 acceptance:
 actual correctness/work/time observations and their limits support a reproducible
 small local demonstration and one explicitly scoped next decision. Future implementation is still a separate instruction. All labels are
 currently ungranted; no execution/experiment or human understanding is asserted.
+
+## Final acceptance — 2026-12-19
+
+The human accepted 007a–007d and Sprint 007.
+- **Delivered:**
+  - a measured local engine checkpoint;
+  - fixture v2 with an independent oracle;
+  - engine timing hooks and a measurement runner;
+  - an append-only dataset ([ADR 0004](../../decisions/0004-engine-measurement-dataset.md)
+    with amendment 1);
+  - the [checkpoint report](../../reports/local_engine_checkpoint.md);
+  - a hands-on guide, [running_the_checks.md](running_the_checks.md).
+- **Not delivered:** user-facing tools, real data, distributed execution, and
+  any performance claim beyond the two recorded runs.
+- **Follow-ups**, in [the backlog](../backlog.md):
+  - Sprint 008 (streaming COPC decode);
+  - edge, distributed and hybrid modes, including Spark and orchestrators;
+  - a long-duration performance study;
+  - real-data evaluation;
+  - the query API and terminal client.
+- **Remaining manual steps:** merging into `main` and creating the 008 branch.
+  Clean build artifacts after merging.
 
 ## Next review action
 

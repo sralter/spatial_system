@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "c70ff68c5b105e57f29980dc4a10c40e4b33aa7d8f4ec68860c5917553d4b231",
+  "fingerprint": "631d5797f28e54bc3bddab3c99f9582c53635ce694ffb5def01828338fb5adc5",
   "directories": {
     ".": [
       ".gitignore",
@@ -113,7 +113,8 @@
       "007c_walkthrough.md",
       "007d_engine_review_and_handoff.md",
       "007d_walkthrough.md",
-      "README.md"
+      "README.md",
+      "running_the_checks.md"
     ],
     "rust": [
       "COURSE_PROGRESS.md"

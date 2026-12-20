@@ -2,12 +2,19 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-19T21:14:25Z
+Last updated: 2026-12-19T22:01:50Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
 
 ## 2026-12-19
+
+- Human accepted 007d and closed [Sprint 007](docs/sprints/007_engine_checkpoint/README.md#final-acceptance--2026-12-19).
+  Added a hands-on [guide to running the checks](docs/sprints/007_engine_checkpoint/running_the_checks.md).
+  New backlog items: Sprint 008 streaming COPC decode (agreed next); edge,
+  distributed and hybrid modes, including Spark and orchestrators; a day-long
+  performance study; real-data evaluation; and a query API with a Docker-hosted
+  database for the terminal-client item. Merging into `main` is a manual Git step.
 
 - Human accepted 007c. Measurements now also record process disk reads (schema 2,
   [ADR 0004 amendment 1](docs/decisions/0004-engine-measurement-dataset.md#amendment-1--schema-2-adds-process-disk-reads-2026-12-19)).

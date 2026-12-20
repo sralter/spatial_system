@@ -1,10 +1,12 @@
 # Local engine checkpoint — selective COPC scans, measured
 
 Created: 2026-12-19T21:14:25Z
-Last updated: 2026-12-19T21:14:25Z
+Last updated: 2026-12-19T22:01:50Z
 
-**Status:** Lesson 007d report, delivered 2026-12-19. Human review and Sprint 007
-acceptance pending.
+**Status:** Lesson 007d report, delivered 2026-12-19. Accepted by the human with
+Sprint 007 on 2026-12-19. The human agreed the §10 proposal and the order
+streaming decode → autonomous edge → distributed → hybrid (see
+[backlog](../sprints/backlog.md)).
 **Audience:** a maintainer or reviewer who hasn't read the engine code.
 **Records:** two runs under the Git-ignored `data/final/engine_measurements/`:
 `20261219T204057Z` (schema 1) and `20261219T211357Z` (schema 2). They aren't

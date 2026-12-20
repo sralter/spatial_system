@@ -1,7 +1,7 @@
 # Spatial Core
 
 Created: 2026-12-03T16:46:50Z
-Last updated: 2026-12-19T21:14:25Z
+Last updated: 2026-12-19T22:01:50Z
 
 The first Rust/DataFusion integration for Spatial System. The
 [Sprint 002 bundle](../../docs/sprints/002_first_datafusion_query/README.md)
@@ -326,6 +326,11 @@ The [007c walkthrough](../../docs/sprints/007_engine_checkpoint/007c_walkthrough
 explains the fields and how to read a run.
 
 ## Run and verify
+
+For the current, complete set of checks (tests, lint, fixtures, the evidence
+table and the measurement sweep), with what to expect from each, see
+[running the checks](../../docs/sprints/007_engine_checkpoint/running_the_checks.md).
+The commands below are the original Sprint 002 smoke checks.
 
 From the repository root, after the accepted setup has been installed:
 
