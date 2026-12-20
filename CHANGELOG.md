@@ -2,10 +2,17 @@
 
 Created: 2026-11-10T21:57:35Z
 
-Last updated: 2026-12-19T22:01:50Z
+Last updated: 2026-12-20T18:26:02Z
 
 Meaningful project changes and their practical effect. Historical commits are not
 backfilled here; entries do not imply a release or human acceptance.
+
+## 2026-12-20
+
+- Drafted [Sprint 008](docs/sprints/008_streaming_scans/README.md): streaming,
+  partitioned COPC and LAS scans with an own COPC node reader, 10M-point
+  fixtures and memory bounds instead of size caps. Planning only; nothing
+  assigned or built.
 
 ## 2026-12-19
 

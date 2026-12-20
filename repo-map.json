@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "631d5797f28e54bc3bddab3c99f9582c53635ce694ffb5def01828338fb5adc5",
+  "fingerprint": "517c6fb8966d037d15c52d3b05535c84bed4018e91c087fb6d49a743c77b159c",
   "directories": {
     ".": [
       ".gitignore",
@@ -115,6 +115,13 @@
       "007d_walkthrough.md",
       "README.md",
       "running_the_checks.md"
+    ],
+    "docs/sprints/008_streaming_scans": [
+      "008a_streaming_contract.md",
+      "008b_copc_partitioned_stream.md",
+      "008c_las_stream_and_large_fixtures.md",
+      "008d_streaming_checkpoint_report.md",
+      "README.md"
     ],
     "rust": [
       "COURSE_PROGRESS.md"
