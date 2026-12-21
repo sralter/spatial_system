@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "fingerprint": "517c6fb8966d037d15c52d3b05535c84bed4018e91c087fb6d49a743c77b159c",
+  "fingerprint": "1f4e86489d7e89ff0dd0e60a2861dfd2a7ae503c6307717935a5b1b04240c883",
   "directories": {
     ".": [
       ".gitignore",
@@ -117,6 +117,7 @@
       "running_the_checks.md"
     ],
     "docs/sprints/008_streaming_scans": [
+      "008a_decision_guide.md",
       "008a_streaming_contract.md",
       "008b_copc_partitioned_stream.md",
       "008c_las_stream_and_large_fixtures.md",

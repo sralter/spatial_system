@@ -1,7 +1,7 @@
 # Sprint 008 — Streaming, partitioned point scans
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-20T18:26:02Z
+Last updated: 2026-12-21T16:27:15Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
 > **Phase:** 1 — drafts written 2026-12-20, awaiting human review · **Status:** Not started; nothing assigned
@@ -79,6 +79,8 @@ No dates or durations are promised.
 | Fixture size | **10M points**: COPC fixture v3 (~75 MB) and a LAS fixture of **the same rows** (~300 MB), both under the Git-ignored `data/` |
 | Limits | **Bound memory, not file size**: no source-file cap; a fixed number of in-flight batches per partition, plus a cap on hierarchy size |
 | Lessons | **Four lessons**, as below |
+| ADR 0003 | **Accepted 2026-12-21:** ADR 0005 will supersede ADR 0003's "do not write a COPC parser" rule for reading |
+| Fixture randomness | **Accepted 2026-12-21:** the COPC writer is seeded (`fastrand::seed`), with a repeatability test. Fixtures stay out of Git (GitHub warns above 50 MB, rejects above 100 MB); real data stays after 008. See the [decision guide, Part 0](008a_decision_guide.md#part-0-your-fixture-questions) |
 
 ## Context primer and how to attempt the lessons
 
@@ -115,7 +117,7 @@ the next.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 008a | [Streaming contract, ADR 0005 and schema 3](008a_streaming_contract.md) | A | Draft, awaiting review |
+| 008a | [Streaming contract, ADR 0005 and schema 3](008a_streaming_contract.md) · [decision guide](008a_decision_guide.md) | A | Draft, awaiting review |
 | 008b | [COPC node reader and partitioned stream](008b_copc_partitioned_stream.md) | A | Draft |
 | 008c | [LAS stream, lifted caps and 10M fixtures](008c_las_stream_and_large_fixtures.md) | B | Draft |
 | 008d | [Measured streaming checkpoint](008d_streaming_checkpoint_report.md) | B | Draft |
@@ -126,6 +128,9 @@ decoder, measurements), and 008b replaces a reader and the execution path at onc
 ## Open decisions carried into 008a
 
 These are proposals for the human to settle while reviewing 008a. None is decided.
+The [008a decision guide](008a_decision_guide.md) teaches the background and
+trade-offs for each, and updates two recommendations: the plan node, now a custom
+`ExecutionPlan`, and the hierarchy cap, now "check stated sizes before allocating".
 
 | Decision | Draft recommendation |
 |---|---|
@@ -191,6 +196,10 @@ Each label needs its evidence and the human's explicit acceptance. All are
 currently ungranted.
 
 ## Next review action
+
+**2026-12-21:** the human accepted the drafts' findings and the ADR 0005
+supersession, required a seeded fixture generator, and asked for the
+[decision guide](008a_decision_guide.md). Next, the human answers the six decisions.
 
 **2026-12-20:** the human reviews these drafts, starting with 008a, settles the
 open decisions above, and decides whether to attempt or delegate 008a. Nothing is

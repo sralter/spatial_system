@@ -1,7 +1,7 @@
 # Lesson 008a — Streaming contract, ADR 0005 and measurement schema 3
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-20T18:26:02Z
+Last updated: 2026-12-21T16:27:15Z
 
 > **Sprint:** 008 · **Workstream:** [Bundle](README.md) · **Tier:** A
 > **Phase:** 1 — assignment (draft, awaiting review) · **Handoff:** “Lesson 008a ready”
@@ -12,6 +12,7 @@ Last updated: 2026-12-20T18:26:02Z
 **Reference:** [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md), [ADR 0004](../../decisions/0004-engine-measurement-dataset.md), [007a contract](../007_engine_checkpoint/007a_measurement_contract.md), [dependencies](../../../.rules/dependencies.mdc), [testing](../../../.rules/testing.mdc).
 **Working branch / merge target:** `feature/008-streaming-copc-decode` → `main`.
 **Ownership:** Human by default; not yet assigned or delegated.
+**Decision guide:** [008a_decision_guide.md](008a_decision_guide.md) explains the background and trade-offs for questions 1–12.
 
 ## Objective
 
@@ -108,7 +109,11 @@ Reading them needs no network.
      nodes gives one empty partition.
 4. **Memory bound.** Channel capacity per partition (proposed 2) × batch size
    (1,024 rows), plus one batch under construction. The hierarchy, still read
-   whole, gets its own cap (proposed 16 MiB). Nothing else is capped.
+   whole, gets its own cap (proposed 16 MiB). Nothing else is capped. Found
+   2026-12-21: las 0.11 allocates each EVLR's *stated* length before reading it.
+   So every stated size (EVLRs, hierarchy, node chunks, LAS point counts) must be
+   checked against the file size and the caps **before** las or copc-rs reads the
+   file. See [decision guide §4](008a_decision_guide.md#decision-4-the-cap-on-the-hierarchy-the-copc-index).
 5. **File changes.** Each partition checks the file stamp when it opens the file
    and after its last batch. A change becomes an `Execution` error. Revalidation
    runs once per execution, not once per partition. Settle how it's shared.

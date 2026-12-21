@@ -1,7 +1,7 @@
 # Lesson 008c — LAS stream, lifted caps and 10M-point fixtures
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-20T18:26:02Z
+Last updated: 2026-12-21T16:27:15Z
 
 > **Sprint:** 008 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — assignment (draft; refresh after 008a/008b) · **Handoff:** “Lesson 008c ready”
@@ -50,7 +50,7 @@ identical data.
 | LAS layout | Format 6, 30-byte records, no EVLRs | Record *i* is at `offset_to_point_data + 30 × i`, so ranges seek directly |
 | Fixture writers | v1/v2 via `write_recipe` (`.partial`, verify, rename) | v3 reuses it; the LAS writer needs the same publish pattern |
 | Generator | `PointCloudGenerator`, seeded, batched | `rows()` builds a `Vec`: 10M × 32 B ≈ 320 MB. Stream instead |
-| copc-rs writer | `write(points, num_points)`; ≥ max+min points uses *stochastic* placement with unseeded `fastrand` | Node membership may vary between writes. Check whether `fastrand::seed` on the writing thread makes it repeatable |
+| copc-rs writer | `write(points, num_points)`; ≥ max+min points uses *stochastic* placement with `fastrand` | **Decided 2026-12-21: seed it.** Call `fastrand::seed(SEED)` on the writing thread (fastrand 2.5.0, already locked); a test writes twice and compares node membership. File bytes still differ, because chunk order follows a `HashMap` |
 
 ## Unknowns to measure, not assume
 
@@ -110,7 +110,8 @@ writer emits one page. Check this in the layout.
 
 ## Assumptions
 
-- **Decided:** 10M points, same rows in both files, ~375 MB under `data/`.
+- **Decided:** 10M points, same rows in both files, ~375 MB under `data/`; a seeded
+  writer; fixtures never committed to Git.
 - **Proposed:** names, recipe, fingerprint.
 - **Unverified:** writer cost and repeatability.
 
