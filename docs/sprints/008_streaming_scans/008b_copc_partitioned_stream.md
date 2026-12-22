@@ -1,7 +1,7 @@
 # Lesson 008b — COPC node reader and partitioned stream
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-20T18:26:02Z
+Last updated: 2026-12-22T23:22:16Z
 
 > **Sprint:** 008 · **Workstream:** [Bundle](README.md) · **Tier:** A
 > **Phase:** 1 — assignment (draft; refresh after 008a) · **Handoff:** “Lesson 008b ready”
@@ -9,7 +9,7 @@ Last updated: 2026-12-20T18:26:02Z
 **Requires:** Explicit acceptance of 008a (contract, ADR 0005, schema 3).
 **Blocks:** 008c, 008d.
 **Parent record:** [Bundle overview](README.md).
-**Reference:** 008a's "Streaming contract v1" (not yet written), ADR 0005 (not yet written), [source.rs](../../../rust/spatial-core/src/source.rs), [copc.rs](../../../rust/spatial-core/src/copc.rs).
+**Reference:** [Streaming contract v1](008a_streaming_contract.md#streaming-contract-v1-decisions-recorded-2026-12-22) (decisions recorded 2026-12-22), ADR 0005 (drafted in 008a), [source.rs](../../../rust/spatial-core/src/source.rs), [copc.rs](../../../rust/spatial-core/src/copc.rs).
 **Working branch / merge target:** `feature/008-streaming-copc-decode` → `main`.
 **Ownership:** Human by default; not yet assigned or delegated.
 
@@ -27,8 +27,12 @@ partition, under the contract's memory bound. Answers stay exactly as they are.
 3. Every planned node is decoded exactly once per execution.
 4. Cancellation, `LIMIT`, mid-query file change and a corrupt chunk each behave
    as the contract says, with tests.
-5. The runner and the examples that read scan statistics work under schema 3.
-6. copc-rs no longer decodes in the query path. It remains a cross-check in tests.
+5. Statistics come from `PointScanExec`'s plan metrics (contract C2):
+   `last_copc_scan()` is gone, `EXPLAIN ANALYZE` shows the counters, and the
+   runner and examples read `plan.metrics()` and write schema 3 (C11).
+6. The COPC check-before-allocate rules (C4) are enforced before las or copc-rs
+   reads the file. A file claiming a huge EVLR is refused without allocating it.
+7. copc-rs no longer decodes in the query path. It remains a cross-check in tests.
 
 The LAS path and its caps stay unchanged here; that's 008c. The 1 MiB COPC source
 cap may stay until 008c, which lifts all caps together.
@@ -43,11 +47,11 @@ fixtures v1/v2 already have independent oracles.
 
 | Piece | Today | After |
 |---|---|---|
-| `LocalPointTable::scan` | `load_copc_batches` → `MemTable` | Build partitions from the hierarchy and bounds; return the plan node |
+| `LocalPointTable::scan` | `load_copc_batches` → `MemTable` | Revalidate, build partitions from the hierarchy and bounds; return `PointScanExec` (C1) |
 | `copc::scan` | copc-rs `points()` loop | Our node loop: seek, decode, push to columns, send batches |
 | `copc::inspect_read` | Reads every hierarchy entry; rejects child pages | Also returns the entries for partition planning |
 | Node selection | Inside copc-rs (`load_octree_for_query`, private) | Ours: keep a node when its closed cube touches the bounds. Must match copc-rs's choice; tests compare them |
-| `CopcScanStats` | Set at the end of `scan()` | Accumulated across partitions; published at completion |
+| `CopcScanStats`, `last_copc_scan()` | Set at the end of `scan()` | Replaced by plan metrics per partition (C2) |
 | `guarded` | Wraps the copc-rs call | Wraps each partition's decode, inside its blocking thread |
 
 ## Approach
@@ -64,8 +68,10 @@ A staged route, each stage with its own stopping point:
 3. **Partition planning.** Group selected nodes into partitions per the contract.
    Test balance and coverage: every node exactly once, no empty partitions except
    the zero-node case.
-4. **One stream.** Implement the plan node with one partition and the bounded
-   channel. Test: planning decodes nothing; execution gives the exact answers.
+4. **One stream.** Implement `PointScanExec` with one partition and the bounded
+   channel. Start with `name`, `properties`, `children`, `with_new_children`,
+   `execute` and display; add metrics next, then `with_fetch` and
+   `partition_statistics`. Test: planning decodes nothing; execution gives the exact answers.
 5. **Many partitions.** Turn on grouping. Test multisets and exact means with
    `target_partitions` set to 1, 2, 3 and 8.
 6. **Failure cases.** Cancellation (drop the stream after one batch; the thread
@@ -91,8 +97,10 @@ A staged route, each stage with its own stopping point:
 
 ## Sketches
 
-See [008a's sketch](008a_streaming_contract.md#sketches-proposals-not-compiled).
-008a will refine it; this lesson adds no further code sketch until then.
+See [008a's `PointScanExec` sketch](008a_streaming_contract.md#sketches-proposals-not-compiled)
+and contract sections C1–C8. A useful reference in the cache is DataFusion's own
+`StreamingTableExec` (`physical-plan/src/streaming.rs`), a small `ExecutionPlan`
+with no children to compare against.
 
 ## Subtasks (Phase 2 checklist)
 
@@ -101,10 +109,11 @@ See [008a's sketch](008a_streaming_contract.md#sketches-proposals-not-compiled).
 | 1 | Node selection function | Matches copc-rs on v1 (19 cases) and v2 (5 cases) |
 | 2 | Node decoder (laz 0.13) | Per-node multiset vs copc-rs; corrupt and truncated chunk errors |
 | 3 | Partition planner | Coverage, balance, edge counts |
-| 4 | Plan node and `PartitionStream`, bounded channel | Planning reads 0 bytes; exact answers |
-| 5 | Shared scan progress, stats publication | Stats only after completion; none after cancel |
+| 4 | `PointScanExec`, bounded channel, projection | Planning reads 0 point bytes; exact answers |
+| 5 | Plan metrics (C2); remove `last_copc_scan()` | Metrics match the old counters on v1/v2; `EXPLAIN ANALYZE` shows them |
+| 5a | COPC check-before-allocate (C4) | Lying EVLR length, oversized hierarchy, chunk past end of file: each refused |
 | 6 | File-stamp checks per partition | Changed file → `Execution` error |
-| 7 | Runner and examples on schema 3 | Runner tests (5) updated; examples run |
+| 7 | Runner and examples on schema 3 (C11), including `partitions.csv` and the fingerprint check on v1/v2 (C10) | Runner tests updated; fingerprint mutation test |
 | 8 | Docs: spatial-core README, `running_the_checks`-style notes if commands change | Review |
 
 ## Acceptance criteria
@@ -126,8 +135,8 @@ multi-page hierarchies, custom metrics (unless 008a chooses a custom plan node).
 
 ## Assumptions
 
-Everything here depends on 008a's contract. Expect this draft to be refreshed
-when 008a is accepted.
+Refreshed 2026-12-22 against the recorded contract decisions. Expect small changes
+after 008a's probe and acceptance.
 
 **Label:** **Lesson 008b ready**: COPC scans decode only during execution, across
 partitions, with exact answers and the contract's failure cases tested, and the

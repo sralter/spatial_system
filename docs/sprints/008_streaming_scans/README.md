@@ -1,7 +1,7 @@
 # Sprint 008 — Streaming, partitioned point scans
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-21T16:27:15Z
+Last updated: 2026-12-22T23:22:16Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
 > **Phase:** 1 — drafts written 2026-12-20, awaiting human review · **Status:** Not started; nothing assigned
@@ -117,7 +117,7 @@ the next.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 008a | [Streaming contract, ADR 0005 and schema 3](008a_streaming_contract.md) · [decision guide](008a_decision_guide.md) | A | Draft, awaiting review |
+| 008a | [Streaming contract, ADR 0005 and schema 3](008a_streaming_contract.md) · [decision guide](008a_decision_guide.md) | A | Decisions recorded 2026-12-22; probe and ADRs pending; not assigned |
 | 008b | [COPC node reader and partitioned stream](008b_copc_partitioned_stream.md) | A | Draft |
 | 008c | [LAS stream, lifted caps and 10M fixtures](008c_las_stream_and_large_fixtures.md) | B | Draft |
 | 008d | [Measured streaming checkpoint](008d_streaming_checkpoint_report.md) | B | Draft |
@@ -125,22 +125,26 @@ the next.
 008a and 008b are Tier A: 008a sets a contract across several boundaries (provider,
 decoder, measurements), and 008b replaces a reader and the execution path at once.
 
-## Open decisions carried into 008a
+## Decisions recorded for 008a (2026-12-22)
 
-These are proposals for the human to settle while reviewing 008a. None is decided.
+The human answered all six on 2026-12-22, after reading the
+[decision guide](008a_decision_guide.md). They are written up as
+[Streaming contract v1](008a_streaming_contract.md#streaming-contract-v1-decisions-recorded-2026-12-22).
+The table below is the original proposal list, kept for history; the decision
+column is current.
 The [008a decision guide](008a_decision_guide.md) teaches the background and
 trade-offs for each, and updates two recommendations: the plan node, now a custom
 `ExecutionPlan`, and the hierarchy cap, now "check stated sizes before allocating".
 
-| Decision | Draft recommendation |
+| Decision | Original draft recommendation → **decision (2026-12-22)** |
 |---|---|
-| Plan node | `StreamingTableExec` with our `PartitionStream`s, versus a custom `ExecutionPlan` that can report DataFusion metrics (visible in `EXPLAIN ANALYZE`) |
-| Scan statistics | Keep `last_copc_scan()` (published when the last partition finishes), versus metrics on the plan node |
-| Partition count | DataFusion's `target_partitions` (one per core by default), with nodes grouped to balance point counts |
-| In-flight bound | 2 batches of 1,024 rows per partition |
-| Hierarchy cap | 16 MiB (v3 needs about 1.3 MB: ~40,000 nodes × 32 bytes) |
-| 10M oracle | Streamed count, exact sum and an order-independent fingerprint, not a sorted 10M-row multiset |
-| Measurement | Schema 3: decode moves to `execute_ns`, plus time to first batch, partition count and source format |
+| Plan node | `StreamingTableExec` → **custom `ExecutionPlan`, `PointScanExec`** |
+| Scan statistics | Keep `last_copc_scan()` → **plan metrics; `last_copc_scan()` retired** |
+| Partition count | **`target_partitions`** (8 here), balanced contiguous groups |
+| In-flight bound | **2 batches, configurable**; batch size 1,024 |
+| Hierarchy cap | **Check every stated size before allocating; inside the file and ≤ 16 MiB** |
+| 10M oracle | **Count + exact sum + fingerprint for v3; full multisets kept for v1/v2, which run both** |
+| Measurement | **Full schema 3, including `partitions.csv`** |
 
 ## Resource and verification envelope
 
@@ -196,6 +200,12 @@ Each label needs its evidence and the human's explicit acceptance. All are
 currently ungranted.
 
 ## Next review action
+
+**2026-12-22:** the human decided all six questions; they are recorded as
+Streaming contract v1 in 008a, and 008b–008d were refreshed. The human
+restated the production goal: real COPC and current LAS formats (colour, more
+point formats, multi-page). That remains in the backlog, after 008. Next, the
+human decides whether to attempt or delegate 008a.
 
 **2026-12-21:** the human accepted the drafts' findings and the ADR 0005
 supersession, required a seeded fixture generator, and asked for the

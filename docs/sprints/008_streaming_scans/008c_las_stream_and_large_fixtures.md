@@ -1,7 +1,7 @@
 # Lesson 008c — LAS stream, lifted caps and 10M-point fixtures
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-21T16:27:15Z
+Last updated: 2026-12-22T23:22:16Z
 
 > **Sprint:** 008 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — assignment (draft; refresh after 008a/008b) · **Handoff:** “Lesson 008c ready”
@@ -25,8 +25,10 @@ Three things, in this order:
    10,000,000 generator rows**, each with its oracle answers.
 
 **Done when:**
-1. LAS queries decode only during execution, with exact answers on the existing
-   LAS fixture and in tests, and the same failure-case tests as COPC.
+1. LAS queries decode only during execution through the same `PointScanExec`
+   (record-range partitions, C3), with exact answers on the existing LAS fixture
+   and in tests, and the same failure-case tests as COPC. The LAS
+   check-before-allocate rule (C4) is enforced.
 2. No source-size or materialized-row cap remains. A test with a low in-flight
    setting shows memory stays bounded while more rows than the old cap stream.
 3. `data/raw/synthetic_copc/v3/<run>/` and `data/raw/synthetic_las/v2/<run>/`
@@ -70,16 +72,16 @@ or the fixtures would exceed about 1 GiB combined.
 
 1. LAS partitions plus stream; LAS tests mirror 008b's failure tests.
 2. Remove the caps. Add the large-stream test with a low in-flight setting.
-3. Streamed generator rows and the streamed oracle (count, exact z sum,
-   fingerprint), checked against the full multiset oracle on v2 so the
-   fingerprint is itself verified.
+3. Streamed generator rows and the streamed oracle (count, exact z sum, and the
+   C10 fingerprint). The fingerprint itself is verified on v2 in 008b.
 4. Write v3 COPC, read back, verify, publish. Then the LAS file from the same rows.
 5. Record sizes, write times, and the oracle answers for each v3 case.
 
 ## Sketch
 
-Unnecessary until 008a settles the oracle and recipe. The hard decisions are the
-fingerprint function and keeping the generator streamed end to end.
+The fingerprint is fixed by contract C10. The remaining hard part is keeping the
+generator streamed end to end, so a 10M-row write never holds all rows. Recipe
+and directory names are chosen at kickoff.
 
 ## Subtasks (Phase 2 checklist)
 
@@ -112,7 +114,7 @@ writer emits one page. Check this in the layout.
 
 - **Decided:** 10M points, same rows in both files, ~375 MB under `data/`; a seeded
   writer; fixtures never committed to Git.
-- **Proposed:** names, recipe, fingerprint.
+- **Proposed:** names and recipe. The fingerprint is decided (C10).
 - **Unverified:** writer cost and repeatability.
 
 **Label:** **Lesson 008c ready**: both formats stream without caps, the 10M

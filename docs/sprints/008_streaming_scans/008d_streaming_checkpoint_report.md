@@ -1,7 +1,7 @@
 # Lesson 008d — Measured streaming checkpoint
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-20T18:26:02Z
+Last updated: 2026-12-22T23:22:16Z
 
 > **Sprint:** 008 · **Workstream:** [Bundle](README.md) · **Tier:** B
 > **Phase:** 1 — assignment (draft) · **Handoff:** “Lesson 008d ready”
@@ -44,7 +44,9 @@ spread, compare against measured noise, explain the mechanism.
 | Did streaming cost anything on small files? | `query_ns` medians on v1/v2, 007 versus 008 |
 | Is memory bounded? | Peak RSS and footprint on v2 versus v3: ~1,000× the data, similar memory expected |
 | What would eager have needed? | Arithmetic only: v3's Arrow size, ~250 MB. The old engine can't read v3, and this isn't a measured run |
-| Do partitions help? | v3 query time at `target_partitions` 1 versus the default |
+| Do partitions help? | v3 query time at `target_partitions` 1, 4 and 8; `decode_sum_ns ÷ decode_max_ns` as effective parallelism |
+| Is the work balanced? | `partitions.csv`: planned points and decode time per partition |
+| Does buffer depth matter? | One v3 case at `channel_capacity` 1, 2 and 8; `inflight_peak_batches` |
 | COPC versus LAS | Same cases on identical rows: selective COPC versus full LAS |
 | Time to first result | `first_batch_ns`, new in schema 3 |
 | Disk reads | Expect non-zero on a 300 MB file. State whether the cache was warm |
@@ -80,8 +82,8 @@ tuning to produce a result, and the distributed work itself.
 
 ## Assumptions
 
-The schema, cases and fixture names come from 008a–008c. Numbers aren't forecast
-here.
+Schema 3 is fixed by contract C11. Cases and fixture names come from 008c.
+Numbers aren't forecast here.
 
 **Label:** **Lesson 008d ready**: a measured report and Sprint 008 acceptance by
 the human.

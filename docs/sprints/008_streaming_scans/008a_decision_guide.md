@@ -1,7 +1,7 @@
 # Lesson 008a decision guide — background and trade-offs
 
 Created: 2026-12-21T16:27:15Z
-Last updated: 2026-12-21T16:27:15Z
+Last updated: 2026-12-22T23:22:16Z
 
 **What this is:** a teaching companion for reviewing
 [Lesson 008a](008a_streaming_contract.md). The human asked for one on 2026-12-21
@@ -16,6 +16,12 @@ drafts. Sources:
 - this machine: Apple M2, 8 cores (4 performance + 4 efficiency), 24 GiB RAM.
 
 Nothing was built or run to write it.
+
+**Decided 2026-12-22:** the human chose 0 as recommended, 1B, 2 option 3, 3 option
+4, 4 option 3, 5 option (c) with count and sum (option (a) kept for v1/v2), and 6
+option 3 (full). See [Streaming contract v1](008a_streaming_contract.md#streaming-contract-v1-decisions-recorded-2026-12-22).
+The [appendix](#appendix-how-production-engines-size-batches-buffers-and-parallelism)
+answers the follow-up question about production engines.
 
 **How to use it:** read Part 1 once. Each decision section then stands alone:
 - background;
@@ -626,3 +632,88 @@ To answer, reply with numbers, for example "1B, 2 as recommended, 3 fixed at 2, 
 or ask about any section. Once you've decided, the agent writes "Streaming contract
 v1" into 008a from your answers and refreshes 008b–008d. Implementation still waits
 for your attempt-or-delegate decision on 008a.
+
+---
+
+## Appendix: how production engines size batches, buffers and parallelism
+
+Added 2026-12-22 in answer to the human's question: could the system later allow
+larger buffers dynamically for more throughput, and how do engines like PostgreSQL
+handle batch sizes, buffer counts and partitions?
+
+**Sources.** The DataFusion values were read in the local 56.0.0 source. The other
+engines' behaviour is from their documentation and the morsel-driven parallelism
+paper (Leis et al., SIGMOD 2014). It wasn't rechecked online for this guide, so
+recheck the specific setting names before relying on them:
+- [PostgreSQL: parallel query](https://www.postgresql.org/docs/current/parallel-query.html);
+- [Spark: performance tuning and adaptive query execution](https://spark.apache.org/docs/latest/sql-performance-tuning.html).
+
+### The short answer
+
+**Yes, we could size buffers dynamically later.** But production engines rarely get
+throughput from deeper buffers. They get it from three other things:
+1. **parallelism:** about one worker per core, fed with small chunks of work handed
+   out on demand;
+2. **a good batch size:** chosen once, for the CPU;
+3. **one global memory budget:** shared by all operators, so a big operation can use
+   memory when it's free and spill to disk when it isn't.
+
+Buffers between stages stay small, because their job is to absorb momentary
+unevenness, not to carry throughput.
+
+### How four engines do it
+
+| | PostgreSQL | DuckDB | DataFusion | Spark |
+|---|---|---|---|---|
+| Unit of work flowing between operators | **One row** at a time (the classic iterator model) | Vectors of 2,048 values | `RecordBatch`, default **8,192 rows** (`batch_size`) | Rows or columnar batches inside tasks |
+| How many workers | Planner picks by table size, adding workers as the table grows; capped by `max_parallel_workers_per_gather` (default **2**) | One thread per core by default | `target_partitions`, one per core by default (8 here) | One task per executor core; tasks per stage from data size |
+| How work is split | Parallel scan: workers **grab the next block on demand** | **Morsels:** fixed chunks of rows grabbed from a shared queue | **Fixed partitions** decided at plan time | Partitions from file splits (around 128 MB by default); 200 shuffle partitions by default |
+| Buffers between stages | Fixed-size shared-memory **tuple queues** from workers to the leader; a full queue makes the worker wait | Small, per pipeline | Channels between operators, such as repartition | Shuffle files and in-memory buffers |
+| Memory control | `work_mem` per sort or hash; spills to temp files beyond it | One global `memory_limit`; spills | A memory pool (unlimited by default; can be limited); sort, aggregate and join can spill | Execution/storage memory regions per executor; spills |
+| Adapts at run time? | Worker count is chosen at planning | Work-stealing via morsels | No, apart from the pool | **Adaptive query execution** re-plans between stages from measured sizes, merging small partitions and splitting skewed ones |
+
+### What to take from it
+
+1. **Batch size is chosen once, for the CPU.** 1,000–8,000 rows keeps a batch's
+   columns in CPU cache while amortizing per-batch overhead. PostgreSQL's one row at
+   a time is the outlier, and a main reason column engines are faster for analytics.
+   Our 1,024 is in the normal range; DataFusion's 8,192 is too.
+2. **Parallelism tracks cores; balance comes from small chunks handed out
+   dynamically.** PostgreSQL blocks, DuckDB morsels and Spark tasks all let a fast
+   worker take more work. This avoids the straggler problem: 7 workers idle while
+   one finishes a big chunk. Our contract's fixed, balanced partitions are the
+   *static* version. It's simpler and fine for uniform synthetic data, but real,
+   clustered lidar is where it would hurt. `partitions.csv` will show imbalance if it
+   appears.
+3. **Inter-stage buffers are small and fixed.** PostgreSQL's tuple queue is our
+   channel's twin: a worker that gets ahead waits. Nobody tunes it per query.
+4. **"Dynamic larger caps" in practice means a shared memory budget.** An operator
+   *asks* the pool for memory (a reservation). It gets more when memory is free and
+   is refused, then spills or waits, when it isn't. That's how a large sort can use
+   gigabytes on a quiet machine and still behave under load.
+5. **Adaptivity lives in planning and scheduling,** not in buffers: how many workers,
+   how big the chunks, re-planning from observed sizes (Spark AQE).
+
+### What this could mean for our engine later
+
+None of this is in Sprint 008 scope. The backlog row "Engine compatibility and
+execution readiness" records it:
+- **Memory-budget sizing:** derive `channel_capacity`, and possibly batch size and
+  partition count, from one budget. For example,
+  `capacity = budget ÷ (partitions × batch bytes) − 2`, clamped to at least 1.
+- **Register with DataFusion's memory pool:** our buffers would take a
+  `MemoryReservation`, so one engine-wide limit covers scans as well as sorts and
+  aggregates.
+- **Morsel-style node hand-out:** cut the selected octree nodes into many small work
+  units on a shared queue, and let each partition's thread pull the next one. This
+  balances clustered data automatically. It's also the natural shape for a
+  distributed scheduler handing node groups to machines.
+- **Size-aware partition count:** like PostgreSQL, use fewer partitions for small
+  scans. A 3-node query doesn't need 8 threads; our contract already caps
+  partitions at the number of selected nodes.
+- **Batch size from the session:** follow DataFusion's `batch_size` instead of a
+  fixed 1,024, with the memory bound recomputed from it.
+
+008d's sweep of `channel_capacity` 1, 2 and 8 gives the first evidence. I expect no
+throughput difference, because our consumer is much faster than our decoder. If
+that holds, it confirms that buffers aren't where throughput comes from.
