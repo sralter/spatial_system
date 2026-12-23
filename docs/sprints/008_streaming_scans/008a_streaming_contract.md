@@ -1,7 +1,7 @@
 # Lesson 008a — Streaming contract, ADR 0005 and measurement schema 3
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-22T23:22:16Z
+Last updated: 2026-12-23T18:39:29Z
 
 > **Sprint:** 008 · **Workstream:** [Bundle](README.md) · **Tier:** A
 > **Phase:** 1 — assignment (draft, awaiting review) · **Handoff:** “Lesson 008a ready”
@@ -12,7 +12,7 @@ Last updated: 2026-12-22T23:22:16Z
 **Reference:** [ADR 0003](../../decisions/0003-copc-rs-conservative-candidate-reader.md), [ADR 0004](../../decisions/0004-engine-measurement-dataset.md), [007a contract](../007_engine_checkpoint/007a_measurement_contract.md), [dependencies](../../../.rules/dependencies.mdc), [testing](../../../.rules/testing.mdc).
 **Working branch / merge target:** `feature/008-streaming-copc-decode` → `main`.
 **Ownership:** Human by default; not yet assigned or delegated.
-**Decision guide:** [008a_decision_guide.md](008a_decision_guide.md) explains the background and trade-offs for questions 1–12.
+**Decision guide:** [008a_decision_guide.md](008a_decision_guide.md) explains the background and trade-offs for questions 1–12. [Part 2](008a_decision_guide_c5_c8.md) (2026-12-23) covers C5–C8: file changes, errors, completeness and `LIMIT`.
 
 ## Objective
 
@@ -241,6 +241,8 @@ decisions plus proposals, labeled as such.
 
 ### C5. File changes and revalidation (proposal)
 
+Trade-offs: [guide part 2, C5](008a_decision_guide_c5_c8.md#decision-c5-when-and-how-the-file-is-re-checked).
+
 - **During planning,** `scan()` revalidates once: it re-reads the header and
   hierarchy, compares them with registration, and plans partitions from the
   fresh hierarchy. That cost stays in `physical_ns`.
@@ -252,6 +254,8 @@ decisions plus proposals, labeled as such.
 
 ### C6. Errors (proposal)
 
+Trade-offs: [guide part 2, C6](008a_decision_guide_c5_c8.md#decision-c6-what-an-error-means).
+
 - **The query fails as a whole.** A partition error reaches the consumer through the
   stream, and `collect` returns it. Batches already delivered don't make the
   answer "partial": the query has no answer.
@@ -262,6 +266,8 @@ decisions plus proposals, labeled as such.
 
 ### C7. Completeness (proposal)
 
+Trade-offs: [guide part 2, C7](008a_decision_guide_c5_c8.md#decision-c7-how-we-know-nothing-was-lost).
+
 - **Per node:** a partition that ends normally has decoded exactly each node's
   `point_count`.
 - **Full scan:** planning checks that the hierarchy's point counts sum to the
@@ -271,6 +277,8 @@ decisions plus proposals, labeled as such.
   quietly, skips the completeness checks, and is not an error.
 
 ### C8. `LIMIT` (proposal)
+
+Trade-offs: [guide part 2, C8](008a_decision_guide_c5_c8.md#decision-c8-limit). After checking DataFusion 56, the agent now recommends relying on cancellation plus a bounded-waste test instead of honouring pushed limits.
 
 `with_fetch` and any `limit` passed to `scan()` are honoured. Each partition stops
 after that many rows, and DataFusion's limit operator trims the total. With residual

@@ -1,7 +1,7 @@
 # Lesson 008a decision guide — background and trade-offs
 
 Created: 2026-12-21T16:27:15Z
-Last updated: 2026-12-22T23:22:16Z
+Last updated: 2026-12-23T18:39:29Z
 
 **What this is:** a teaching companion for reviewing
 [Lesson 008a](008a_streaming_contract.md). The human asked for one on 2026-12-21
@@ -21,7 +21,7 @@ Nothing was built or run to write it.
 4, 4 option 3, 5 option (c) with count and sum (option (a) kept for v1/v2), and 6
 option 3 (full). See [Streaming contract v1](008a_streaming_contract.md#streaming-contract-v1-decisions-recorded-2026-12-22).
 The [appendix](#appendix-how-production-engines-size-batches-buffers-and-parallelism)
-answers the follow-up question about production engines.
+answers the follow-up question about production engines. Contract sections C5–C8 have their own guide: [part 2](008a_decision_guide_c5_c8.md).
 
 **How to use it:** read Part 1 once. Each decision section then stands alone:
 - background;

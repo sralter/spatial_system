@@ -1,7 +1,7 @@
 # Sprint 008 — Streaming, partitioned point scans
 
 Created: 2026-12-20T18:26:02Z
-Last updated: 2026-12-22T23:22:16Z
+Last updated: 2026-12-23T18:39:29Z
 
 > **Workstream:** Point-cloud query engine · **Tier:** A
 > **Phase:** 1 — drafts written 2026-12-20, awaiting human review · **Status:** Not started; nothing assigned
@@ -117,7 +117,7 @@ the next.
 
 | ID | Topic | Tier | Status |
 |---|---|---|---|
-| 008a | [Streaming contract, ADR 0005 and schema 3](008a_streaming_contract.md) · [decision guide](008a_decision_guide.md) | A | Decisions recorded 2026-12-22; probe and ADRs pending; not assigned |
+| 008a | [Streaming contract, ADR 0005 and schema 3](008a_streaming_contract.md) · [decision guide](008a_decision_guide.md) · [guide part 2 (C5–C8)](008a_decision_guide_c5_c8.md) | A | Decisions 1–6 recorded 2026-12-22; C5–C8 guide drafted 2026-12-23, awaiting decisions; delegated to the agent 2026-12-23 |
 | 008b | [COPC node reader and partitioned stream](008b_copc_partitioned_stream.md) | A | Draft |
 | 008c | [LAS stream, lifted caps and 10M fixtures](008c_las_stream_and_large_fixtures.md) | B | Draft |
 | 008d | [Measured streaming checkpoint](008d_streaming_checkpoint_report.md) | B | Draft |
